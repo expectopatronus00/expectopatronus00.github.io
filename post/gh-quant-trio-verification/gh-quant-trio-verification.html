@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8,786到14,042星：三套交易Agent都没交实盘验收 · EXPECTOPATRONUS</title>
+    <meta name="description" content="claude-trading-skills 有 74 个技能，验证字段大面积未填；day-trader-skill 用 10,000 次回放算赔率，代码停在十月；QuantDinger 后端 Apache-2.0、前端 source-available。三套交易 Agent 交付层不同，验收缺口也不同。" />
+    <meta name="keywords" content="GitHub, 开源, Agent Skill, 量化交易, MCP" />
+    <meta property="og:title" content="8,786到14,042星：三套交易Agent都没交实盘验收" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="claude-trading-skills 有 74 个技能，验证字段大面积未填；day-trader-skill 用 10,000 次回放算赔率，代码停在十月；QuantDinger 后端 Apache-2.0、前端 source-available。三套交易 Agent 交付层不同，验收缺口也不同。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-quant-trio-verification/gh-quant-trio-verification.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-quant-trio-verification/gh-quant-trio-verification.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-quant-trio-verification/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"8,786到14,042星：三套交易Agent都没交实盘验收","description":"claude-trading-skills 有 74 个技能，验证字段大面积未填；day-trader-skill 用 10,000 次回放算赔率，代码停在十月；QuantDinger 后端 Apache-2.0、前端 source-available。三套交易 Agent 交付层不同，验收缺口也不同。","image":"https://expectopatronus00.github.io/post/gh-quant-trio-verification/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-quant-trio-verification/gh-quant-trio-verification.html"},"datePublished":"2026-11-28","dateModified":"2026-11-28"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>8,786到14,042星：三套交易Agent都没交实盘验收</h1>
+      <p>三个交易 Agent 仓库分别有 8,786、9,950 和 14,042 星：一个交付 74 份技能说明书，一个交付 11 个带 Python 工具的日内流程，一个交付可自己部署的交易操作系统。星标之外，它们能证明的东西差得很远。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-11-28</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="8,786到14,042星：三套交易Agent都没交实盘验收 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>三个仓库都在让 agent 参与交易，但交付的不是同一层东西：一套技能说明书、一组带 Python 工具的日内流程，和一个要自己部署的交易操作系统。</strong></p>
+<p>截至 2026-11-28，tradermonty/claude-trading-skills 有 8,786 星、1,578 fork；Jakeschincariol/day-trader-skill 有 9,950 星、2,400 fork；OpenByteInc/QuantDinger 有 14,042 星、2,860 fork。</p>
+<table>
+<thead><tr><th>字段</th><th>claude-trading-skills</th><th>day-trader-skill</th><th>QuantDinger</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>8,786 / 1,578</td><td>9,950 / 2,400</td><td>14,042 / 2,860</td></tr>
+<tr><td>创建 / 推送</td><td>2025-10-19 / 11-28</td><td>2026-10-20 / 10-20</td><td>2025-12-28 / 11-28</td></tr>
+<tr><td>许可</td><td>MIT</td><td>MIT</td><td>Apache-2.0（仅后端）</td></tr>
+<tr><td>未结条目</td><td>46（44 issue + 2 PR）</td><td>75（47 issue + 28 PR）</td><td>42（22 issue + 18 PR）</td></tr>
+<tr><td>Release</td><td>0</td><td>0</td><td>v6.0.2（11-27）</td></tr>
+</tbody>
+</table>
+<p>第一个是 backlog 里 11-18 入池、积压十天的 86 分候选。按规矩重核热度：星标 8,786、当天仍有推送，没有衰减，保留原分。同族还有三条 pending，这篇横评一次消化三条。</p>
+<p>别按星标排序读。<span class="hl">三者回答的问题不同</span>：怎么复盘、这一笔怎么算概率、以及怎么把下单链路自己搭起来。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>第一个把决策做成工作流清单，第二个把一笔交易拆成十一个命令，第三个把执行拆成进程边界和权限开关。</strong></p>
+<p>claude-trading-skills 的权威文件是 <code>skills-index.yaml</code>，README 和文档冲突时以它为准。目录里有 74 个技能目录、74 个预打包文件、14 份工作流清单，按九个类别编排。</p>
+<table>
+<thead><tr><th>维度</th><th>claude-trading-skills</th><th>day-trader-skill</th><th>QuantDinger</th></tr></thead>
+<tbody>
+<tr><td>交付物</td><td>技能与工作流清单</td><td>十一个技能加 Python 工具</td><td>自托管后端加多客户端</td></tr>
+<tr><td>数据入口</td><td>公开 CSV、截图或付费 API</td><td>免费公开接口，无需 key</td><td>自带数据源与经纪商适配</td></tr>
+<tr><td>是否下单</td><td>明示不做自动交易</td><td>须人工输入 yes</td><td>可显式开启实盘</td></tr>
+<tr><td>主要入口</td><td>上传 .skill 或复制目录</td><td>插件命令或复制目录</td><td>Web / H5 / API / MCP</td></tr>
+</tbody>
+</table>
+<p>它给用户准备的免付费路径只有五个技能：市场宽度、上升趋势、仓位计算、交易日志和信号复盘。README 直接写明，没有 API 不等于没有外部数据，仍要提供公开 CSV、K 线截图或本地文件。</p>
+<p>day-trader-skill 是一条链：扫描、新闻、入场、出场、时间机器、预算、风控、经纪商、告警。工具是标准库 Python，不需要 pip 安装；Yahoo Finance、Nasdaq Trader、SEC EDGAR 和众议院文书都是公开来源。</p>
+<p>QuantDinger 把长任务交给独立进程：交易、调度、伦理回测和迁移分开跑，不可信的策略代码进无凭证沙箱。Agent Gateway 走 <code>/api/agent/v1</code>，MCP 客户端拿不到经纪商凭证或管理员 JWT。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>一边的验证字段大面积空着，一边把 10,000 次回放写成可复算例子，另一边的版本号和许可证各说各话。</strong></p>
+<p>74 个技能中，63 个带验证字段，11 个没有。下面的计数只算有字段的那 63 个，别拿分母 74 直接相减得出「已验证数量」。</p>
+<table>
+<thead><tr><th>验证字段</th><th>not_verified</th><th>passed</th><th>not_applicable</th></tr></thead>
+<tbody>
+<tr><td>empirical_validation</td><td>54</td><td>0</td><td>9</td></tr>
+<tr><td>financial_logic_review</td><td>61</td><td>1</td><td>1</td></tr>
+<tr><td>data_provenance</td><td>62</td><td>0</td><td>1</td></tr>
+<tr><td>unit_tests</td><td>48</td><td>12</td><td>3</td></tr>
+<tr><td>security_review</td><td>40</td><td>23</td><td>0</td></tr>
+</tbody>
+</table>
+<p>day-trader-skill 给了一笔特斯拉的完整数字。样本是 231 张图里 42 张站上 15 分钟开盘区间，入场价 364.18，止损 358.32，目标 370.04，都来自 README 示例。</p>
+<table>
+<thead><tr><th>环节</th><th>README 数字</th></tr></thead>
+<tbody>
+<tr><td>时间机器回放</td><td>10,000 次，种子固定为 19</td></tr>
+<tr><td>先到目标 / 先到止损 / 收盘仍持有</td><td>29.4% / 25.5% / 45.1%</td></tr>
+<tr><td>历史同形态</td><td>59 个交易日里触发 33 次</td></tr>
+<tr><td>历史结果</td><td>13 次到目标 / 15 次止损 / 5 次都没有</td></tr>
+<tr><td>5,000 美元账户、单笔最多亏 50</td><td>8 股，金额 2,913.44 美元</td></tr>
+</tbody>
+</table>
+<p>README 自己给这笔交易下的判词是「接近抛硬币」，并提醒回放只用最近 60 天的 5 分钟 K 线，财报、停牌和突发新闻都不在样本里。测试用离线夹具复现了上述数字。</p>
+<p>QuantDinger 的 Factor Lab 一次最多比较 40 个因子；信号虚拟账户每笔成交固定记 0.05% 佣金和 0.05% 不利滑点。仓库 <code>VERSION</code> 写 5.6.1，最新 release 却是 v6.0.2。</p>
+<table>
+<thead><tr><th>口径</th><th>实测</th></tr></thead>
+<tbody>
+<tr><td>源码版本 / 最新发布</td><td>VERSION 5.6.1 / v6.0.2</td></tr>
+<tr><td>Release 接口</td><td>单页 100 条，是分页上限不是总数</td></tr>
+<tr><td>后端许可</td><td>Apache-2.0</td></tr>
+<tr><td>前端 / 移动端</td><td>另开仓库，source-available 许可</td></tr>
+<tr><td>云端费用</td><td>无软件费，AWS 基础设施照常计费</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>按你要签收的东西选：要流程清单选第一个，要单笔概率选第二个，要自建执行链路选第三个。</strong></p>
+<table>
+<thead><tr><th>你的场景</th><th>选谁</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>每周复盘和风险管理</td><td>claude-trading-skills</td><td>五条工作流带人工决策闸门</td></tr>
+<tr><td>没有付费数据订阅</td><td>day-trader-skill</td><td>公开接口，Python 3.8 起，无需 key</td></tr>
+<tr><td>下单前想知道赔率</td><td>day-trader-skill</td><td>10,000 次回放加历史同形态</td></tr>
+<tr><td>策略要落到模拟或实盘</td><td>QuantDinger</td><td>回测、paper、执行与审计同栈</td></tr>
+<tr><td>接进 Cursor 或 Claude Code</td><td>QuantDinger</td><td>自带 Agent Gateway 与 MCP 服务</td></tr>
+</tbody>
+</table>
+<p>安装方式差别很大。前两个是把说明文件复制进 agent 的技能目录，第三个需要起一整套容器：<span class="hl">估值方式完全不同</span>。</p>
+<table>
+<thead><tr><th>仓库</th><th>起步动作</th><th>前提</th></tr></thead>
+<tbody>
+<tr><td>claude-trading-skills</td><td>复制技能目录到 <code>~/.claude/skills/</code></td><td>Claude Code 或上传 .skill</td></tr>
+<tr><td>day-trader-skill</td><td><code>/plugin install day-trader-skill@day-trader-skill</code></td><td>SEC 工具需填 UA 身份</td></tr>
+<tr><td>QuantDinger</td><td>一键安装脚本或 prebuilt 镜像</td><td>Docker Compose v2 起步</td></tr>
+</tbody>
+</table>
+<p>付费门槛要提前算：claude-trading-skills 的 FMP 免费层每天 250 次，FINVIZ Elite 每月 39.50 美元；Alpaca 模拟盘免费。QuantDinger 软件不收费，但数据库、消息总线和云资源都得自己付。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>三个仓库加起来 3.2 万星，没有一家给出可核对的实盘收益；它们开源的是工具，不是业绩。</strong></p>
+<p>第一个仓库最容易误读。74 个技能看起来像 74 套策略，验证字段却大面积写着 not_verified。注意这不等于验证失败，而是没有留下结论；README 也自称不是信号服务，但目录的丰富度本身就会制造印象。</p>
+<p>第二个仓库最诚实，也最受限。它把赔率算给你看，还承认样本只有 60 天；代码最近一次推送停在 10-20，仓库却被 fork 了 2,400 次。<span class="hl">高 fork 数不等于这套流程仍在维护</span>。</p>
+<p>第三个仓库把权限边界写得最细：agent 要实盘，需同时满足带交易 scope 的令牌、令牌上 <code>paper_only=false</code>、服务端开关和人工限额四件事。代价是运维和责任都压在操作者身上。</p>
+<p>它的「开源」也要打折读：后端 Apache-2.0，前端与移动端是各自仓库的 source-available 许可，商标与品牌另行授权。README 讲 v5，发布号已到 v6，版本号不能当成熟度看。</p>
+<p>所以，如果问题是「今天该不该下单」，三者都不该替你回答。它们能做的好事是把流程、赔率和权限写清楚，签字的手仍然是你自己的。</p>
+<div class="info-box">
+<p><strong>数据核对（2026-11-28）</strong></p>
+<ul>
+<li>星标、fork、创建与推送时间、许可证：三个仓库接口实时值。</li>
+<li>未结条目用分项检索拆分；第三家合计 40 与接口 42 不符，按原值陈列。</li>
+<li>技能数、目录体量、验证字段计数：完整 git 树与技能索引本地统计，未截断。</li>
+<li>10,000 次回放与特斯拉例子、API 报价：取自两份 README 原文。</li>
+<li>版本、许可与实盘四项条件：取自 VERSION、release 接口与 README。</li>
+</ul>
+<p>核对于 2026-11-28。</p>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>三套面向交易场景的开源 agent 工具：技能清单、日内流程与自托管交易平台</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/tradermonty/claude-trading-skills" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/tradermonty/claude-trading-skills" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 8,786 星 / MIT / 74 个技能</span>
+      </a>
+      <a class="plat-card" href="https://github.com/Jakeschincariol/day-trader-skill" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 9,950 星 / MIT / 11 个技能</span>
+      </a>
+      <a class="plat-card" href="https://github.com/OpenByteInc/QuantDinger" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 14,042 星 / Apache-2.0 / v6.0.2</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent%20Skill">#Agent Skill</a>
+      <a href="../../home/home.html?q=%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93">#量化交易</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：GitHub API（repository / search/issues / releases / git tree / contents 原文）与三个仓库的 README.md、skills-index.yaml、VERSION、docs/agent/README.md。核对时间 2026-11-28。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -5,8 +5,24 @@
     <link>https://expectopatronus00.github.io/</link>
     <description>一个 AI 工具与实战的中文学习归档：原创踩坑记录 + 精选转载，每篇都标注来源。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 28 Nov 2026 04:00:04 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 14:31:35 GMT</lastBuildDate>
     <atom:link href="https://expectopatronus00.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>8,786到14,042星：三套交易Agent都没交实盘验收</title>
+      <link>https://expectopatronus00.github.io/post/gh-quant-trio-verification/gh-quant-trio-verification.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-quant-trio-verification/gh-quant-trio-verification.html</guid>
+      <pubDate>Fri, 27 Nov 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>claude-trading-skills 有 74 个技能，验证字段大面积未填；day-trader-skill 用 10,000 次回放算赔率，代码停在十月；QuantDinger 后端 Apache-2.0、前端 source-available。三套交易 Agent 交付层不同，验收缺口也不同。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.1万星、峰值翻倍：GeForce 解锁先过例外清单</title>
+      <link>https://expectopatronus00.github.io/post/gh-zagitta-gpu-unlock/gh-zagitta-gpu-unlock.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-zagitta-gpu-unlock/gh-zagitta-gpu-unlock.html</guid>
+      <pubDate>Fri, 27 Nov 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Zagitta/gpu-unlock 用启动前的内核模块解锁 GeForce 张量速率，README 给出九张卡的 BF16 峰值与负载增幅；但 40/20 系仍是实验性、50 系不支持，版本只有一个预发布包，许可与固件再分发也留着缺口。（转载 · 来源：微信）</description>
+    </item>
     <item>
       <title>2.6万星、85技能：引用可审计，战绩没测出来</title>
       <link>https://expectopatronus00.github.io/post/gh-elementalsouls-claude-bughunter/gh-elementalsouls-claude-bughunter.html</link>

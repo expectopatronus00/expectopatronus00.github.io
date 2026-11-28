@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.1万星、峰值翻倍：GeForce 解锁先过例外清单 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Zagitta/gpu-unlock 用启动前的内核模块解锁 GeForce 张量速率，README 给出九张卡的 BF16 峰值与负载增幅；但 40/20 系仍是实验性、50 系不支持，版本只有一个预发布包，许可与固件再分发也留着缺口。" />
+    <meta name="keywords" content="GitHub, 开源, 本地推理, GPU, Linux" />
+    <meta property="og:title" content="2.1万星、峰值翻倍：GeForce 解锁先过例外清单" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Zagitta/gpu-unlock 用启动前的内核模块解锁 GeForce 张量速率，README 给出九张卡的 BF16 峰值与负载增幅；但 40/20 系仍是实验性、50 系不支持，版本只有一个预发布包，许可与固件再分发也留着缺口。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-zagitta-gpu-unlock/gh-zagitta-gpu-unlock.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-zagitta-gpu-unlock/gh-zagitta-gpu-unlock.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-zagitta-gpu-unlock/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2.1万星、峰值翻倍：GeForce 解锁先过例外清单","description":"Zagitta/gpu-unlock 用启动前的内核模块解锁 GeForce 张量速率，README 给出九张卡的 BF16 峰值与负载增幅；但 40/20 系仍是实验性、50 系不支持，版本只有一个预发布包，许可与固件再分发也留着缺口。","image":"https://expectopatronus00.github.io/post/gh-zagitta-gpu-unlock/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-zagitta-gpu-unlock/gh-zagitta-gpu-unlock.html"},"datePublished":"2026-11-28","dateModified":"2026-11-28"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>2.1万星、峰值翻倍：GeForce 解锁先过例外清单</h1>
+      <p>Zagitta/gpu-unlock 有 21,315 星，README 宣称张量吞吐最高翻倍、九张卡 BF16 峰值提升 65% 到 100%。它不改驱动也不刷 VBIOS，但支持列表、功耗墙和许可条款，决定这张表能不能落到你的机器上。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-11-28</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2.1万星、峰值翻倍：GeForce 解锁先过例外清单 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>给 GeForce 解锁被限制张量算力的项目，卖点是「不刷 VBIOS、不改驱动」，但跑满多少要看卡，也要看负载。</strong></p>
+<p>截至 2026-11-28，Zagitta/gpu-unlock 有 <span class="hl">21,315 星</span>、2,253 fork，2026-10-18 建库，语言是 C，默认分支 main。未结条目 152 个，分项检索拆成 78 个 issue 与 74 个 PR。</p>
+<table>
+<thead><tr><th>字段</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>21,315 / 2,253</td></tr>
+<tr><td>创建 / 推送</td><td>2026-10-18 / 2026-11-18</td></tr>
+<tr><td>未结</td><td>152（78 issue + 74 PR）</td></tr>
+<tr><td>VERSION / Release</td><td>2.0.0 / 仅 1 个预发布</td></tr>
+<tr><td>许可证</td><td>API 字段为 null，README 写 GPL-2.0-only</td></tr>
+</tbody>
+</table>
+<p>它 2026-11-18 入池，是积压最久的一批候选中分数最高的一条。第 10 天复核时星标仍有 2.1 万，但推送停在 11-18，按 88 分保留，不标 stale。README 的标题很直接：你的 GeForce 跑 AI 只有半速，这个项目来修。</p>
+<p>它宣称 FP16 / BF16 / TF32 的张量吞吐最高翻倍，LLM prefill 提升 25–55%，微调提升 25–50%。这些数字指向 issue 区里的用户兼容性报告，不是项目方自己的实验室测试。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>解锁发生在英伟达驱动绑定显卡之前：内核模块先写速度寄存器，再让原版驱动接管。</strong></p>
+<p>README 的说法是：启动时运行解锁，写入速度选择器，做一次 FLR，然后未改动的 nvidia 驱动才绑定卡。因此它既不是 UEFI 应用，也不是打补丁的驱动，不需要刷 VBIOS。</p>
+<table>
+<thead><tr><th>寄存器</th><th>地址</th><th>项目写入值</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>SS0</td><td><code>0x0082381c</code></td><td><code>0x88888888</code></td><td>八个 4 位字段，选满 BF16 等速率</td></tr>
+<tr><td>SS1</td><td><code>0x00823820</code></td><td><code>0x8</code></td><td>4 位字段，对应 IMLA4</td></tr>
+<tr><td>PLM</td><td><code>0x00823804</code></td><td><code>0xffffffff</code></td><td>放开前两个寄存器的写入权限</td></tr>
+</tbody>
+</table>
+<p>文档 How Ampere was unlocked.md 解释了为什么要绕这一圈：每个 4 位字段里，bit 3 是覆盖开关，低 3 位选速率，<code>00</code> 是全速、<code>01</code> 是半速，<code>10</code> 与 <code>11</code> 标为未确认。</p>
+<p>SS0 / SS1 从主机侧写没有效果，先前要由 V67 payload 借一条签名的调试 Booter 路径拿到高权限上下文，改掉 PLM。文档把这条路径写得很清楚，也写明它来自研究性质的早期工作。</p>
+<p>文档把启动拆成六步：PCI 初始化、固件加载、硬件初设、安全启动准备、GSP 引导、运行时初始化。解锁插在安全启动准备附近，动的是固件执行路径，不是驱动接口。</p>
+<p>模块并发解锁所有目标卡，不管几张大约一秒；已被驱动绑定或已断电的卡直接跳过。它还会先清掉主板固件遗留的总线主控位，Supermicro X11 主板即使在选项 ROM 里关掉也会留下这个状态。</p>
+<p>作为显示输出的卡也能解锁：固件帧缓冲在解锁步骤期间继续工作，到卡复位前才移除，屏幕从复位到 nvidia-drm 接管之间会黑一下。开机后手工加载模块，对已经绑定的卡不起作用。</p>
+<div class="info-box">
+<p><strong>数据核对（2026-11-28）</strong></p>
+<ul>
+<li>身份、星标、创建与推送时间：GitHub API 实时值。</li>
+<li>未结拆数：分项检索 78 issue + 74 PR = 152。</li>
+<li>三个寄存器地址与写入值：docs/How Ampere was unlocked.md 原文。</li>
+<li>Release 1 个、tag 1 个：releases 与 tags 接口。</li>
+<li>版本 2.0.0、固件 610.43.03：VERSION 与 firmware/README.md。</li>
+</ul>
+<p>核对于 2026-11-28。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>峰值表里最好看的那一行，恰好也是最受功耗限制的那张卡。</strong></p>
+<p>README 的 BF16 密集矩阵乘表列出九张卡。数值是项目方汇总的用户报告，统一注明在默认功耗墙下测得；它们量的是峰值矩阵乘，不是端到端应用速度。</p>
+<table>
+<thead><tr><th>显卡</th><th>解锁前</th><th>解锁后</th><th>增幅</th></tr></thead>
+<tbody>
+<tr><td>RTX 3060 12 GB</td><td>27 TFLOPS</td><td>51 TFLOPS</td><td>+87%</td></tr>
+<tr><td>RTX 3060 Ti</td><td>37 TFLOPS</td><td>68 TFLOPS</td><td>+82%</td></tr>
+<tr><td>RTX 3070</td><td>40 TFLOPS</td><td>72 TFLOPS</td><td>+81%</td></tr>
+<tr><td>RTX 3080 10 GB</td><td>65 TFLOPS</td><td>113 TFLOPS</td><td>+73%</td></tr>
+<tr><td>RTX 3090</td><td>75 TFLOPS</td><td>125 TFLOPS</td><td>+65%</td></tr>
+<tr><td>RTX 3090 Ti（450 W）</td><td>88 TFLOPS</td><td>157 TFLOPS</td><td>+80%</td></tr>
+<tr><td>RTX 4070 Ti</td><td>81 TFLOPS</td><td>150 TFLOPS</td><td>+84%</td></tr>
+<tr><td>RTX 4080</td><td>104 TFLOPS</td><td>193 TFLOPS</td><td>+87%</td></tr>
+<tr><td>RTX 4090</td><td>165 TFLOPS</td><td>329 TFLOPS</td><td>+100%（峰值 MMA）</td></tr>
+</tbody>
+</table>
+<p>README 自己加了一句限制：4090 先撞功耗墙，不是先缺张量核，默认功耗下的大 GEMM 增幅远低于峰值。换张卡看另一组数字更有意义。</p>
+<p>README 还写「输出位级一致，只改速度」，并把跑分来源指向 issue 区的兼容性报告。这个说法没有第三方复测支撑，读表格时应把它当项目方汇总，而不是独立基准。</p>
+<table>
+<thead><tr><th>负载</th><th>README 给的幅度</th></tr></thead>
+<tbody>
+<tr><td>LLM prefill / 提示处理</td><td>+25–55%；首 token 时延低 25–30%</td></tr>
+<tr><td>BF16 的 LoRA 与全量微调</td><td>+25–50%</td></tr>
+<tr><td>FP16 / BF16 图像生成</td><td>+30–55%</td></tr>
+<tr><td>Wan 2.2 视频生成的 BF16 计算</td><td>+15–20%</td></tr>
+<tr><td>FlashAttention / SDPA 核</td><td>+50–60%</td></tr>
+<tr><td>GGUF 量化的 llama.cpp / Ollama</td><td>0–15%，多在长上下文</td></tr>
+<tr><td>LLM decode、INT8 / FP8 / INT4、游戏与 FP32 CUDA</td><td>无变化</td></tr>
+</tbody>
+</table>
+<p>支持矩阵也要看：RTX 30 系标为稳定、引用 100+ 用户报告；RTX 40 与 RTX 20 系都是实验性；RTX 50 系不支持。只支持 Linux，Windows 由另一个仓库移植，README 写的是 YMMV。</p>
+<p>笔记本更麻烦：独显一旦完全断电，解锁会静默丢失。README 建议在 <code>/etc/modprobe.d/</code> 加 <code>NVreg_DynamicPowerManagement=0x00</code>，但明确说结果因机型而异。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>装包只要一条 make install，真正决定成败的是内核命令行、initramfs 顺序和休眠恢复。</strong></p>
+<p>最小安装是四步：<code>git clone</code> 仓库、<code>cd gpu-unlock</code>、<code>make install</code>，然后把 <code>gpu_unlock.targets=all</code> 追加到内核命令行，保留原有参数。</p>
+<p>也可以只解锁指定卡：填 <code>lspci -D</code> 打印的完整 PCI 名，多个地址用逗号分隔。模块默认什么都不做，没有这个参数就不会动任何卡；混写 all 与地址会被记录并忽略。</p>
+<table>
+<thead><tr><th>发行版</th><th>安装目标</th><th>底层动作</th></tr></thead>
+<tbody>
+<tr><td>Arch / CachyOS</td><td><code>make install-arch</code></td><td>makepkg -sif</td></tr>
+<tr><td>Debian / Ubuntu / Mint</td><td><code>make install-deb</code></td><td>build-dep、dpkg-buildpackage、apt install</td></tr>
+<tr><td>Fedora / RHEL</td><td><code>make install-rpm</code></td><td>dnf builddep、rpmbuild、dnf install</td></tr>
+<tr><td>其他发行版</td><td>自选兼容目标</td><td>依赖 /etc/os-release 的 ID 与 ID_LIKE</td></tr>
+</tbody>
+</table>
+<p>它靠 initramfs drop-in 把模块排在 nvidia 之前：mkinitcpio、initramfs-tools、dracut 各有对应配置文件。README 特意说明没有 <code>softdep nvidia pre:</code> 规则，因为 kmod 只认第一条，容易被别的包覆盖。</p>
+<p>构建时通过 HTTPS 下载英伟达与 CachyOS 的输入，固件只在构建目录和安装包里生成。输入缓存在 <code>~/.cache/gpu-unlock/inputs</code>，可用 <code>INPUTS=</code> 覆盖；Debian 的 dpkg-buildpackage 本身不联网。</p>
+<p>README 强调 <code>make dist</code> 归档、Debian 源码包和 <code>.nosrc.rpm</code> 都不含英伟达压缩包或生成好的固件。FAQ 说驱动版本没有硬依赖，610.43.03 只是为了提取固件；官方没有网站、币或一键安装器。</p>
+<p>验证用 <code>journalctl -k -b | grep gpu_unlock</code> 和 <code>lspci -nnk -s 0000:[ID]:00.0</code>。睡眠到 RAM 会清掉速度选择器，恢复时模块重新解锁，大约多花一秒；休眠不覆盖，可以用 <code>gpu_unlock.resume=0</code> 关掉自动重解锁。</p>
+<p>AGENTS.md 还定了反馈规矩：解锁成功带跑分请去 discussion #238 留言，不要开 issue；只有解锁失败、没有提速或过后失效才开，并按失败模板填写。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>这不是装上就永久生效的开关：发版、许可和实验证据三处都还留着缺口。</strong></p>
+<p>VERSION 文件写 2.0.0，README 徽章也写 2.0.0；但 releases 接口只有一个 10-27 发布的 unraid 预发布包，16 个资产，tags 接口也只有 unraid 一个标签。常规 Linux 安装走的是从源码打本地包，不是下载正式发行版。</p>
+<table>
+<thead><tr><th>口径</th><th>一边</th><th>另一边</th></tr></thead>
+<tbody>
+<tr><td>许可证</td><td>API 的 license 为 null</td><td>README 写 GPL-2.0-only，licenses/ 有 3 份文本</td></tr>
+<tr><td>版本</td><td>VERSION = 2.0.0</td><td>Release 仅 1 个预发布 unraid</td></tr>
+<tr><td>证据</td><td>firmware/README.md 指向 docs/STAGE1.md</td><td>docs/ 只有 1 个文件，该路径返回 404</td></tr>
+</tbody>
+</table>
+<p>README 说「英伟达出新驱动也不用重做」，但固件输入被钉在 610.43.03，构建时才提取并生成。这两句口径并不完全一致：至少从仓库看，版本更新仍要重新走一次本地打包流程。</p>
+<p>licenses/ 里三份文本各有归属：GPL-2.0 给内核模块和本地打包，NVIDIA-MIT 保留被检查源码的版权声明，CMP40HX-MIT 来自 EFI 参考实现。它们都不等于给固件商用分发开了绿灯。</p>
+<p>NOTICE.md 说得很直白：GSP 固件从 610.43.03 包里逐字节提取，仍受英伟达条款约束；项目「不声称获得再分发批准」，公开分发前要通读协议。个人本地打包才是它设定的初始交付目标。</p>
+<p>同一份 NOTICE 还写着重构后的路径「仍需要一次硬件复测」，而它引用的 Stage 1 证据文档在仓库里并不存在。README 里 40 系与 20 系的实验性标注，和这里的不确定是同一件事。</p>
+<p>issue 区 152 个未结里有 74 个 PR，仓库推送停在 11-18，最近三条提交的作者日期是 10-28。2.1 万星说明需求真实，不等于这条解锁路径已经稳定。</p>
+<p><strong>它适合愿意读内核日志、核对功耗并接受重启与睡眠边界的 30 系 Linux 台式机用户；要Windows、50 系或开箱即用的正式发版，先别把峰值翻倍当成购买理由。</strong></p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>启动时解锁 GeForce 张量速率的 Linux 内核模块，附九张卡的峰值与负载表</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/Zagitta/gpu-unlock" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/Zagitta/gpu-unlock" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 21,315 星 / C / 2.0.0</span>
+      </a>
+      <a class="plat-card" href="https://github.com/Zagitta/gpu-unlock/blob/main/docs/How%20Ampere%20was%20unlocked.md" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">机制文档</span>
+        <span class="pd">How Ampere was unlocked.md · 寄存器与启动路径</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86">#本地推理</a>
+      <a href="../../home/home.html?q=GPU">#GPU</a>
+      <a href="../../home/home.html?q=Linux">#Linux</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：GitHub API（metadata / search/issues / releases / tags / contents 逐目录计数）与 Zagitta/gpu-unlock 仓库 README.md、VERSION、docs/How Ampere was unlocked.md、firmware/README.md、firmware/NOTICE.md、AGENTS.md 原文。核对时间 2026-11-28。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

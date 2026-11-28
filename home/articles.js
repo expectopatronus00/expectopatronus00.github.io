@@ -3,6 +3,24 @@
 // url 字段使用相对 home/ 目录的路径（../post/xxx/xxx.html），首页渲染时需去掉 ../ 前缀
 window.articles = [
           {
+            id: 'gh-quant-trio-verification',
+            title: '8,786到14,042星：三套交易Agent都没交实盘验收',
+            url: '../post/gh-quant-trio-verification/gh-quant-trio-verification.html',
+            summary: 'claude-trading-skills 有 74 个技能，验证字段大面积未填；day-trader-skill 用 10,000 次回放算赔率，代码停在十月；QuantDinger 后端 Apache-2.0、前端 source-available。三套交易 Agent 交付层不同，验收缺口也不同。',
+            category: 'AI 编程',
+            date: '2026-11-28',
+            tags: ["GitHub","开源","Agent Skill","量化交易","MCP"],
+          },
+          {
+            id: 'gh-zagitta-gpu-unlock',
+            title: '2.1万星、峰值翻倍：GeForce 解锁先过例外清单',
+            url: '../post/gh-zagitta-gpu-unlock/gh-zagitta-gpu-unlock.html',
+            summary: 'Zagitta/gpu-unlock 用启动前的内核模块解锁 GeForce 张量速率，README 给出九张卡的 BF16 峰值与负载增幅；但 40/20 系仍是实验性、50 系不支持，版本只有一个预发布包，许可与固件再分发也留着缺口。',
+            category: 'AI 编程',
+            date: '2026-11-28',
+            tags: ["GitHub","开源","本地推理","GPU","Linux"],
+          },
+          {
             id: 'gh-elementalsouls-claude-bughunter',
             title: '2.6万星、85技能：引用可审计，战绩没测出来',
             url: '../post/gh-elementalsouls-claude-bughunter/gh-elementalsouls-claude-bughunter.html',
