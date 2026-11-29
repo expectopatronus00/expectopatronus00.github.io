@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.3万星、124张镜头卡：片子能改，账要另算 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Vincentwei1021/video-shotcraft 把产品宣传片拆成 124 张镜头卡与可编辑的 Remotion 工程，附八阶段流水线和剪映导出；但 150 条样片不等于卡数，音效、BGM 与渲染引擎各有独立授权，Windows 剪映导出未真机验证。" />
+    <meta name="keywords" content="GitHub, 开源, Agent Skill, 视频, Remotion" />
+    <meta property="og:title" content="2.3万星、124张镜头卡：片子能改，账要另算" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Vincentwei1021/video-shotcraft 把产品宣传片拆成 124 张镜头卡与可编辑的 Remotion 工程，附八阶段流水线和剪映导出；但 150 条样片不等于卡数，音效、BGM 与渲染引擎各有独立授权，Windows 剪映导出未真机验证。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-vincentwei1021-video-shotcraft/gh-vincentwei1021-video-shotcraft.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-vincentwei1021-video-shotcraft/gh-vincentwei1021-video-shotcraft.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-vincentwei1021-video-shotcraft/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2.3万星、124张镜头卡：片子能改，账要另算","description":"Vincentwei1021/video-shotcraft 把产品宣传片拆成 124 张镜头卡与可编辑的 Remotion 工程，附八阶段流水线和剪映导出；但 150 条样片不等于卡数，音效、BGM 与渲染引擎各有独立授权，Windows 剪映导出未真机验证。","image":"https://expectopatronus00.github.io/post/gh-vincentwei1021-video-shotcraft/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-vincentwei1021-video-shotcraft/gh-vincentwei1021-video-shotcraft.html"},"datePublished":"2026-11-29","dateModified":"2026-11-29"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>2.3万星、124张镜头卡：片子能改，账要另算</h1>
+      <p>video-shotcraft 有 23,358 星，124 张镜头卡对应 150 条样片。它不生成画面，而是让编码 agent 用真实截图和 Remotion 代码逐镜头画片，交付可编辑工程；免费的是技能，音效与渲染引擎各有一本账。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-11-29</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2.3万星、124张镜头卡：片子能改，账要另算 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>它不是视频生成器，而是一套让编码 agent 用真实截图和 Remotion 代码逐镜头做产品片的制作库。</strong></p>
+<p>截至 2026-11-29，Vincentwei1021/video-shotcraft 有 <span class="hl">23,358 星</span>、2,126 fork，2026-07-19 建库，当天仍有推送。未结条目只有 4 个，分项检索拆成 3 个 issue 和 1 个 PR；15 人贡献过代码。</p>
+<table>
+<thead><tr><th>字段</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>23,358 / 2,126</td></tr>
+<tr><td>创建 / 推送</td><td>2026-07-19 / 2026-11-29</td></tr>
+<tr><td>未结</td><td>4（3 issue + 1 PR）</td></tr>
+<tr><td>许可证 / 语言</td><td>Apache-2.0 / TypeScript</td></tr>
+<tr><td>贡献者 / Release</td><td>15 人 / 2 个，均为媒体资产</td></tr>
+</tbody>
+</table>
+<p>它 2026-11-18 入池，第 11 天复核时星标仍在 2.3 万量级，推送日期就是今天，按 84 分保留，不标 stale。README 有六种语言版本，除英语外还有简繁中文、日语、俄语和土耳其语。</p>
+<p>仓库自述的口径很清楚：<span class="hl">124 张镜头配方卡</span>、150 条动态样片，每一帧都由代码画出，交付的是可继续编辑的工程，不是一段不可改的 MP4。</p>
+<p>这个区别决定了后文的判断：它卖的是制作方法和验收流程。成片质量取决于你提供的页面截图、文案和素材授权，模型不替你凭空长出产品画面。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>每支片先选一种生产模式，镜头卡和 demo 源码才是参数的真正来源。</strong></p>
+<p>SKILL.md 把完整宣传片切成三种互不合并的模式，单镜头是第四条路线。用户点名 Ink Press 模板或点名镜头卡时视为约束已定，agent 不再重复询问。</p>
+<table>
+<thead><tr><th>模式</th><th>入口</th><th>怎么推进</th></tr></thead>
+<tbody>
+<tr><td>直接用模板</td><td>template/TEMPLATE.md</td><td>按既有镜头结构替换截图、文案与品牌信息</td></tr>
+<tr><td>自主自由创作</td><td>references/pipeline.md</td><td>Agent 自行决策并连续执行，不逐阶段等待确认</td></tr>
+<tr><td>共同创作</td><td>guided-free-creation.md</td><td>五个节点确认后再从阶段 4 接入流水线</td></tr>
+<tr><td>单镜头 / 单动效</td><td>references/shots/</td><td>读卡全文并定位准确 demo，适配到目标素材</td></tr>
+</tbody>
+</table>
+<p>自主自由创作走 pipeline.md 的八阶段，方向性问题留在昂贵的逐镜头实现之前。模板路线不进这条流水线，只借用其中的素材采集方法。</p>
+<table>
+<thead><tr><th>阶段</th><th>核心动作</th><th>产物</th></tr></thead>
+<tbody>
+<tr><td>0 产品理解</td><td>只读检查定位、页面、视觉 tokens 与数据风险</td><td>产品简报、决策表</td></tr>
+<tr><td>1 视觉方向</td><td>纯 HTML/CSS 做 2–3 张 1920×1080 静态帧</td><td>styleframe、动效 tokens</td></tr>
+<tr><td>2 功能映射</td><td>扫全部镜头卡 frontmatter，按能量曲线选卡</td><td>功能到镜头对应表</td></tr>
+<tr><td>3 分镜放行</td><td>写时间、镜头、动效、关键画面的四列表</td><td>定案分镜</td></tr>
+<tr><td>4–6 制作</td><td>采集最终素材、逐镜头实现、声音设计与卡拍</td><td>Remotion 工程与音频</td></tr>
+<tr><td>7 验收</td><td>静帧自检、整片重渲、独立 subagent 终检</td><td>带帧号证据的报告</td></tr>
+</tbody>
+</table>
+<p>阶段 1 要求先做静态 styleframe 并截图验证字体、色板和材质，而不是先渲视频；有参考片时先抽约 100 帧拼成 contact sheet 做手法拆解。</p>
+<p>表现真实页面必须起本地服务，用无头浏览器截全页 2 倍纹理、元素级抠图和 layout.json 坐标表。手搓 UI 只限非复刻场景，达不到出版级质感就回到截图路线。</p>
+<p>镜头卡只给语义和参数表。文档要求先读 gallery/api/library.json 校验卡名与样式键，再读对应 demo 的 TSX；卡上标过「已知坑」的参数不得降档。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>124 张卡不是 150 个样片：卡是配方，样片是同一配方下的不同实现。</strong></p>
+<p>README 写 2026-10 把 216 个 demo 全部打磨复核，最好的版本收进 124 张卡和 150 条样片。我们按 references/shots 的十个分类逐目录数了 .md 文件，合计正好 124。</p>
+<table>
+<thead><tr><th>分类</th><th>配方卡</th><th>样片</th></tr></thead>
+<tbody>
+<tr><td>Opening &amp; Brand</td><td>11</td><td>11</td></tr>
+<tr><td>Camera</td><td>10</td><td>13</td></tr>
+<tr><td>Transitions</td><td>15</td><td>19</td></tr>
+<tr><td>Typography</td><td>22</td><td>25</td></tr>
+<tr><td>UI Entrance</td><td>21</td><td>22</td></tr>
+<tr><td>Interaction</td><td>11</td><td>13</td></tr>
+<tr><td>Data</td><td>5</td><td>9</td></tr>
+<tr><td>Light &amp; Emphasis</td><td>15</td><td>23</td></tr>
+<tr><td>Rhythm</td><td>8</td><td>8</td></tr>
+<tr><td>Outro</td><td>6</td><td>7</td></tr>
+<tr><td><strong>合计</strong></td><td><strong>124</strong></td><td><strong>150</strong></td></tr>
+</tbody>
+</table>
+<p>从画廊复制的是卡名，一个配方可以对应多个样式变体。把 150 当成「150 个技能」会误判库的规模，也会在让 agent 挑卡时少掉一层选择。</p>
+<table>
+<thead><tr><th>交付物</th><th>规格 / 入口</th></tr></thead>
+<tbody>
+<tr><td>成片</td><td>MP4，1920×1080，30 fps，h264，带音乐与音效设计</td></tr>
+<tr><td>Remotion 工程</td><td>每个镜头都是可改的 React 组件</td></tr>
+<tr><td>Motion Workbench</td><td>交付后自动打开，本地 5198 端口</td></tr>
+<tr><td>剪映草稿</td><td>可选，分镜片段、字幕轨与音效 / BGM 分轨</td></tr>
+<tr><td>社交发布</td><td>可选，Upload-Post 覆盖多个平台，先 dry-run</td></tr>
+</tbody>
+</table>
+<p>验收规则细到帧：品牌字标落定留至少 1 秒，批量动效收尾留 0.5 秒静止，开场主体动作给足 3 秒； slam 全片不超过 3 处，卡拍误差回测不超过 3 帧。</p>
+<p>时间线禁用 Date.now() 与 Math.random()，伪随机要固定种子；交付前由干净上下文的 subagent 按 final-review.md 出带帧号证据的报告，首检不交给用户。</p>
+<div class="info-box">
+<p><strong>数据核对（2026-11-29）</strong></p>
+<ul>
+<li>身份与热度：GitHub API 元数据，未结按 issue / PR 分项检索。</li>
+<li>镜头规模：README 的 124 / 150 / 216；124 张卡按十个分类目录逐个数得。</li>
+<li>交付规格：README 的 What you get 表，工作台端口见 SKILL.md。</li>
+<li>质量阈值：SKILL.md 核心理念与 references/pipeline.md 阶段 7。</li>
+<li>发版：releases / tags 接口各 2 条，均为媒体资产包。</li>
+</ul>
+<p>核对于 2026-11-29。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>安装只是软链和一条命令，真正的门槛在渲染环境与素材准备。</strong></p>
+<p>README 给三种入口：把仓库链接交给 agent、用 skills CLI，或手工克隆后软链到 Claude Code 与 Codex 的技能目录。中国大陆可从 AtomGit 镜像克隆。</p>
+<table>
+<thead><tr><th>方式</th><th>命令 / 动作</th></tr></thead>
+<tbody>
+<tr><td>交给 agent</td><td>Install this skill for me: 仓库链接</td></tr>
+<tr><td>skills CLI</td><td><code>npx skills add Vincentwei1021/video-shotcraft</code></td></tr>
+<tr><td>手工安装</td><td>git clone 后 <code>ln -s</code> 到 <code>~/.claude/skills/</code> 或 <code>~/.codex/skills/</code></td></tr>
+</tbody>
+</table>
+<p>运行环境分四块：Node.js 与 npm 负责 Remotion 渲染和工作台，ffmpeg / ffprobe 负责抽帧检查，uv 只用于 BGM 节拍分析，puppeteer 只在抓页面时按需安装。</p>
+<p>Remotion 首次渲染会自己下载 headless Chrome。文档写明只在 macOS 上做过完整测试，Linux 能跑，但无头环境有三个已知障碍。</p>
+<table>
+<thead><tr><th>障碍</th><th>处理办法</th></tr></thead>
+<tbody>
+<tr><td>低核机器报并发上限</td><td>给 remotion 传 <code>--concurrency=1</code></td></tr>
+<tr><td>旧 headless 模式被移除</td><td>改用 chrome-headless-shell 二进制</td></tr>
+<tr><td>remotion.media 不可达</td><td>用 <code>--browser-executable</code> 指向本地文件</td></tr>
+</tbody>
+</table>
+<p>模板工程可直接 <code>npm install</code>，再执行 <code>npx remotion render src/index.ts AiflPromo out/promo.mp4</code>。根目录的 <code>npm test</code> 只跑 helpers 的纯函数单测，冒烟渲染与音效回归另有脚本。</p>
+<p>交付后 agent 主动运行 <code>node workbench/scripts/open.mjs &lt;project&gt;</code>，片子按镜头、转场、字幕、音效拆轨；改完文案、字号或变速后，再由工作台导出成片。</p>
+<p>音效从 Freesound 现场搜索下载，默认 CC0、允许署名时可选 CC BY，拿到的是 MP3 预览；5 首 BGM 留在 assets/audio/bgm，模板自带的历史音频只用于原样播放与回归。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>免费的是技能本体；渲染引擎、素材授权和后期可改性各自另算。</strong></p>
+<p>代码与文档是 Apache-2.0，但 README 把授权拆成四层。Remotion 另有自己的许可：个人与小团队免费，公司可能需要付费。Freesound 文件按各自详情页许可处理，BGM 要看随附的来源文件。</p>
+<table>
+<thead><tr><th>层次</th><th>许可口径</th></tr></thead>
+<tbody>
+<tr><td>代码与文档</td><td>Apache-2.0</td></tr>
+<tr><td>Freesound 音效</td><td>逐文件核对，保留清单与必要署名</td></tr>
+<tr><td>BGM / 模板历史音频</td><td>分别看两份 ATTRIBUTION 文件</td></tr>
+<tr><td>Remotion 引擎</td><td>独立许可，公司可能需付费</td></tr>
+</tbody>
+</table>
+<p>版本口径也值得留意。插件清单写 1.0.0，仓库根 package.json 只是 vitest 测试入口、没有版本号；releases 与 tags 各 2 条，都是媒体资产包：gallery-media 有 215 个附件，showcase-media 有 55 个。</p>
+<p>issue #137 说转场把内容和主题一起烘死了，剪辑时不能单独给片段换转场。这意味着工作台的可编辑有边界，剪映草稿也要看平台：Mac 剪映 11.2 实测通过，Windows 模块按上游路径实现但未做真机验证。</p>
+<p>未结的 3 个 issue 里，一条是作品投稿，一条是请求上架技能市场；唯一的开放 PR 给文档加一个可选的品牌分析步骤，提交者自己声明是那个工具作者。2.3 万星对应的开放 PR 只有 1 个。</p>
+<p>模板截图是演示素材，正式发布前要换成自己的产品页面，并检查客户、个人或内部数据是否需要脱敏。这一步文档写了，但不会由模型替你判断哪些数据敏感。</p>
+<p><strong>它适合愿意搭好 Node、ffmpeg 与无头浏览器环境、并接受逐帧自检的团队；想把它当一键生成器的，先确认截图授权、Remotion 商用许可和剪映平台这三项，再决定要不要点星。</strong></p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>让编码 agent 用真实页面和 Remotion 做可编辑产品片的镜头卡库</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/Vincentwei1021/video-shotcraft" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/Vincentwei1021/video-shotcraft" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 23,358 星 / TypeScript / 124 张卡</span>
+      </a>
+      <a class="plat-card" href="https://vincentwei1021.github.io/video-shotcraft/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">动态画廊</span>
+        <span class="pd">Gallery · 150 条样片可按镜头名挑选</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent%20Skill">#Agent Skill</a>
+      <a href="../../home/home.html?q=%E8%A7%86%E9%A2%91">#视频</a>
+      <a href="../../home/home.html?q=Remotion">#Remotion</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：GitHub API（metadata / search/issues / releases / tags / contents 逐目录计数）与 Vincentwei1021/video-shotcraft 仓库 README.md、SKILL.md、references/pipeline.md、.claude-plugin/plugin.json 原文。核对时间 2026-11-29。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -3,6 +3,33 @@
 // url 字段使用相对 home/ 目录的路径（../post/xxx/xxx.html），首页渲染时需去掉 ../ 前缀
 window.articles = [
           {
+            id: 'gh-dream-num-univer',
+            title: '3.2万星AI Office：开源仓只有表格和文档',
+            url: '../post/gh-dream-num-univer/gh-dream-num-univer.html',
+            summary: 'dream-num/univer 把表格与文档的编辑内核开源，3.2 万星、126 个 Release；Slides、Server SDK 与 AI SDK 扩展单独授权，SECURITY.md 还停在「未到 1.0」。',
+            category: 'AI 编程',
+            date: '2026-11-29',
+            tags: ["GitHub","开源","Office SDK","Agent","TypeScript"],
+          },
+          {
+            id: 'gh-vincentwei1021-video-shotcraft',
+            title: '2.3万星、124张镜头卡：片子能改，账要另算',
+            url: '../post/gh-vincentwei1021-video-shotcraft/gh-vincentwei1021-video-shotcraft.html',
+            summary: 'Vincentwei1021/video-shotcraft 把产品宣传片拆成 124 张镜头卡与可编辑的 Remotion 工程，附八阶段流水线和剪映导出；但 150 条样片不等于卡数，音效、BGM 与渲染引擎各有独立授权，Windows 剪映导出未真机验证。',
+            category: 'AI 编程',
+            date: '2026-11-29',
+            tags: ["GitHub","开源","Agent Skill","视频","Remotion"],
+          },
+          {
+            id: 'gh-google-labs-stitch-skills',
+            title: '1.4万星、16个技能：官方出品不等于官方支持',
+            url: '../post/gh-google-labs-stitch-skills/gh-google-labs-stitch-skills.html',
+            summary: 'Google Labs 的 stitch-skills 有 13,953 星、16 个技能与 3 个插件，Apache-2.0。README 与 SECURITY.md 都写明非官方支持产品，安全支持表只列 0.1.x，而六份 plugin.json 都是 1.0.0；能力还依赖仓库外的 Stitch MCP。',
+            category: 'AI 编程',
+            date: '2026-11-29',
+            tags: ["GitHub","开源","Agent Skill","设计工具"],
+          },
+          {
             id: 'gh-quant-trio-verification',
             title: '8,786到14,042星：三套交易Agent都没交实盘验收',
             url: '../post/gh-quant-trio-verification/gh-quant-trio-verification.html',

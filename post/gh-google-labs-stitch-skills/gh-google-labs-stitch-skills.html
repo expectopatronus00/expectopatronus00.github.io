@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.4万星、16个技能：官方出品不等于官方支持 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Google Labs 的 stitch-skills 有 13,953 星、16 个技能与 3 个插件，Apache-2.0。README 与 SECURITY.md 都写明非官方支持产品，安全支持表只列 0.1.x，而六份 plugin.json 都是 1.0.0；能力还依赖仓库外的 Stitch MCP。" />
+    <meta name="keywords" content="GitHub, 开源, Agent Skill, 设计工具" />
+    <meta property="og:title" content="1.4万星、16个技能：官方出品不等于官方支持" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Google Labs 的 stitch-skills 有 13,953 星、16 个技能与 3 个插件，Apache-2.0。README 与 SECURITY.md 都写明非官方支持产品，安全支持表只列 0.1.x，而六份 plugin.json 都是 1.0.0；能力还依赖仓库外的 Stitch MCP。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-google-labs-stitch-skills/gh-google-labs-stitch-skills.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-google-labs-stitch-skills/gh-google-labs-stitch-skills.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-google-labs-stitch-skills/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.4万星、16个技能：官方出品不等于官方支持","description":"Google Labs 的 stitch-skills 有 13,953 星、16 个技能与 3 个插件，Apache-2.0。README 与 SECURITY.md 都写明非官方支持产品，安全支持表只列 0.1.x，而六份 plugin.json 都是 1.0.0；能力还依赖仓库外的 Stitch MCP。","image":"https://expectopatronus00.github.io/post/gh-google-labs-stitch-skills/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-google-labs-stitch-skills/gh-google-labs-stitch-skills.html"},"datePublished":"2026-11-29","dateModified":"2026-11-29"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>1.4万星、16个技能：官方出品不等于官方支持</h1>
+      <p>13,953 星、16 个技能、3 个插件，stitch-skills 把设计到代码写成 agent 说明书。README 与 SECURITY.md 却写明：非官方支持产品，安全表停在 0.1.x，仓库发的却是 1.0.0。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-11-29</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.4万星、16个技能：官方出品不等于官方支持 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>13,953 星、16 个技能、3 个插件，但这套 Google Labs 仓库在两份文件里写明：它不是 Google 官方支持的产品。</strong></p>
+<p>google-labs-code/stitch-skills 创建于 2026-01-16，11-28 仍在推送，Apache-2.0，主语言 TypeScript。它把 Google Stitch 的设计流程拆成 agent 技能，按 Agent Skills 标准打包。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>13,953 / 1,707</td><td>仓库接口（11-29 核）</td></tr>
+<tr><td>未结条目</td><td>25（12 issue + 13 PR）</td><td>仓库 + search/issues</td></tr>
+<tr><td>创建 / 推送</td><td>01-16 / 11-28</td><td>仓库接口</td></tr>
+<tr><td>文件树</td><td>164 条目 / 101 blob / 559,712 字节</td><td>完整 tree，未截断</td></tr>
+<tr><td>发布 / 提交</td><td>2 个 tag / 2 个 release；130 次提交</td><td>API 分页</td></tr>
+</tbody>
+</table>
+<p>入池时是 11-18 的积压条目，本次复核星标仍在涨、仓库前一天还有推送，热度没有衰减，按原分数成稿。贡献者 26 个账号，JLXIA 一人 68 次提交，占 130 次的 52.3%。</p>
+<p>版本只有两条线：v0.1 发布于 03-04，v1.0 发布于 05-18。此后 main 上又走了 78 次提交，但没有第三个 release。两次发布都没有附带任何资产文件。</p>
+<p>README 点名六种宿主：Codex、Antigravity、Gemini CLI、Claude Code、Cursor 和 OpenCode。前五种写的是市场或命令安装，OpenCode 后面单独括注了「manual install」。「兼容」在这份文档里分两档。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>技能是给 agent 看的流程说明书；跑脚本的是本地环境，出设计的是仓库外的 Stitch MCP。</strong></p>
+<ul>
+<li>SKILL.md：任务的「Mission Control」，告诉 agent 何时触发、按什么顺序做。</li>
+<li>scripts：执行器，负责校验、抓页面、上传资源。</li>
+<li>resources：清单与风格指南，作为知识库被调用。</li>
+<li>examples：语法正确的参考样例，供校验器比对。</li>
+</ul>
+<p>README 的前置条件写得直接：这些技能要求 Stitch MCP 已经在 agent 环境里配好并运行，还要完成服务端注册和环境变量、凭据设置。<span class="hl">装插件不等于拿到服务权限</span>。</p>
+<table>
+<thead><tr><th>插件</th><th>技能数</th><th>负责什么</th></tr></thead>
+<tbody>
+<tr><td>stitch-design</td><td>6</td><td>代码转设计、生成与编辑屏幕、设计系统、静态 HTML、上传</td></tr>
+<tr><td>stitch-build</td><td>5</td><td>React、React Native、Vite 仪表盘、Remotion、shadcn/ui</td></tr>
+<tr><td>stitch-utilities</td><td>5</td><td>DESIGN.md、提示词增强、SITE.md、构建循环、审美约束</td></tr>
+</tbody>
+</table>
+<p>分发层比 README 复杂一点：完整树里有 6 份 plugin.json，每个插件两份——根目录一份，<code>.codex-plugin/</code> 下再一份。六份的版本号都是 <code>1.0.0</code>，字段结构并不相同。</p>
+<p>marketplace.json 给三个插件都标了 <code>authentication: ON_INSTALL</code>。这是市场安装层的策略字段，覆盖不了 README 要求的那套 MCP 凭据，两处「认证」说的不是一回事。</p>
+<p>市场里三个条目的 source 都是 local，路径分别指向仓库内的三个插件目录。安装器取的是这份代码快照，不是 release 包；这也解释了为什么 05-18 之后的代码可以直接被装走。</p>
+<p>README 为 16 个技能各配了提示词示例，从「把前端代码上传到 Stitch 项目」到「生成五页作品集网站」。这些例子承担了触发条件说明书的角色，agent 靠它们判断何时调哪个技能。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>16 份 SKILL.md 只占仓库字节的 25.5%；体积最大的部分是把网页抓成静态 HTML 的脚本，不是设计提示词。</strong></p>
+<table>
+<thead><tr><th>范围</th><th>文件数</th><th>字节</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td>stitch-design</td><td>30</td><td>253,566</td><td>45.3%</td></tr>
+<tr><td>stitch-build</td><td>47</td><td>197,317</td><td>35.3%</td></tr>
+<tr><td>stitch-utilities</td><td>17</td><td>81,596</td><td>14.6%</td></tr>
+<tr><td>根目录</td><td>5</td><td>24,332</td><td>4.3%</td></tr>
+</tbody>
+</table>
+<p>extract-static-html 一个技能就占 8 个文件、128,422 字节，其中 <code>snapshot.ts</code> 单文件 56,088 字节。另有 13 个 scripts 文件、13 个 examples 文件和 15 个 resources 文件。</p>
+<p>README 画的骨架要求每个技能都有 scripts、resources、examples 三个子目录；实测三类文件数分别是 13、15、13，不是 16 个技能各配齐一套。骨架是目标形态，不是当前事实。</p>
+<p>全仓只有 6 个 <code>.test.mjs</code> 文件。校验 workflow 跑两件事：遍历这些测试，以及为 react-components 与 react-native 各跑一次 gold-standard 校验。抓页面那条最重的链路，没有对应的 gold-standard 步骤。</p>
+<p>命名也不统一：16 份技能里 8 份的名字带 <code>stitch::</code> 前缀，另外 8 份是普通短横线名。全部 16 份 frontmatter 只有 name、description、allowed-tools 三个键，没有可机器读取的依赖字段。</p>
+<table>
+<thead><tr><th>命名形式</th><th>数量</th><th>例子</th></tr></thead>
+<tbody>
+<tr><td>带 stitch:: 前缀</td><td>8</td><td>generate-design、react-components、upload-to-stitch</td></tr>
+<tr><td>普通 kebab-case</td><td>8</td><td>design-md、remotion、stitch-loop</td></tr>
+</tbody>
+</table>
+<p>v1.0 的发布说明与当前目录对得上：新增 code-to-design 等技能，把多个设计类技能并入 generate-design，再把全部技能重组进三个插件。README 三张表合计 16 行，与文件树数量一致。</p>
+<p>两个仍开放的 issue 说明了后果。#39（03-24）报告带冒号的名字让 copilot-cli 拒绝加载；#68（06-07）报告 generate-design 的编辑流程调 <code>edit_screens</code> 返回成功却不落库，并指向上游 stitch-sdk#361。两者都是用户报告，不是维护者确认的结论。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>先接 Stitch MCP，再挑安装路径；Codex 走市场，Claude Code 与 Cursor 走 npx，OpenCode 得手工改名。</strong></p>
+<table>
+<thead><tr><th>宿主</th><th>做法</th><th>要注意什么</th></tr></thead>
+<tbody>
+<tr><td>Codex</td><td><code>codex plugin marketplace add</code> 加仓库，再装三个插件</td><td>可用 --sparse 只拉四个路径，加快克隆</td></tr>
+<tr><td>Claude Code / Cursor</td><td><code>npx plugins add</code>，分别指定 project 与 workspace 范围</td><td>装到当前项目或工作区，不是全局</td></tr>
+<tr><td>OpenCode</td><td>复制技能目录到 <code>.opencode/skills</code>，另配远程 MCP</td><td>名字要改成 kebab-case 并与目录一致</td></tr>
+</tbody>
+</table>
+<ul>
+<li>前置：按 Stitch MCP 的 setup 流程拿到 URL 并配好凭据，否则技能只有说明书没有执行端。</li>
+<li>挑选：README 明确提示技能之间有依赖，选择性安装要把依赖一起带上。</li>
+<li>适配：OpenCode 会忽略 allowed-tools，内置工具名也与技能文档里的写法不同。</li>
+<li>验收：先在一次性项目里试编辑流程，确认改动真的落到 Stitch 项目里。</li>
+</ul>
+<p>依赖这件事得自己读。frontmatter 里没有 dependencies 字段，只有 5 份技能正文提到 depend；README 的那句提醒无法靠安装器自动执行。</p>
+<p>如果只想试水，装 stitch-design 六项里的一两项就够；要跑完整的设计到 React 代码链路，三个插件都要装，因为校验器脚本落在 build 插件里。</p>
+<p>README 还留了一条文档补丁：如果 stitch.withgoogle.com/docs 的链接跳错，就手动把目标路径拼在同一域名下打开。这类使用说明不是技能本身，却得靠读者自己记住。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>安全支持表停在 0.1.x，仓库发的却是 1.0.0；外部 PR 自述三处漏洞，项目自己也不在 Google 漏洞赏金范围内。</strong></p>
+<table>
+<thead><tr><th>材料</th><th>写了什么</th><th>能推到哪一步</th></tr></thead>
+<tbody>
+<tr><td>README 末行</td><td>非 Google 官方支持产品，无 VRP 资格</td><td>没有官方支持承诺</td></tr>
+<tr><td>SECURITY.md</td><td>支持表只列 0.1.x，低于 0.1 不支持</td><td>与 1.0.0 清单对不上</td></tr>
+<tr><td>PR #116</td><td>11-27 提出，仍开放未合并</td><td>只是外部自述，不能当已确认漏洞</td></tr>
+</tbody>
+</table>
+<p>那份 PR 的作者称在三个 shell 脚本与两个 TypeScript 脚本里找到命令注入、SSRF 绕过与路径穿越，并附上 162 个回归测试。维护者没有确认，也没有合并；把它写成「仓库存在三个严重漏洞」就过头了。PR 自己也承认另一组测试在 main 上已有 5 项失败。</p>
+<p>同样要留余量的是热度。13,953 星里有组织名和托管服务的品牌效应，但仓库给的是工作流文本，服务的可用性和接口行为在仓库之外。issue #68 就是上游接口变了、技能跟着失效的例子。</p>
+<p>参与门槛也写了出来：CONTRIBUTING.md 要求贡献者签 Google CLA，并遵守 Google 开源社区准则。这是一个接受外部补丁、但不承担产品支持义务的项目，两个定位可以同时成立。</p>
+<div class="info-box">
+<strong>数据核对</strong>
+<ul>
+<li>仓库：13,953 星 / 1,707 fork；25 未结 = 12 issue + 13 PR；创建 01-16，推送 11-28。</li>
+<li>文件树 164 条目 / 101 blob / 559,712 字节；16 份 SKILL.md、6 份 plugin.json、6 个测试文件。</li>
+<li>版本：六份 plugin.json 均为 1.0.0；release 仅 v0.1（03-04）与 v1.0（05-18），其后 78 次提交。</li>
+<li>支持：SECURITY.md 只支持 0.1.x；README 与 SECURITY.md 均声明非官方支持、无 VRP。</li>
+<li>分发：3 个插件按 6/5/5 分技能；marketplace 三项均为 authentication: ON_INSTALL。</li>
+<li>贡献：130 提交 / 26 账号，首位 68 次（52.3%）。</li>
+<li>边界：8/16 技能名带 stitch::；issue #39、#68 仍开放，PR #116 未合并。</li>
+</ul>
+核对时间 2026-11-29。
+</div>
+<p>判断是：把它当一套可复用的设计到代码工作流参考很值，脚本和清单都摊在 Apache-2.0 下，改起来方便。要当成有支持周期、有安全承诺的官方 SDK，就得先接受一个事实——这份仓库自己不这么定位。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把 Stitch 的设计工作流拆成可安装的 agent 技能与插件。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 3 插件 / 16 技能的 Stitch 工作流</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent%20Skill">#Agent Skill</a>
+      <a href="../../home/home.html?q=%E8%AE%BE%E8%AE%A1%E5%B7%A5%E5%85%B7">#设计工具</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：google-labs-code/stitch-skills · GitHub · Apache-2.0（非 Google 官方支持产品）</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

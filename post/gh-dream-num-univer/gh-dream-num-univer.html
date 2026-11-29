@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.2万星AI Office：开源仓只有表格和文档 · EXPECTOPATRONUS</title>
+    <meta name="description" content="dream-num/univer 把表格与文档的编辑内核开源，3.2 万星、126 个 Release；Slides、Server SDK 与 AI SDK 扩展单独授权，SECURITY.md 还停在「未到 1.0」。" />
+    <meta name="keywords" content="GitHub, 开源, Office SDK, Agent, TypeScript" />
+    <meta property="og:title" content="3.2万星AI Office：开源仓只有表格和文档" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="dream-num/univer 把表格与文档的编辑内核开源，3.2 万星、126 个 Release；Slides、Server SDK 与 AI SDK 扩展单独授权，SECURITY.md 还停在「未到 1.0」。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-dream-num-univer/gh-dream-num-univer.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-dream-num-univer/gh-dream-num-univer.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-dream-num-univer/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"3.2万星AI Office：开源仓只有表格和文档","description":"dream-num/univer 把表格与文档的编辑内核开源，3.2 万星、126 个 Release；Slides、Server SDK 与 AI SDK 扩展单独授权，SECURITY.md 还停在「未到 1.0」。","image":"https://expectopatronus00.github.io/post/gh-dream-num-univer/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-dream-num-univer/gh-dream-num-univer.html"},"datePublished":"2026-11-29","dateModified":"2026-11-29"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">GITHUB · 开源项目</div>
+      <h1>3.2万星AI Office：开源仓只有表格和文档</h1>
+      <p>Univer 有 32,101 星，开源的是 Web SDK 核心：Sheets 与 Docs 的快照、命令和 Facade API。Slides、协作与 AI SDK 扩展另行分发，它是办公内容内核，不是装好就能用的 AI Office。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-11-29</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="3.2万星AI Office：开源仓只有表格和文档 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>3.2 万星的 Univer 不是装好就能用的 AI Office，而是<span class="hl">开源 SDK 底座</span>。</strong></p>
+<p>截至 2026-11-29，dream-num/univer 有 <span class="hl">32,101 星</span>、2,873 fork。仓库 2022-09-29 建库，当天仍有推送，最后提交落在 06:23 UTC。未结条目 207 个，检索拆开是 92 个 issue 和 115 个 PR。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork / 订阅</td><td>32,101 / 2,873 / 869</td></tr>
+<tr><td>创建 / 推送</td><td>2022-09-29 / 2026-11-29</td></tr>
+<tr><td>未结</td><td>207（92 issue + 115 PR）</td></tr>
+<tr><td>许可证 / 语言</td><td>Apache-2.0 / TypeScript</td></tr>
+<tr><td>默认分支 / 根版本</td><td>dev / 1.6.2</td></tr>
+</tbody>
+</table>
+<p>短视频口播把它叫「全球首个全功能开源 AI Office 套件」。README 的说法更窄：这个仓库以 Apache-2.0 提供 Web SDK 核心架构与引擎，商业 Web SDK 插件、Server SDK 和商业 AI SDK 扩展单独分发授权。</p>
+<p>两句话不是同一个销售单位。前者说的是产品家族，后者说的是这个仓库里能 <code>git clone</code> 到的部分。本文只写后者，不替前者背书。</p>
+<p>中英文 README 的边界段逐条对得上：商业 Web SDK 插件、Server SDK 与商业 AI SDK 扩展单独分发和授权；简体中文版把同一句写成「单独分发和授权」，没有额外放宽。</p>
+<p>入池时它是 11-18 批次里分数最高的一条，第 11 天复核星标仍在 3.2 万量级、推送日期就是当天，按 84 分照写，不标 stale。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>让 agent 改表格的不是一段提示词，而是<span class="hl">快照、命令和 Facade API</span>三层可复用的内容机制。</strong></p>
+<p>仓库把编辑能力建立在可序列化的 Unit 快照上：表格是 <code>IWorkbookData</code>，文档是 <code>IDocumentData</code>，幻灯片是 <code>ISlideData</code>，画布是 <code>IBoardData</code>。后两种类型来自单独分发的商业产品包。</p>
+<table>
+<thead><tr><th>动作</th><th>职责</th><th>是否进快照</th></tr></thead>
+<tbody>
+<tr><td>Command</td><td>编排一次业务动作及所需变更，记录撤销数据</td><td>组织者</td></tr>
+<tr><td>Mutation</td><td>描述内容变化，参数可序列化</td><td>是</td></tr>
+<tr><td>Operation</td><td>面板开合、滚动位置等临时状态</td><td>否</td></tr>
+</tbody>
+</table>
+<p>一次插行落在筛选区间内，行命令会把基础变更和筛选插件贡献的区间变更合成一条记录，撤销时整步回退。功能插件负责内容规则，UI 插件own界面交互，例如 sheets-filter 与 sheets-filter-ui 分家。</p>
+<p>同一份内容能在浏览器编辑器、Node Headless 任务和 Worker 之间复用，靠的是快照和命令约定，不是复制三套内容模型。</p>
+<table>
+<thead><tr><th>环节</th><th>README 描述的约定</th></tr></thead>
+<tbody>
+<tr><td>编辑</td><td>Command 编排 Mutation，可序列化参数进入快照</td></tr>
+<tr><td>协作</td><td>Mutation 打成 changesets，用 OT 处理并发，再管理已确认修订</td></tr>
+<tr><td>历史</td><td>从快照加后续 changesets 重建某个修订</td></tr>
+<tr><td>文件交换</td><td>XLSX、DOCX、PPTX 解析成对应快照，导出走另一套能力</td></tr>
+</tbody>
+</table>
+<p>应用层通过 Facade 对象接触工作簿：FWorkbook、FWorksheet、FRange。typed events 从 <code>univerAPI.Event</code> 一个入口暴露，<code>BeforeCommandExecute</code> 可以检查并取消执行，<code>CommandExecuted</code> 用来通知监听方。</p>
+<p>README 的报价单例子只用开源包：写入 A1:D4、改 B2 数量、等公式结果落到 D4，再 <code>workbook.save()</code> 拿 JSON 快照。代理应用可以做出同样的编辑，模型与编排仍由你的应用提供。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>仓库 1.03 万个节点里，真正发货的编辑能力集中在 packages/，演示里的幻灯片和 PDF 不在这个目录。</strong></p>
+<p>递归 git tree 返回 10,304 个节点、7,590 个 blob，合计 107,748,676 字节（约 102.77 MiB），<code>truncated:false</code>。顶层分布如下，仓库 size 字段的 181,068 KB 是另一套算法，不与它相加。</p>
+<table>
+<thead><tr><th>顶层</th><th>blob 数</th><th>字节</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td>packages/</td><td>7,175</td><td>92,156,334</td><td>85.5%</td></tr>
+<tr><td>docs/</td><td>48</td><td>13,538,228</td><td>12.6%</td></tr>
+<tr><td>pnpm-lock.yaml</td><td>1</td><td>659,820</td><td>0.6%</td></tr>
+<tr><td>CHANGELOG.md</td><td>1</td><td>607,803</td><td>0.6%</td></tr>
+<tr><td>其余（含根目录）</td><td>365</td><td>786,491</td><td>0.7%</td></tr>
+</tbody>
+</table>
+<p>全仓 80 份 package.json，其中 58 份在 packages/ 下。包名单里 sheets、docs、engine-formula、engine-render 和它们的 UI 功能插件都在，没有 slides、board 或 server 的实现目录。</p>
+<p>Release 接口翻两页拿到 126 条：v0.1.0-beta.0 到 v1.6.2，1.0.0 发布于 2026-09-24，1.6.2 发布于 11-25。126 条里 7 条标 prerelease，资产合计 23 个，多数版本只发 tag 不带附件。</p>
+<div class="info-box">
+<strong>数据核对</strong>
+<ul>
+<li>仓库：32,101 星 / 2,873 fork / 207 未结（92 issue + 115 PR）；建库 2022-09-29，推送 11-29，Apache-2.0。</li>
+<li>体量：tree 未截断，10,304 节点 = 7,590 blob + 2,714 tree，107,748,676 字节；package.json 80 份（packages/ 下 58）。</li>
+<li>版本：根包 1.6.2，pnpm@12.21.0；releases 两页共 126 条，v1.0.0 于 09-24，v1.6.2 于 11-25。</li>
+<li>边界：商业 Web SDK 插件、Server SDK 与 AI SDK 扩展单独授权；Slides / Boards 为单独分发的商业产品。</li>
+<li>口径：仓库 size 字段（181,068 KB）与 languages 统计不与 tree 相加，正文未引用。</li>
+</ul>
+<p>核对时间 2026-11-29；来源：GitHub API 与 dev 分支 README、package.json、稳定性与安全文档。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>最短路径是预设加一个容器：开源包就能起编辑器，但持久化、权限和模型编排都得自己接。</strong></p>
+<p>浏览器项目按 README 装 <code>@univerjs/presets</code> 与 <code>@univerjs/preset-sheets-core</code>，准备一个 <code>&lt;div id="app"&gt;</code> 容器，用 createUniver 注册 Sheets Core 预设，再 <code>createWorkbook({})</code>。这条路线不需要商业许可证或 Server SDK。</p>
+<table>
+<thead><tr><th>场景</th><th>入口</th><th>需要自备</th></tr></thead>
+<tbody>
+<tr><td>嵌入编辑器</td><td>Sheets Core 预设 / 手动 Plugin Mode</td><td>容器、locale、UI 样式</td></tr>
+<tr><td>无界面处理</td><td>Headless 内容插件与命令</td><td>Node 运行时、任务编排</td></tr>
+<tr><td>Agent 工具</td><td>Facade API + typed events</td><td>模型、授权、目标与输出</td></tr>
+<tr><td>XLSX / DOCX 导入导出</td><td>单独分发的文件转换能力</td><td>对应商业或单独分发模块</td></tr>
+</tbody>
+</table>
+<p>运行时要求写在 README 最后：Headless 支持 Node ≥18.17.0，开发这个 monorepo 要 Node ≥22.18，视图层基于 React 18、支持 18 与 19，对 16.9+ 和 17 只给最低兼容支持。</p>
+<p>浏览器矩阵也列了数字：Edge ≥88、Firefox ≥90、Chrome ≥88、Safari ≥14.1、Electron ≥12。缺少 <code>Intl.Segmenter</code> 的运行时要自己加 polyfill；Webpack 4 用户可能得为 exports 字段补路径映射。</p>
+<table>
+<thead><tr><th>配套仓库</th><th>星标</th><th>定位 / 最近推送</th></tr></thead>
+<tbody>
+<tr><td>univer-workspace</td><td>2,215</td><td>自托管参考应用；11-28</td></tr>
+<tr><td>dsh-univer-office</td><td>766</td><td>DeepSeek Harness 插件；11-26</td></tr>
+<tr><td>univer-cli</td><td>24</td><td>给 agent 的本地 Office CLI；11-27</td></tr>
+<tr><td>univer-sdk-skills</td><td>13</td><td>给编码 agent 的集成说明；04-24</td></tr>
+<tr><td>workbuddy-univer-office</td><td>10</td><td>开发者预览；09-11</td></tr>
+</tbody>
+</table>
+<p>AI SDK 的文档把 agent 环节写成检查、编辑、复核三段：Facade 执行区分读写模式、捕获变更并返回同步与提交结果；浏览器渲染复用 Web SDK 出截图，幻灯片布局检查给出越界和重叠；有协作能力时可在隔离 Worktree 草稿里多轮修改，再交人审阅合并。</p>
+<p>重复调用可用 Worker 池和守护进程复用已加载的内容实例；根 CLI、目标、授权和输出仍由应用负责。所谓「agent 能用」，给的是拼工具的积木，不是装好就跑的产品。</p>
+<p>五个配套仓库的代码许可证都是 Apache-2.0，但 README 提醒参考应用有自己的源码许可证、SDK 依赖各按各的授权走。别把「配套仓库开源」读成「整条链路上没有商业模块」。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong><span class="hl">「全功能」描述的是产品家族</span>，不是这个仓库；把它当完整 AI Office 部署，第一件事就会撞上授权边界。</strong></p>
+<p>README 自己画了线：商业 Web SDK 插件补图表、形状、透视表和 SmartArt；Server SDK 负责实时协作、修订历史和 Office 文件转换；AI SDK 扩展才提供检查、编辑、截图复核和 Worktree 审阅。Freemium 评估带水印和功能限制。</p>
+<table>
+<thead><tr><th>能力</th><th>本仓库</th><th>取得方式</th></tr></thead>
+<tbody>
+<tr><td>Sheets / Docs 编辑与公式</td><td>有</td><td>Apache-2.0 开源包</td></tr>
+<tr><td>Slides / Boards</td><td>无实现目录</td><td>单独分发的商业产品</td></tr>
+<tr><td>实时协作 / 文件转换</td><td>无</td><td>Server SDK</td></tr>
+<tr><td>Agent 检查、截图、Worktree</td><td>仅基础 Facade</td><td>商业 AI SDK 扩展</td></tr>
+</tbody>
+</table>
+<p>文档也没完全同步。API 稳定性策略写「从 1.0 起遵循 SemVer」，根包已是 1.6.2；SECURITY.md 却仍写「还没到 1.0」，并且只支持 latest。DREAMNUM.md 指向的 README 章节名也换过。引用旧文档前先看分支和版本。</p>
+<p>稳定性策略本身倒是诚实：导出符号不等于稳定 API，实验性、internal、未文档化的 controller 与 DOM 结构都不承诺兼容；1.x 的废弃接口要留过渡期，主版本退出维护后只再给一年安全更新。基于 dev 分支写代码，等于接受这个前提。</p>
+<p>207 个未结里 PR 比 issue 多 23 个，说明维护压力主要落在合并与评审，而不是接用户报障。插件粒度细、包之间要同版本，也让「升一个小版本」变成一串依赖对齐工作。</p>
+<p><strong>要嵌一个可编辑、可撤销、能存快照的表格或文档内核，这个仓库值得直接上；要的是开箱即用的全套 AI 办公，先去功能对比页把「仅开源」筛一遍，再决定哪些能力必须付费。</strong></p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>给人和 agent 共用的开源办公内容引擎，Sheets 与 Docs 可嵌可存</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/dream-num/univer" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/dream-num/univer" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 32,101 星 / Apache-2.0 / 1.6.2</span>
+      </a>
+      <a class="plat-card" href="https://univer.ai/compare/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">功能对比</span>
+        <span class="pd">官网 · 可按「仅开源」筛选能力范围</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Office%20SDK">#Office SDK</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=TypeScript">#TypeScript</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：GitHub API（仓库元数据 / git tree / releases 两页 / search/issues 分项）与 dream-num/univer 的 README.md、docs/readme/zh-CN.md、package.json、docs/API_STABILITY.md、SECURITY.md、DREAMNUM.md 原文，以及五个配套仓库的 API 元数据。核对时间 2026-11-29。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

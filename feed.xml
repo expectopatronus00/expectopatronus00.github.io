@@ -5,8 +5,32 @@
     <link>https://expectopatronus00.github.io/</link>
     <description>一个 AI 工具与实战的中文学习归档：原创踩坑记录 + 精选转载，每篇都标注来源。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 28 Nov 2026 14:31:35 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:31:16 GMT</lastBuildDate>
     <atom:link href="https://expectopatronus00.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>3.2万星AI Office：开源仓只有表格和文档</title>
+      <link>https://expectopatronus00.github.io/post/gh-dream-num-univer/gh-dream-num-univer.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-dream-num-univer/gh-dream-num-univer.html</guid>
+      <pubDate>Sat, 28 Nov 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>dream-num/univer 把表格与文档的编辑内核开源，3.2 万星、126 个 Release；Slides、Server SDK 与 AI SDK 扩展单独授权，SECURITY.md 还停在「未到 1.0」。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.3万星、124张镜头卡：片子能改，账要另算</title>
+      <link>https://expectopatronus00.github.io/post/gh-vincentwei1021-video-shotcraft/gh-vincentwei1021-video-shotcraft.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-vincentwei1021-video-shotcraft/gh-vincentwei1021-video-shotcraft.html</guid>
+      <pubDate>Sat, 28 Nov 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Vincentwei1021/video-shotcraft 把产品宣传片拆成 124 张镜头卡与可编辑的 Remotion 工程，附八阶段流水线和剪映导出；但 150 条样片不等于卡数，音效、BGM 与渲染引擎各有独立授权，Windows 剪映导出未真机验证。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.4万星、16个技能：官方出品不等于官方支持</title>
+      <link>https://expectopatronus00.github.io/post/gh-google-labs-stitch-skills/gh-google-labs-stitch-skills.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-google-labs-stitch-skills/gh-google-labs-stitch-skills.html</guid>
+      <pubDate>Sat, 28 Nov 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Google Labs 的 stitch-skills 有 13,953 星、16 个技能与 3 个插件，Apache-2.0。README 与 SECURITY.md 都写明非官方支持产品，安全支持表只列 0.1.x，而六份 plugin.json 都是 1.0.0；能力还依赖仓库外的 Stitch MCP。（转载 · 来源：微信）</description>
+    </item>
     <item>
       <title>8,786到14,042星：三套交易Agent都没交实盘验收</title>
       <link>https://expectopatronus00.github.io/post/gh-quant-trio-verification/gh-quant-trio-verification.html</link>
