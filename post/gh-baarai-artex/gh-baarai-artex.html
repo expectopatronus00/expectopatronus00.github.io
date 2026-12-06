@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.2万星、58天：AGPL 给的许可，附加条款收不回 · EXPECTOPATRONUS</title>
+    <meta name="description" content="ARTEX 用 58 天攒到 3.2 万星，原仓库已删除，这是社区接手续作。README 在 AGPL-3.0 之外列了一页使用条款，而许可证第 7 条允许下游把它删掉。" />
+    <meta name="keywords" content="GitHub, 开源, 安全, Agent" />
+    <meta property="og:title" content="3.2万星、58天：AGPL 给的许可，附加条款收不回" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="ARTEX 用 58 天攒到 3.2 万星，原仓库已删除，这是社区接手续作。README 在 AGPL-3.0 之外列了一页使用条款，而许可证第 7 条允许下游把它删掉。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-baarai-artex/gh-baarai-artex.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-baarai-artex/gh-baarai-artex.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-baarai-artex/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"3.2万星、58天：AGPL 给的许可，附加条款收不回","description":"ARTEX 用 58 天攒到 3.2 万星，原仓库已删除，这是社区接手续作。README 在 AGPL-3.0 之外列了一页使用条款，而许可证第 7 条允许下游把它删掉。","image":"https://expectopatronus00.github.io/post/gh-baarai-artex/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-baarai-artex/gh-baarai-artex.html"},"datePublished":"2026-12-05","dateModified":"2026-12-05"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 安全 Agent</div>
+      <h1>3.2万星、58天：AGPL 给的许可，附加条款收不回</h1>
+      <p>BaaRai/ARTEX 创建于 2026-10-08，58 天拿到 32,287 星、11,529 fork，原作者仍是第二大贡献者。它把有证据的渗透结果做成双图闭环，也在 AGPL 之外加了一页使用条款。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-05</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="3.2万星、58天：AGPL 给的许可，附加条款收不回 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>这个仓库 58 天拿到 3.2 万星，但它不是从零开始的。</strong></p>
+<p>BaaRai/ARTEX 创建于 2026-10-08，到 12-05 仍在推送。它做的是自主渗透测试：多 agent 拆目标、跑真工具、把结论绑回证据。</p>
+<p>README 末尾有一段容易被跳过的说明——这是原项目 ARTEX 的社区接手续作，原仓库已不再公开，所以链接只指向作者主页。我核了一下，Autumn-27/ARTEX 现在返回 404。</p>
+<table>
+<thead><tr><th>字段</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>创建 / 最后推送</td><td>2026-10-08 / 2026-12-05</td></tr>
+<tr><td>星标 / fork</td><td>32,287 / 11,529</td></tr>
+<tr><td>语言 / 许可</td><td>Go / AGPL-3.0</td></tr>
+<tr><td>提交 / 贡献者</td><td>2,143 / 100 以上</td></tr>
+<tr><td>发布 / 标签</td><td>6 / 6，v0.4.0 到 v0.7.1</td></tr>
+<tr><td>未结条目</td><td>110（57 issue + 53 PR）</td></tr>
+</tbody>
+</table>
+<p>接手续作不等于换了人。贡献者列表里 BaaRai 提交 1,234 次，原作者 Autumn-27 有 381 次，排第二。所以「原仓库没了」这件事，不能读成「项目被第三方接管」。</p>
+<p>另一个数字更能说明用法：11,529 个 fork 对 32,287 个星，<span class="hl">每三个星标就有一个 fork</span>。收藏很少留下 fork，这个比例通常意味着很多人准备自己跑一份。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它卖的不是扫描器，是「结论必须挂在证据上」。</strong></p>
+<p>系统里有两张图。资产图跨任务共享，记根域名、子域、IP、服务、端点，父子关系和去重键由程序算，agent 只能提交原始观察。</p>
+<p>探索图按任务独立，节点是目标、意图、事实、发现、提示。两张图用锚点连起来：某条意图碰过哪些资产，某个资产被哪些意图测过。这同时就是覆盖率的分母。</p>
+<p>调度是事件驱动的。图上任何变化唤醒 planner，它只在还有未覆盖方向时派发意图；worker 领一条、执行、写回，再触发下一轮，直到目标被证明。</p>
+<p>证据链落在三处：</p>
+<ul>
+<li>录制代理跑在 8788 端口，自带 CA，每次 Bash 或 HTTP 调用都被追踪。</li>
+<li>浏览器扩展给需要登录的目标用，验证码、邮箱验证码、2FA 都走人工接手。</li>
+<li>发现项带 POE 等级与验证状态，只有绑定了请求响应和逐字引用才算 verified。</li>
+</ul>
+<p>另有一个 retester agent，用可选版本重跑同一条发现，只记三种结果：仍可复现、已修复、无法确认。这一层比「AI 找到漏洞」的说法具体得多。</p>
+<p>刹车也是设计的一部分：每次工具调用都能要求人工审批，规则可按字符串、正则或 argv 前缀匹配；任务与单次运行各有 token 和轮次预算，超限就强制收尾。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节</h2>
+<p><strong>真正该读的不是功能列表，是它自己写下的两条限制。</strong></p>
+<p>第一条在许可。仓库是 AGPL-3.0，README 却在后面加了一节「允许的用途」与「禁止的行为」，并注明开源许可不限制软件如何使用，这些是维护者附加的条款。</p>
+<p>这句话本身没错，AGPL 确实只管分发与源码开放。但附加条款要成为许可条件，得走第 7 条：只允许免责声明、署名保留、不得歪曲来源、商标、赔偿等六类。其余都算第 10 条说的「进一步限制」。</p>
+<p>而第 7 条紧接着写：如果收到的程序带着这类进一步限制，<span class="hl">你可以把它删掉</span>。第 10 条又写：不得对许可授予的权利再加限制。</p>
+<table>
+<thead><tr><th>README 写的</th><th>许可证层面的效果</th></tr></thead>
+<tbody>
+<tr><td>只测自己拥有或获授权的系统</td><td>不构成 AGPL 条件，属可移除的附加条款</td></tr>
+<tr><td>禁止未授权扫描、入侵、数据窃取</td><td>本就由刑法与计算机犯罪法规禁止，与许可无关</td></tr>
+<tr><td>衍生作品须同样以 AGPL 开源</td><td>这是 AGPL 本身的效力，不是附加条款</td></tr>
+<tr><td>使用后果由使用者承担</td><td>免责声明，属第 7 条允许的类型</td></tr>
+</tbody>
+</table>
+<p>第二条在隔离。SECURITY.md 写得很直白：执行器的权限降级只是「containment layer, not a sandbox」，并列出「已接受的缺口」——任务没配允许列表时，扫描器自己判为在范围内的事件，不经二次校验就进资产图。</p>
+<p>同一份文档还说，root 仍可能被 agent 放置的符号链接引到工作区之外。而 v0.7.1 的发布说明把沙箱改成了默认必需。两段讲的是不同层，但读者只会记住其中一句。</p>
+<p>文档与产物的时间差也在拉开。README 至今写着 v0.7.0 早于镜像发布步骤，所以 <code>docker pull</code> 会返回 denied。我匿名查了 GHCR 的标签列表，0.7.1、v0.7.1、latest 三个都在。</p>
+<p>仓库本身不小：完整树 1,544 个文件、20.1 MB，其中 1,023 个 Go 文件里 634 个是测试，占 62%。另有 36 个 SQL 迁移、8 份 compose 文件、5 个 Dockerfile。</p>
+<p>版本节奏也密。6 个发布跨 39 天，2,143 次提交；0.7.1 一节的变更说明 46,581 字符、107 条。变更日志里共 20 个版本号，其中 14 个的日期早于本仓库创建日，最早到 0.3.2（2026-08-20）——它继承了原作者的历史。</p>
+<div class="info-box">
+<p><strong>数据核对：</strong></p>
+<ul>
+<li>仓库：2026-10-08 创建，12-05 推送，Go，AGPL-3.0，32,287 星 / 11,529 fork。</li>
+<li>版本：6 tag / 6 release，v0.4.0（10-23）到 v0.7.1（12-01）；GHCR 已有 0.7.1 与 latest。</li>
+<li>规模：1,544 个文件 / 20.1 MB，1,023 个 Go 文件中 634 个测试，36 个 SQL 迁移。</li>
+<li>条目：237 issue（57 开放）加 750 PR（53 开放）；提交 2,143 次。</li>
+<li>边界：许可条款解读依据 AGPL-3.0 第 7、10 条原文，不构成法律意见。</li>
+</ul>
+<p>核对时间：2026-12-05。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>三步就能起来，但真正的门槛在允许列表和容器。</strong></p>
+<p>官方快启动是三条命令：clone 仓库、复制环境变量样例、compose 构建启动。第一次访问走 <code>/setup</code>，填启动日志里打印的 setup token。</p>
+<p>前置条件比这三条多。需要一个 PostgreSQL 16 以上的库，以及 v0.7.1 起默认必需的沙箱：命令在一次性 worker 容器里跑，网络只走按任务开的出口代理。</p>
+<p>runner 起不来时，ARTEX 直接拒绝启动任务，没有本地回退。桌面系统还有一层坑：Windows 与 macOS 的 Docker Desktop 会把挂载目录变成所有人可写，隔离自检失败，容器启动即重启循环，官方解法是叠加一份 desktop 覆盖文件。</p>
+<table>
+<thead><tr><th>你的情况</th><th>建议</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td>有授权的渗透项目，要留证据链</td><td>值得装</td><td>请求响应、复测三态、覆盖率分母都在库里</td></tr>
+<tr><td>只想扫一扫自己的站点</td><td>用现成扫描器</td><td>这套要 PostgreSQL 加四个容器</td></tr>
+<tr><td>拿它扫第三方且没有书面授权</td><td>不要用</td><td>README 与法律都禁止，责任在使用者</td></tr>
+</tbody>
+</table>
+<p>还有一件必须自己做的事：给每个任务配允许列表。不配时，扫描器判为在范围内的事件会直接进资产图，这是 SECURITY.md 自己标为「已接受」的缺口。</p>
+<p>v0.7.1 另改了一条：沙箱模式下，面板不再启动 stdio MCP 服务，agent 无法把本地执行带回服务器。自定义工具与技能默认需要运营者批准。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>3.2 万星衡量的是这件事有多被需要，不是这个版本有多稳。</strong></p>
+<p>fork 与星标三比一，说明多数人不是收藏，是准备自己跑一份。渗透测试工具的自托管需求一直很强，星标只是把它显形。</p>
+<p>但接手 58 天的项目，代价要算清：</p>
+<ul>
+<li>6 个版本跨 39 天，0.7.1 一节 107 条变更，升级前得读说明。</li>
+<li>0.7.0 到 0.7.1 之间沙箱变成默认必需，这是一次部署方式的重写。</li>
+<li>2026-10-23 重写过仓库历史，早于那天克隆的分支无法快进合并。</li>
+</ul>
+<p>最该记住的还是那一页附加条款。它在许可证层面可以被下游删掉，在法律层面却本来就不必写——未授权扫描在任何地方都违法。<span class="hl">把这两件事混成一句「作者加了限制」，会高估许可证、低估法律。</span></p>
+<p>至于「AI 自主渗透」这个说法，可信度不在星标，而在每个发现项后面挂着的那条请求。没有证据的发现，在这套系统里连 verified 都拿不到。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>自主渗透测试，每个结论都绑着请求与响应。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/BaaRai/ARTEX" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/BaaRai/ARTEX" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">ARTEX</span>
+        <span class="pd">repo · 双图渗透 Agent / 32,287 星</span>
+      </a>
+      <a class="plat-card" href="https://www.gnu.org/licenses/agpl-3.0.txt" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">AGPL-3.0</span>
+        <span class="pd">许可原文 · 第 7 条与第 10 条</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E5%AE%89%E5%85%A8">#安全</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：BaaRai/ARTEX · GitHub · AGPL-3.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

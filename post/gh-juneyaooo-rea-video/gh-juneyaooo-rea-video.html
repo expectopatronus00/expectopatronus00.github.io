@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.58万星视频逆向：98%在调参集，46%在首见样本 · EXPECTOPATRONUS</title>
+    <meta name="description" content="15,874 星的 rea-video 逐镜头判断实拍、AI 与代码渲染，输出给 agent 分层读的 VIDEO.md。README 首屏的 98% 出自调参集，第一次见到的带货素材工具只有 46.4%，看图复核才把它拉回 97.5%。" />
+    <meta name="keywords" content="GitHub, 视频分析, Agent Skill, VIDEO.md, 开源" />
+    <meta property="og:title" content="1.58万星视频逆向：98%在调参集，46%在首见样本" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="15,874 星的 rea-video 逐镜头判断实拍、AI 与代码渲染，输出给 agent 分层读的 VIDEO.md。README 首屏的 98% 出自调参集，第一次见到的带货素材工具只有 46.4%，看图复核才把它拉回 97.5%。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-juneyaooo-rea-video/gh-juneyaooo-rea-video.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-juneyaooo-rea-video/gh-juneyaooo-rea-video.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-juneyaooo-rea-video/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.58万星视频逆向：98%在调参集，46%在首见样本","description":"15,874 星的 rea-video 逐镜头判断实拍、AI 与代码渲染，输出给 agent 分层读的 VIDEO.md。README 首屏的 98% 出自调参集，第一次见到的带货素材工具只有 46.4%，看图复核才把它拉回 97.5%。","image":"https://expectopatronus00.github.io/post/gh-juneyaooo-rea-video/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-juneyaooo-rea-video/gh-juneyaooo-rea-video.html"},"datePublished":"2026-12-03","dateModified":"2026-12-03"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">GITHUB · 开源项目</div>
+      <h1>1.58万星视频逆向：98%在调参集，46%在首见样本</h1>
+      <p>15,874 星、2,290 fork、建库一个多月：rea-video 不生成视频，只把每个镜头拆成证据和置信度。README 的 98% 出自调参集，规则没见过的带货素材，工具只有 46.4%。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-03</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.58万星视频逆向：98%在调参集，46%在首见样本 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>15,874 星的 rea-video 不是一键出片工具，它给 agent 的是一份逐镜头拆解包。</strong></p>
+<p>截至 2026-12-03，JuneYaooo/rea-video 有 15,874 星、2,290 fork，2026-10-29 建库，12-02 仍有推送，许可证 Apache-2.0。建库一个多月，星标涨到这个量级，源头是抖音上「拆一条视频怎么做的」这类需求。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>15,874 / 2,290</td></tr>
+<tr><td>建库 / 推送</td><td>2026-10-29 / 2026-12-02</td></tr>
+<tr><td>许可证 / 版本</td><td>Apache-2.0；唯一 release 为 v0.1.0</td></tr>
+<tr><td>未结条目</td><td>接口记 8；检索拆出 8 issue + 0 PR</td></tr>
+<tr><td>贡献者</td><td>29 人，作者本人 188 次提交</td></tr>
+</tbody>
+</table>
+<p>README 把目标写得很小：不做生成，只判断每个镜头是拍的、AI 生的还是代码做的，再给一份复刻方案。输出同时给人看和给机器看——人读 <code>report.html</code>，agent 读 <span class="hl">VIDEO.md</span> 拆片包。</p>
+<p>它挂了 Codex 与 Claude Code 的插件清单，README 给的最短起手式是一句话：安装仓库，然后拆掉这条视频。真正要准备的只有本机 ffmpeg 和 Python 3.10 以上；看不看得懂画面，决定后面的准确率落在哪一档。</p>
+<p>仓库只发了一个 v0.1.0，README 却已经排到 11-21 的更新：11-11 上 VIDEO.md 包，11-15 拆出拆解与复刻两部分，11-19 加魔术揭秘，11-21 改复刻默认模型。更新节奏快和「唯一版本」两件事同时成立。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它把「量得出来」和「看得懂」拆成两层，冲突不硬判，而是留给 VLM 或 agent 看图复核。</strong></p>
+<p>README 给的是四步：切镜头并分音轨；采证据，看帧率、传感器噪声、整图是否平面移动、元数据里的 AIGC 标识；硬证据压过「看起来像」；最后按目标模型的时长和参考图限制排复刻调用。</p>
+<table>
+<thead><tr><th>要回答的问题</th><th>确定性手段</th><th>文档标注的可靠度</th></tr></thead>
+<tbody>
+<tr><td>哪里切镜</td><td>直方图 + 像素差分 + 自适应阈值；溶解查中间帧线性混合</td><td>高，两条真值片 F1=1.0</td></tr>
+<tr><td>是不是一张图在推拉</td><td>LK 光流拟合相似变换，看内点率与残差</td><td>高</td></tr>
+<tr><td>渲染还是拍摄</td><td>平坦 8×8 块比例、覆盖 95% 像素的颜色数、噪声</td><td>高</td></tr>
+<tr><td>原始帧率</td><td>重复帧周期，24→30 约 20%；清晰度周期只是弱证据</td><td>中高</td></tr>
+<tr><td>是不是 AI 生成</td><td>AIGC 隐式标识、C2PA、设备型号，再加 VLM 看破绽</td><td>只有工具时中，加 VLM 后高</td></tr>
+<tr><td>叠了什么字</td><td>冻结边缘簇 + OCR 文字轨</td><td>中高</td></tr>
+</tbody>
+</table>
+<p>SKILL.md 要 agent 从 11 类里选，其中 2D 动画、定格动画和剪进来的影视片段，工具测不出来，必须看图。实拍镜头还要再标一次有没有换脸、对口型、风格化，结论一律带证据和置信度。</p>
+<p>融合不是投票。文档的公式是确定性概率的 <code>0.6×可信度权重</code> 次方乘以 VLM 概率；静帧权重 1.6、静态图推拉 1.4、代码渲染 1.0，而实拍、AI、3D 都只有 <span class="hl">0.6</span>。换句话说，最需要判断的三类，工具票最轻。</p>
+<p>还有两条硬约束：画面冻结的镜头不能判成视频生成；整图刚体推拉不能判成实拍或数字人。取证层给「倾向曲库」这类结论时，SKILL.md 要求写明待确认和还缺什么，不许编一个确定答案。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>README 首屏那张 98% 准确率表取自调参集和留出集；第一次见到的抖音带货素材，工具只有 46.4%。</strong></p>
+<p><code>eval/RESULTS.md</code> 把三套口径分得很清。第一套是「制作方式」按镜头时长加权，规则就是在调参集上设计的，留出集首轮错了两处后补了帧率规则，已经不算完全独立。</p>
+<table>
+<thead><tr><th>集合</th><th>视频数</th><th>只用工具</th><th>独立性</th></tr></thead>
+<tbody>
+<tr><td>labels 调参集</td><td>15</td><td>98.3%</td><td>规则在这批样本上设计</td></tr>
+<tr><td>holdout</td><td>9</td><td>99.6%</td><td>首轮错 2 处后补规则</td></tr>
+<tr><td>holdout2</td><td>7</td><td>98.9%</td><td>规则定稿后首跑</td></tr>
+<tr><td>公众号转码视频</td><td>10</td><td>88.6%</td><td>开发集，转码规则看过这批</td></tr>
+</tbody>
+</table>
+<p>第二套是规则没见过的素材。抖音带货两条，工具 46.4%，加看图模型 63.9%，agent 看图复核 97.5%；抖音口播两条分别是 75.5%、88.5%、96.7%。带货组的真实素材识别也从 62.4% 升到 97.5%。</p>
+<table>
+<thead><tr><th>集合</th><th>只用工具</th><th>+ 看图模型</th><th>+ agent 复核</th></tr></thead>
+<tbody>
+<tr><td>带货 2 条</td><td>46.4%</td><td>63.9%</td><td>97.5%</td></tr>
+<tr><td>口播 2 条</td><td>75.5%</td><td>88.5%</td><td>96.7%</td></tr>
+<tr><td>微信转码 10 条</td><td>88.6%</td><td>99.6%</td><td>100%</td></tr>
+</tbody>
+</table>
+<p>第三套是同一版代码从头解码重测：文章视频从 88.6% 变 97.2%，带货 63.2%，口播 93.3%；影视混剪只有 15.8%，工具认不出「影视片段」这一类。README 表格里仍挂着 88.6% 那个旧数。</p>
+<p>声音的短板写在表里：有无人声 5/5、有无 BGM 4/4、BPM 2/2，但音效只有 2/4，音乐来源 2/5。三条错例都是「普通 TTS 旁白配 Suno 生成的 BGM」被判成曲库；文档说信号上分不开，报告里一律写「倾向曲库，待确认」。</p>
+<div class="info-box">
+<strong>数据核对</strong>
+<ul>
+<li>仓库：15,874 星 / 2,290 fork；10-29 建库、12-02 推送；Apache-2.0；唯一 release v0.1.0。</li>
+<li>体量：git tree 未截断，947 blob 合计 80,722,918 字节；docs/cases 占 77,644,960 字节（96.2%）。接口 size 字段是另一算法，不引用。</li>
+<li>评测：调参 15 条 98.3%，首次见到的带货 2 条 46.4%；从头解码后文章视频 97.2%、影视混剪 15.8%。</li>
+<li>边界：评测视频与清单不随仓库分发；切点 9 条真值片召回 95%、精确率 94%。</li>
+</ul>
+核对时间 2026-12-03。
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>最短入口是给 agent 一句话；拆片包按四层读，不必打开几十万字的原始 JSON。</strong></p>
+<p>README 的起手式：「Install https://github.com/JuneYaooo/rea-video, then break down this video: /path/to/video.mp4」。也可以走插件渠道，agent 第一次跑拆解时再装 CLI：</p>
+<ul>
+<li>Codex：<code>codex plugin marketplace add JuneYaooo/rea-video</code>，再 <code>codex plugin add rea-video@rea-video</code>。</li>
+<li>Claude Code：<code>claude plugin marketplace add JuneYaooo/rea-video</code>，再 <code>claude plugin install rea-video@rea-video</code>。</li>
+<li>手动：Python ≥3.10、ffmpeg，可选 OCR 与本地语音识别，首次运行下载模型。</li>
+</ul>
+<p>SKILL.md 把流程写成 <code>rea-video memory</code> → <code>survey</code> → <code>decompose</code> → <code>summary</code>；能看图的 agent 必做 <code>review</code> 与 <code>apply-review</code>，把逐镜答案并回报告。看不了图时按 <code>references/review.md</code> 的规则办，不许推翻工具的制作方式判断。</p>
+<p>拆片包故意分层：<span class="hl">卡片约 2k token</span>，概览和地图 1–2k，时间线一行一镜，逐镜文件只在核实时打开。同一条 3 分钟口播，完整 <code>breakdown.json</code> 约 19 万 token，而读到概览只要约 2k。</p>
+<table>
+<thead><tr><th>文件</th><th>什么时候读</th></tr></thead>
+<tbody>
+<tr><td>VIDEO.md</td><td>先看结论、叙事线、复刻概要、不确定点</td></tr>
+<tr><td>video/timeline.md</td><td>按镜头回答，键名带 ~ 的是推断</td></tr>
+<tr><td>video/shots/编号.md</td><td>核实某一镜，配首中尾联系表</td></tr>
+<tr><td>video/sound.md / look.md</td><td>声音来源、实拍的景别机位与打光</td></tr>
+<tr><td>video/remake.md</td><td>生成单元、拍摄场次、要准备的素材</td></tr>
+</tbody>
+</table>
+<p>VIDEO.md 本身是独立开放格式，规范在 videomd/videomd（23 星，11-12 建库，Apache-2.0）；拆完可以跑 <code>videomd check out/ref</code>，其他 agent 不必认识 rea-video 也能读。</p>
+<p>给 agent 的说明书本体是 22,649 字节的 SKILL.md，加 13 份 references 共 14 个文件、90,994 字节；根目录 AGENTS.md 明确要求「先读 SKILL.md」。复刻默认走 MiniMax H3，用户点名别的模型就跟着改。</p>
+<p>想复现准确率，文档给的是 <code>rea-video eval eval/labels.yaml -o out/eval_main</code> 这类命令；但评测视频和清单不随仓库分发，能拿到的是方法和结果，不是同一批素材。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>「不配 VLM 也能跑」是真的；问题是最需要人判断的实拍 / AI / 3D，恰好是工具投票权重最低的三类。</strong></p>
+<p>融合公式给静帧 1.6、静图推拉 1.4、代码渲染 1.0，却只给实拍、AI 和 3D 各 0.6。工具在这些类别上本来就是「中」，于是没有看图方时，报告里的高置信度主要来自规则擅长处理的画面，不来自你最关心的那句「是不是 AI」。</p>
+<p>评测集也没有看上去那么独立。holdout 首轮错两处后补了帧率规则；holdout2 的真实素材识别首轮只有 75.6%，改了字幕带与嵌入图片的规则后升到 97.2%，文档自己写「已不独立」。README 表格里的漂亮数字，多数是改规则当时测的。</p>
+<p>agent 复核同样要打折。评测里 dsh 推翻工具 4 次，2 对 2 错；SKILL.md 为此加了「看不了图时不得推翻工具」。三方投票也不是越多越好：任意多数规则在转码视频上从 98.4% 掉到 91.9%，因为两个看图模型常把同一画面看错成同一类。</p>
+<p>商业边界要读两处。README 的 Sponsors 只有 ChatCut 一家，SKILL.md 又要求 agent 在复刻场景列出所有工具；自动生成的免费预跑在 capsule-cinema，确认后才调付费模型。声音分离用的 BandIt v2 权重是 CC BY-SA 4.0，首次使用才下载，并不在仓库里。</p>
+<p>还有一层是证据可复现性：988 个节点里 947 个 blob，docs/cases 独占 96.2%，主要是转码过的示范视频；评测素材不分发，仓库只有一个 v0.1.0。别人能核验的是文档和代码，不是那张准确率表。</p>
+<p>把它当一套带反馈回路的看图审片流程更准确：噪声、帧率和 AIGC 标识负责给线索，人或者能看图模型负责下结论。输出里那句「待确认」不是缺陷，是这套工具唯一诚实的地方。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>逐镜头判断视频怎么做的，并输出给 agent 分层读的拆解包</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/JuneYaooo/rea-video" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/JuneYaooo/rea-video" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 15,874 星 / 唯一 release v0.1.0 / Apache-2.0</span>
+      </a>
+      <a class="plat-card" href="https://videomd.github.io/videomd/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">VIDEO.md 规范</span>
+        <span class="pd">开放格式 · 拆片包分层读取与校验</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E8%A7%86%E9%A2%91%E5%88%86%E6%9E%90">#视频分析</a>
+      <a href="../../home/home.html?q=Agent%20Skill">#Agent Skill</a>
+      <a href="../../home/home.html?q=VIDEO.md">#VIDEO.md</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：GitHub API（仓库元数据、git tree、releases、tags、contributors、contents 目录清单与 search/issues 分项）与 JuneYaooo/rea-video 的 README.md、AGENTS.md、SKILL.md、eval/RESULTS.md、docs/videomd.md、docs/decompose.md、pyproject.toml、.codex-plugin/plugin.json、.agents/plugins/marketplace.json 原文，以及 videomd/videomd 仓库元数据。核对时间 2026-12-03。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

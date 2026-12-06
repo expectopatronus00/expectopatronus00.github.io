@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3,030 星、1 次提交：并发天花板高估 4 倍 · EXPECTOPATRONUS</title>
+    <meta name="description" content="3,030 星的推理调优 skill 只有一次提交、17 个文件和 68 KB。它把 ±5–10% 噪声、六样本中位数与六道发布闸门写成硬规则，但 ceiling.py 的并发行多乘一次 n，修复 PR #31 到 12-02 仍未合并。" />
+    <meta name="keywords" content="GitHub, 开源, Agent Skill, 推理优化" />
+    <meta property="og:title" content="3,030 星、1 次提交：并发天花板高估 4 倍" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="3,030 星的推理调优 skill 只有一次提交、17 个文件和 68 KB。它把 ±5–10% 噪声、六样本中位数与六道发布闸门写成硬规则，但 ceiling.py 的并发行多乘一次 n，修复 PR #31 到 12-02 仍未合并。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-sybil-solutions-inference-optimisation/gh-sybil-solutions-inference-optimisation.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-sybil-solutions-inference-optimisation/gh-sybil-solutions-inference-optimisation.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-sybil-solutions-inference-optimisation/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"3,030 星、1 次提交：并发天花板高估 4 倍","description":"3,030 星的推理调优 skill 只有一次提交、17 个文件和 68 KB。它把 ±5–10% 噪声、六样本中位数与六道发布闸门写成硬规则，但 ceiling.py 的并发行多乘一次 n，修复 PR #31 到 12-02 仍未合并。","image":"https://expectopatronus00.github.io/post/gh-sybil-solutions-inference-optimisation/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-sybil-solutions-inference-optimisation/gh-sybil-solutions-inference-optimisation.html"},"datePublished":"2026-12-02","dateModified":"2026-12-02"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>3,030 星、1 次提交：并发天花板高估 4 倍</h1>
+      <p>3,030 星、287 fork，主分支只有 1 次提交。这份推理调优 skill 把「先算天花板、再交错对照、失败也入账」写成流程，可自带的 ceiling.py 把并发上限放大了 n 倍，修复 PR 到 12-02 仍未合并。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-02</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="3,030 星、1 次提交：并发天花板高估 4 倍 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>3,030 星、287 fork、1 次提交：这份仓库把本地推理调参写成了一份 agent 说明书。</strong></p>
+<p>sybil-solutions/inference-optimisation-skill 创建于 2026-11-16，MIT 许可，主语言 Python。README 说它能在任意硬件和任意量化下爬山：单用户与并发解码、投机解码、预填充、KV 缓存、启动时间与首 token 延迟都在范围内。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th><th>来源口径</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>3,030 / 287</td><td>仓库接口，12-02 复核</td></tr>
+<tr><td>未结条目</td><td>32（4 issue + 28 PR）</td><td>仓库接口 + search/issues</td></tr>
+<tr><td>提交 / 贡献者</td><td>1 / 1</td><td>commits 与 contributors 接口</td></tr>
+<tr><td>release / tag</td><td>0 / 0</td><td>两个接口均返回空数组</td></tr>
+<tr><td>完整文件树</td><td>22 条目 / 17 blob / 68,370 字节</td><td>git tree，truncated=false</td></tr>
+<tr><td>创建 / 推送</td><td>11-16 / 11-28</td><td>仓库接口</td></tr>
+</tbody>
+</table>
+<p>README 的战绩表列了七行硬件，从 Intel Arc B390 到 4× H200。这些都写在一个只有 10 KB 主文档、23 KB 参考文档和 18 KB 脚本的仓库里，原始跑分并不在此处。</p>
+<p><span class="hl">它卖的是流程，不是参数。</span>安装步骤只是把 skills 子目录拷进 Claude Code；其他 agent 可以直接读 SKILL.md，或者把 PROMPT.md 整段贴成任务。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它先算物理上限，再让 agent 一次只改一个变量，并用交错对照决定留不留。</strong></p>
+<p>流程六步：算出天花板、只改一处、在两侧夹对照组测量、把失败也写进账本、过长文本检索闸门、在干净的固定版本上重建后再发布。任何目标先和算术对齐，超过上限就早说。</p>
+<ul>
+<li>解码：按每 token 读到的权重字节除以实测带宽，MoE 按 top-k 比例算活跃专家。</li>
+<li>预填充：按每 token 的 FLOPs 除以实测算力的约 50%，得到实践上限。</li>
+<li>KV：每 token 每层的字节数乘有效层数，算出内存上限下能放几条满上下文序列。</li>
+</ul>
+<p>杠杆顺序也被写死，从便宜到昂贵依次是缓存与图捕获、解码图、投机解码、并发与 KV、预填充、线程与分块，最后才动内核。文档明确说，在图上做小内核融合通常拿不到收益。</p>
+<p>示例 JSON 用的是 B390 上的 Ornith-1.5-35B-A3B。脚本输出的天花板如下；README 说实测 53 tok/s 约达目标的 55%，256K 预填充实测 628 对上限 684，两者都落在同一套算术里。</p>
+<table>
+<thead><tr><th>指标（官方示例）</th><th>脚本输出</th><th>README 口径</th></tr></thead>
+<tbody>
+<tr><td>4K 解码，0 / 1 / 2 草稿</td><td>68 / 88 / 102 tok/s</td><td>两草稿才够到 100</td></tr>
+<tr><td>256K 预填充</td><td>684 tok/s</td><td>实测 628，约 92%</td></tr>
+<tr><td>KV 容量</td><td>2.68 GB / 256K 流</td><td>四条流做过并发浸泡</td></tr>
+</tbody>
+</table>
+<p>噪声被写进硬规则：单次波动通常 ±5–10%，每轮至少取六个解码样本的中位数，候选必须同时赢过左右两个对照，且任何其他指标退化不超过约 3%。</p>
+<p>账本不是装饰。基准脚本每次运行都会记下循环输出、请求失败、电池供电和内存触顶四个标记，用固定的六条提示词面板做对照；示例命令默认跑六轮取中位数。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>最严的规则写在文档里，最容易踩的坑留在脚本里，而且两条报告已经挂了半个月。</strong></p>
+<p>issues #1 和 #30 都指向解码上限函数的同一行：返回值末尾多乘了一次并发数 n。这不是猜测，<code>ceiling.py</code> 第 25 行确实写着那个 <code>* n</code>。我们在本地用仓库自带示例跑过，输出与报告逐字一致。</p>
+<table>
+<thead><tr><th>场景（官方示例）</th><th>仓库脚本输出</th><th>按 issue #30 修正</th></tr></thead>
+<tbody>
+<tr><td>c1 / 4K / 0、1、2 草稿</td><td>68 / 88 / 102</td><td>不变，已发布成绩不受影响</td></tr>
+<tr><td>c4 / 4K / 0、1、2 草稿</td><td>567 / 607 / 648</td><td>142 / 152 / 162</td></tr>
+<tr><td>c4 / 256K / 2 草稿</td><td>260</td><td>65</td></tr>
+</tbody>
+</table>
+<p>换句话说，并发上限被放大了整整 n 倍。README 里的 c1 数字和实测聚合吞吐都不经过这行，所以战绩本身没有被推翻；受影响的是照脚本去设并发目标的人。</p>
+<p>另一处是 <code>queue.sh</code> 用 <code>flock</code> 加文件锁，还建议用 <code>setsid</code> 脱离终端，两者都不是 macOS 自带命令。README 却把 Apple 硬件列在支持范围里。修复 PR #31 到 12-02 仍是 open，只改一个文件、两增一删。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>把它当实验纪律用最划算；算并发天花板之前，先自己把那一行改掉。</strong></p>
+<table>
+<thead><tr><th>步骤</th><th>命令或文件</th><th>要注意什么</th></tr></thead>
+<tbody>
+<tr><td>安装</td><td><code>cp -r .../skills/inference-optimisation ~/.claude/skills/</code></td><td>只需拷一个 skill 目录</td></tr>
+<tr><td>算上限</td><td><code>python3 ceiling.py 自测硬件.json</code></td><td>并发行先除 n，或等 PR #31</td></tr>
+<tr><td>跑基线</td><td><code>bench.py run configs/base.json --reps 6</code></td><td>token 数取服务端 usage，不数流块</td></tr>
+<tr><td>交错对照</td><td><code>queue.sh ctl cand ctl</code></td><td>macOS 上 flock 不可用</td></tr>
+<tr><td>查账本</td><td><code>bench.py show</code></td><td>失败记录也要留着</td></tr>
+</tbody>
+</table>
+<p>publishing.md 另列六道发布闸门：加载、聊天、推理、工具往返、长文本 needle、首 token 后 30 秒解码速度。六项全过才叫可发布，多模态和并发浸泡按需再加。</p>
+<p>PLAN.md 的作用被反复强调：每次实验写时间戳、数字、结论和理由，被否决的方案没有新理由不许再跑。失败记录被视为这套流程里最可复用的产物。</p>
+<p>这六道闸门是文字要求，不是脚本自动跑出来的检查。脚本真正实现的是基准、上限、内存看门狗和串行队列；是否照闸门验收，取决于执行任务的 agent 自己。</p>
+<p>还有一处细节值得先看一眼：issue #30 顺带指出，内存看门狗触发时执行的是配置里的 <code>stop</code> 命令，而探测用的示例配置没写这个键。按该报告的说法，它能报警但杀不掉进程；这条尚未被主线修复。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>这套 skill 的价值在「不许把噪声当提升」，不在给你一组能直接抄的 flag。</strong></p>
+<p>3,030 星来自一个 16 天大、只有一次提交、没有 release 和 tag 的仓库。28 个开放 PR 对 4 个 issue，说明愿意贡献的人不少，主线却还没动过；11-28 的推送发生在分支上，不等于默认分支更新。</p>
+<p><span class="hl">规则比实现严格，是这个项目最真实的样子。</span>3% 的退化线低于 5–10% 的噪声，单跑一次根本无法判定；它靠六样本中位数和双侧对照把噪声压下去。少了这两样，规则就只剩一个漂亮数字。</p>
+<table>
+<thead><tr><th>你的目的</th><th>该拿走什么</th><th>别拿什么</th></tr></thead>
+<tbody>
+<tr><td>学调参纪律</td><td>上限先行、交错对照、失败入账</td><td>别人的硬件数字</td></tr>
+<tr><td>设并发目标</td><td>先按修正公式重算</td><td>脚本原始 cN 行</td></tr>
+<tr><td>在 macOS 上跑</td><td>自己补无锁回退</td><td>原样 queue.sh</td></tr>
+<tr><td>发布 tuned recipe</td><td>六道闸门逐项留证据</td><td>单次最好成绩</td></tr>
+</tbody>
+</table>
+<p>README 的战绩也不是仓库自己跑的：B390 的完整爬坡日志在 local-ai-registry 的 PR #453，11-23 合并，47 文件、4,742 行新增；B70 与 3090 的数字指向 trellis-serve，另有 qwen-serve。方法在这里，证据在别处。</p>
+<div class="info-box">
+<strong>数据核对</strong>
+<ul>
+<li>仓库：3,030 星 / 287 fork；32 未结 = 4 issue + 28 PR；创建 11-16，推送 11-28；MIT；1 提交。</li>
+<li>目录：22 条目 / 17 blob / 68,370 字节；release / tag 为 0。</li>
+<li>复现：c1 4K 68/88/102；c4 4K 567/607/648，与 issue #30 一致。</li>
+<li>修正：c4 4K 142/152/162；c4 256K 两草稿 65；c1 不变。</li>
+<li>缺陷：#1（11-17）报 ceiling.py 与 flock；#30（11-30）补复现；PR #31 仍开放。</li>
+<li>外部证据：local-ai-registry PR #453 于 11-23 合并，47 文件 / 4,742 行新增。</li>
+</ul>
+<p>核对时间 2026-12-02；来源为 api.github.com 与仓库 README、SKILL.md、publishing.md、ceiling.py、queue.sh 全文，并本地重跑示例。</p>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把本地 LLM 服务的调参流程写成 agent 可执行规则的开源 skill。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 1 次提交 / 17 个文件 / 68 KB</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent%20Skill">#Agent Skill</a>
+      <a href="../../home/home.html?q=%E6%8E%A8%E7%90%86%E4%BC%98%E5%8C%96">#推理优化</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：sybil-solutions/inference-optimisation-skill · GitHub · MIT</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

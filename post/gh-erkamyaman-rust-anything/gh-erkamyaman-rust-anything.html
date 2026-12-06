@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.18万星、24版：Verified 停在旧闸门 · EXPECTOPATRONUS</title>
+    <meta name="description" content="11,806 星的 rust-anything 用录制用例让原程序给 agent 的 Rust 移植判卷；24 个版本两周发完，但所有 Verified 的真实移植都早于 5.0.0 的防抄闸门。" />
+    <meta name="keywords" content="GitHub, Rust, Agent, 开源, 代码迁移" />
+    <meta property="og:title" content="1.18万星、24版：Verified 停在旧闸门" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="11,806 星的 rust-anything 用录制用例让原程序给 agent 的 Rust 移植判卷；24 个版本两周发完，但所有 Verified 的真实移植都早于 5.0.0 的防抄闸门。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-erkamyaman-rust-anything/gh-erkamyaman-rust-anything.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-erkamyaman-rust-anything/gh-erkamyaman-rust-anything.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-erkamyaman-rust-anything/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.18万星、24版：Verified 停在旧闸门","description":"11,806 星的 rust-anything 用录制用例让原程序给 agent 的 Rust 移植判卷；24 个版本两周发完，但所有 Verified 的真实移植都早于 5.0.0 的防抄闸门。","image":"https://expectopatronus00.github.io/post/gh-erkamyaman-rust-anything/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-erkamyaman-rust-anything/gh-erkamyaman-rust-anything.html"},"datePublished":"2026-11-30","dateModified":"2026-11-30"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">GITHUB · 开源项目</div>
+      <h1>1.18万星、24版：Verified 停在旧闸门</h1>
+      <p>11,806 星、982 fork、24 个版本：rust-anything 把「逐单元重写成 Rust」做成录制与闸门。STATUS.md 自己写明，真实移植全在 11-16 至 11-22，早于防抄检查上线。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-11-30</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.18万星、24版：Verified 停在旧闸门 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>11,806 星的 rust-anything 不是编译器，而是一套<span class="hl">让原程序给 agent 判卷</span>的流程。</strong></p>
+<p>截至 2026-11-30，erkamyaman/rust-anything 有 11,806 星、982 fork。仓库 11-16 建库，当天仍有推送；24 个 release 从 v1.0.0 排到 v5.1.0，全部落在 14 天内。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>11,806 / 982</td></tr>
+<tr><td>建库 / 推送</td><td>2026-11-16 / 2026-11-30</td></tr>
+<tr><td>未结条目</td><td>接口记 37，检索拆出 29 issue + 7 PR，差 1 不强行解释</td></tr>
+<tr><td>许可证</td><td>API 只报 Apache-2.0；README 自 5.0.1 起写双许可 MIT OR Apache-2.0</td></tr>
+<tr><td>版本</td><td>24 个 release：v1.0.0（11-16）至 v5.1.0（11-30）</td></tr>
+</tbody>
+</table>
+<p>它的主张写在一句话里：把应用逐步迁到 Rust，并检查行为是否还是一样。给 agent 的起手式只有三行：安装、注册到编码工具、跑一次迁移，然后一直修到闸门通过。</p>
+<p>入池时它是 11-18 批次里分数最低的一条，79 分，积压第 12 天。按规矩复核热度：星标过万、推送日期就是当天、两周发了 24 版，未衰减，照写单篇。</p>
+<p>README 顶部挂着 Trendshift 当日与当周 Rust 榜第一的徽章，也留着作者的迁移咨询邮箱。这些是曝光与商业模式，不是产品能力，后文只谈能查到的机制。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>判卷权不在 agent 写的测试里，而在<span class="hl">原程序留下的录制结果</span>里。</strong></p>
+<p>核心链路是一条流水线：先排计划、找热点，再为单个单元搭桥、录制原程序、让 agent 补实现，最后重放并收口。每一步的产物都落在仓库的 rust/ 目录。</p>
+<table>
+<thead><tr><th>环节</th><th>做什么</th><th>产物</th></tr></thead>
+<tbody>
+<tr><td>analyze / profile</td><td>排待迁单元与依赖；在真实负载里找热点</td><td>报告，不调用模型</td></tr>
+<tr><td>bridge</td><td>为一个单元生成 Rust crate 与绑定</td><td>带桩的 port.rs</td></tr>
+<tr><td>record</td><td>跑原程序，保存每次调用的返回、抛出与打印</td><td>cases.jsonl</td></tr>
+<tr><td>go / agent</td><td>补全实现；go 每轮最多默认三次 agent 回合</td><td>Rust 实现</td></tr>
+<tr><td>diff / gate</td><td>重放录制用例；gate 收口并决定是否可切换</td><td>差异定位与通过判定</td></tr>
+<tr><td>enable / disable</td><td>把调用方切到 Rust，或切回原程序</td><td>一个可移除的改动块</td></tr>
+</tbody>
+</table>
+<p>README 把「完成」定义成行为一致：每个录制用例都要对上，错误要同类型而不比文案。此外还要过 fmt、clippy、测试、unsafe 检查、桩检查，以及「把录制答案贴进实现」的检查；你自己的测试照跑。</p>
+<p>整应用另走一条线。app record 记 CLI 的退出码、标准输出、标准错误和写出的文件；加 http 参数则记录服务器对每个请求的回答。前端二进制站在入口，未迁单元回落到原程序。</p>
+<p>一次只搬一个单元，重放必须保持 100% 匹配、回落率降到零，才允许 lift 成纯 Rust 程序。原程序后来改了行为，drift 会重放旧录制并列出哪些回答已经不同。</p>
+<p>副作用也算进验收：录制时把 webhook 与邮件指向本地替身，并在每次请求后留数据库快照。忘记发通知的移植会判失败，而不是返回值对了就算完成。</p>
+<p>agent 改错的地方可以用 rules 存成规则，后续每次提示词都带上；setup 把它注册进 Claude Code、Codex、Cursor、Gemini CLI 和 OpenCode，其他 MCP 客户端走独立服务入口。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>11 种语言里跑过别人真实代码的只有八行，其余停在<span class="hl">自造样例</span>。</strong></p>
+<p>STATUS.md 把两种状态分得很清：Verified 是在别人写的真实代码上走完搭桥、录制、移植、重放、闸门；Tested 只在这个仓库自造的 fixture 上跑过。README 照抄了标签，却没写分母来自哪里。</p>
+<table>
+<thead><tr><th>语言</th><th>真实对象</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>TypeScript / JavaScript</td><td>ESLint、Prettier、json-server 等</td><td>10,192/10,192、15,753/15,753、六个单元 3,399 例</td></tr>
+<tr><td>Python</td><td>CPython 3.13 的 colorsys</td><td>2,400 / 2,400</td></tr>
+<tr><td>Go</td><td>Go 1.24 的 path</td><td>2,642 / 2,642</td></tr>
+<tr><td>Ruby</td><td>Ruby 3.3 的 shellwords</td><td>1,617 / 1,617</td></tr>
+<tr><td>Java</td><td>JDK 21，经一层门面</td><td>4,492 / 4,492</td></tr>
+<tr><td>C</td><td>ffmpeg 的 libavutil、glibc</td><td>10 单元 226,447/226,447；glibc 1,859/1,859</td></tr>
+<tr><td>C#</td><td>Google.Protobuf</td><td>2,941 / 2,941</td></tr>
+<tr><td>PHP</td><td>PEAR XML_Util 1.4.5</td><td>1,838 / 1,838</td></tr>
+<tr><td>Kotlin Android</td><td>一台 Android 11 电视</td><td>279 / 291，另 12 例未查</td></tr>
+<tr><td>Swift、PowerShell</td><td>仅本仓库 fixture</td><td>无真实项目记录</td></tr>
+</tbody>
+</table>
+<p>ESLint 那一行最值得点开。STATUS 明写 10,192/10,192 是从已知能匹配的用例构建的，所以它不可能失败；闸门只在那层包装 crate 上通过。</p>
+<p>约 33,700 行的 linter 依赖和约 12,000 行的格式化依赖是闸门不读的模块，录制用例也没留在仓库里。Prettier 的通过范围同样是那两个包装 crate。</p>
+<p>覆盖率只量过一条路径：Fuse.js 的用例跑到它导入代码的 81% 行，其他语言没有测。glibc 的 1,859/1,859 是丢掉一个未定义行为用例之后的结果；C# 有两个孤立代理项用例列在已知差异文件里。</p>
+<div class="info-box">
+<strong>数据核对</strong>
+<ul>
+<li>仓库：11,806 星 / 982 fork / 未结 37（29 issue + 7 PR）；建库 11-16，推送 11-30。</li>
+<li>版本：24 个 release，v1.0.0（11-16）到 v5.1.0（11-30）；API 许可证 Apache-2.0，README 自 5.0.1 起记双许可。</li>
+<li>体量：git tree 未截断，4,129 节点 = 3,534 blob + 595 tree，39,984,013 字节；演示目录占 23,884,209 字节。</li>
+<li>边界：全部真实移植跑在 11-16 至 11-22，早于 5.0.0 的防抄检查；该检查尚无真实移植通过。</li>
+</ul>
+核对时间 2026-11-30。
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>完整链路今天只对五种语言开放，其余要么靠手工分段，要么只能跑录制。</strong></p>
+<table>
+<thead><tr><th>能力</th><th>可用语言</th><th>限制</th></tr></thead>
+<tbody>
+<tr><td>go 自动搬一个单元</td><td>TypeScript / JavaScript、Python、Go、Ruby、Java</td><td>依赖 profile，C 等语言没有入口</td></tr>
+<tr><td>enable 原地切换</td><td>TypeScript / JavaScript、Python、PowerShell</td><td>其他语言走 shadow 双跑</td></tr>
+<tr><td>shadow 双跑</td><td>前八种 Verified 语言加 Kotlin</td><td>PHP、C#、PowerShell、Swift 不支持</td></tr>
+<tr><td>package 打包</td><td>napi、wasm、PyO3 与 CLI 前端</td><td>C、Go、Ruby 等直接拒绝并说明替代</td></tr>
+<tr><td>整应用录制重放</td><td>任何可运行程序，含 C++、Dart、CUDA</td><td>不读源码，只比对外行为</td></tr>
+</tbody>
+</table>
+<p>go 只跑过本仓库自造的两个 fixture。11-22 用 Claude Code 在 macOS arm64 上，Python 用例 207 例一轮通过并切换；TS 用例 1,233 例也一轮通过。</p>
+<p>但后者的计时显示单次调用慢 7.6 倍，于是一直没开，转而指向批量函数。也就是说，自动搬运没有真实项目记录，也没有用另一个编码 agent 跑过。</p>
+<p>起手顺序建议照 README：在副本上操作，服务器指向测试库；doctor 先检查原程序需要的运行时，缺什么它给修法；录制阶段可以加沙箱参数，让原程序无网络、仓库只读、CPU 受限。</p>
+<p>沙箱边界写得很直白：macOS 的沙箱没有内存限制，吃几个 GB 的用例只靠看门狗拦；Linux 路径写好了但还没跑过，且服务器录制与副作用不能和沙箱同用；Windows 没有这条路径。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>这批 Verified 数字反映的是<span class="hl">旧闸门</span>，新闸门还没有真实移植走过一遍。</strong></p>
+<p>STATUS 顶部有一段容易漏读的说明：字面量、测试、录制完整性三项检查在 5.0.0（11-25）才上线，而上面所有真实移植发生在 11-16 到 11-22。文档因此直说，没有任何一次真实运行通过过这些检查。</p>
+<table>
+<thead><tr><th>闸门检查</th><th>引入版本</th><th>真实移植状态</th></tr></thead>
+<tbody>
+<tr><td>字面量、测试、录制完整性</td><td>5.0.0（11-25）</td><td>无真实移植通过</td></tr>
+<tr><td>运行时、进程调用</td><td>5.0.0</td><td>自检覆盖，真实移植未验</td></tr>
+<tr><td>留一法 held-out</td><td>5.1.0（11-30）</td><td>仅 TS/JS 的 napi 路径生效，其余显示跳过</td></tr>
+</tbody>
+</table>
+<p>24 个版本挤在 14 天里，验收线抬高的速度比补证据快。README 的闸门通过没有写错，只是它过的是当时的闸门；拿它证明今天的实现防抄，等于拿旧考卷证明新监考。</p>
+<p>自检本身也不是全覆盖。11-29 在苹果 M4 上种下 34 行错误，26 行被对应检查拦住，6 个缺口被如实记下：会额外打印内容的移植能通过重放和闸门，标了旧录制标记的录制不经校验直接使用。加上留一法后是 28 拦 4 漏，Windows 没跑。</p>
+<p>CI 绿灯的覆盖面也有边界：它装 Node、Python、Go、Ruby、Java 与 PowerShell，不装 PHP、.NET、Kotlin、安卓 NDK 和设备，相关测试在 CI 里直接跳过。Swift 反过来，缺编译器会让 macOS 任务失败，且只在 arm64 上跑过。</p>
+<p>更实在的质疑在性能叙事里。批量加速是演示里最亮的一格，但 STATUS 记着 Java 最初公布的加速在 JMH 下被原程序反超、已经撤回；批量类和手写索引既没被重放也没被闸门计时，只能靠跑整个应用确认。评分脚本只有一个任务、还没接过 agent，生成的工作流也还没在 Actions 上跑过。</p>
+<p>贡献者接口返回 66 人，作者本人 332 次提交居首，第二位 102 次。两周 24 版由这样一支队伍推出来，说明维护节奏快，也说明文档追版本是持续负担。</p>
+<p>判断是：把它当成可审计的验收脚手架成立，它甚至愿意公开缺口和撤回过的加速数字；把它当成「旧系统自动重写成 Rust」的承诺不成立。要引用它的 Verified，先按当前版本在自己的仓库上重跑一次自检和闸门。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>逐单元把旧项目改成 Rust，用录制行为而不是自己的测试判卷</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/erkamyaman/rust-anything" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/erkamyaman/rust-anything" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 11,806 星 / 24 个 release / Apache-2.0</span>
+      </a>
+      <a class="plat-card" href="https://rustanything.ai/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">项目文档</span>
+        <span class="pd">官网 · 安装步骤、命令清单与移植流程</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=Rust">#Rust</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E4%BB%A3%E7%A0%81%E8%BF%81%E7%A7%BB">#代码迁移</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：GitHub API（仓库元数据、git tree、releases、contributors 与 search/issues 分项）与 erkamyaman/rust-anything 的 README.md、docs/STATUS.md、CHANGELOG.md、docs/how-it-works.md 原文。核对时间 2026-11-30。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

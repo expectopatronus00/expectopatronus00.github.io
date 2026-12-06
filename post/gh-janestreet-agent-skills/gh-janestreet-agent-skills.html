@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>16,817 星、7 个文件：5 级技能图，判分也归模型 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Jane Street 开源 socratic-tutor：主题拆成 4–10 个子技能，3–5 道诊断题定级，之后一次只问一题。仓库 7 个文件、SKILL.md 5,243 字节、4 次提交、0 个 Release，16,817 星；等级由提问的那个模型自己评。" />
+    <meta name="keywords" content="GitHub, 开源, Agent Skill, 提示词, 教学" />
+    <meta property="og:title" content="16,817 星、7 个文件：5 级技能图，判分也归模型" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Jane Street 开源 socratic-tutor：主题拆成 4–10 个子技能，3–5 道诊断题定级，之后一次只问一题。仓库 7 个文件、SKILL.md 5,243 字节、4 次提交、0 个 Release，16,817 星；等级由提问的那个模型自己评。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-janestreet-agent-skills/gh-janestreet-agent-skills.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-janestreet-agent-skills/gh-janestreet-agent-skills.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-janestreet-agent-skills/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"16,817 星、7 个文件：5 级技能图，判分也归模型","description":"Jane Street 开源 socratic-tutor：主题拆成 4–10 个子技能，3–5 道诊断题定级，之后一次只问一题。仓库 7 个文件、SKILL.md 5,243 字节、4 次提交、0 个 Release，16,817 星；等级由提问的那个模型自己评。","image":"https://expectopatronus00.github.io/post/gh-janestreet-agent-skills/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-janestreet-agent-skills/gh-janestreet-agent-skills.html"},"datePublished":"2026-12-06","dateModified":"2026-12-06"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>16,817 星、7 个文件：5 级技能图，判分也归模型</h1>
+      <p>16,817 星、7 个文件的 socratic-tutor 只做一件事：把「教我」变成一场只提问的对话。SKILL.md 自 11 月 3 日导出后再没改过，等级表由提问的那个模型自己评。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-06</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="16,817 星、7 个文件：5 级技能图，判分也归模型 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>16,817 星、7 个文件：Jane Street 公开的是一份 5,243 字节的提问规程。</strong></p>
+<p>janestreet/agent_skills 建库于 2026-11-03，12-06 复核为 16,817 星、1,115 fork、85 个 watcher。语言字段为空，MIT 许可，最近一次推送是 11-30，改的是 CONTRIBUTING.md。</p>
+<p>完整 git 树 7 个条目，接口返回未截断：两个点文件、三份文档、一个技能目录。技能目录里只有一份 SKILL.md，5,243 字节；README 1,603 字节。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>16,817 / 1,115</td><td>仓库接口，12-06</td></tr>
+<tr><td>创建 / 推送</td><td>11-03 / 11-30</td><td>仓库接口</td></tr>
+<tr><td>许可 / 语言</td><td>MIT / 空</td><td>LICENSE.md</td></tr>
+<tr><td>提交 / 未结</td><td>4 / 4（2 issue + 2 PR）</td><td>commits + search/issues</td></tr>
+<tr><td>Release</td><td>0</td><td>releases/latest 返回 404</td></tr>
+<tr><td>仓库体积</td><td>4 KB</td><td>接口 size 字段</td></tr>
+</tbody>
+</table>
+<p>4 次提交的时间线也很干：11-03 两次（初始提交与版本号提交），11-17 改 README，11-30 改 CONTRIBUTING。没有一次说明提到技能内容有改动。</p>
+<p><code>.ocamlformat</code> 19 字节、<code>.gitignore</code> 33 字节，是内部仓库导出时的残留。正文只有那一份 SKILL.md，<span class="hl">这份仓库的重量全在文本里</span>。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它不教知识，它规定的是一场对话的秩序。</strong></p>
+<p>SKILL.md 开篇是一道闸门：这份技能用于持续教学，不用于答问题。用户问「解释一下 X」，正常回答，不许启动教学循环。意图含糊时先问一句——要快答，还是要真教。</p>
+<p>过了闸门才开局。把主题拆成 4–10 个具体子技能，宽主题做两层树、先取第一支；告诉用户接下来会一次一题地问；跑 3–5 道诊断题，从易到难；诊断结束前不许教任何东西。</p>
+<table>
+<thead><tr><th>阶段</th><th>硬性要求</th></tr></thead>
+<tbody>
+<tr><td>闸门</td><td>一次性问题不进入循环，含糊时先问一句</td></tr>
+<tr><td>拆题</td><td>4–10 个子技能，宽主题先取第一支</td></tr>
+<tr><td>诊断</td><td>3–5 题，覆盖易到难，诊断前不教</td></tr>
+<tr><td>循环</td><td>一次一题，问完即停</td></tr>
+<tr><td>收尾</td><td>全部达标后跑混合考核</td></tr>
+</tbody>
+</table>
+<p>教学循环只有一条最硬的规则：<span class="hl">一次只问一题</span>，问完立刻结束消息，不加提示、不给示例答案、不补讲解。</p>
+<p>答错时不给答案，换一个更窄的问题，让对方自己撞出矛盾；连着 2–3 次失败才直接解释，解释完马上换个角度重测同一个点。答对了，偶尔唱反调问一句「你确定吗」。</p>
+<p>等级分 0–5，每次变化后重画一张 ASCII 地图，进度条用 U+2588 与 U+2591 两种方块字符。</p>
+<table>
+<thead><tr><th>等级</th><th>原文定义</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>unaware，不知道</td></tr>
+<tr><td>1</td><td>heard of it，听说过</td></tr>
+<tr><td>2</td><td>can follow along，跟得上</td></tr>
+<tr><td>3</td><td>can do with help，有人带能做</td></tr>
+<tr><td>4</td><td>can do independently，独立能做</td></tr>
+<tr><td>5</td><td>can teach it，能教、能处理边界</td></tr>
+</tbody>
+</table>
+<p>地图的每一行是一个子技能，右边跟等级和状态标记：到了目标级标 independent，正在攻的标 current focus。技能要求「每次等级变化后」和「用户要看进度时」都重画，不是只在开头画一次。</p>
+<p>窄主题可以少拆几个，宽主题才做两层树。原文只给了 4–10 这个区间，没有给「多少题算够」的另一个数——这处缺口后来被 issue #28 抓了出来。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>升级规则写得很硬：等级是挣来的，不是给的。</strong></p>
+<p>这一段最不像提示词，更像一份评分标准，而且把「不许放水」写成了可执行条款。</p>
+<ol>
+<li>升一级要 2 次以上独立检查，其中至少一次是无提示回忆。</li>
+<li>含糊或部分正确的回答不算对，要追问到能判断为止。</li>
+<li>不许把用户没说出口的洞见算在他头上。</li>
+<li>不定期回头复测旧子技能，失败就降级重学。</li>
+<li>5 级要能处理边界或对抗性问题，还要讲清楚到「愿意让对方去教」。</li>
+</ol>
+<p>它连语气都管。原文给了一句示范：<code>Not quite — why would X happen if Y were true?</code> 比 <code>Great try!</code> 好。理由是奉承会让等级失去意义，用户不知道自己究竟哪一步没通。</p>
+<p>结束条件也写死了：所有子技能都到目标级（默认 4/5，用户要求满级才是 5/5），再跑一次混合考核，每个子技能至少一题，外加一道综合题。没过就回到循环。</p>
+<p>把数字乘一遍就知道会话有多长。8 个子技能、每个 2 次独立检查，加上 3–5 道诊断题，问答轮次的下限在 19–21 之间，还不含间隔复习与答错后的追问。</p>
+<table>
+<thead><tr><th>用户命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>show progress</td><td>重画技能地图</td></tr>
+<tr><td>harder / easier</td><td>调难度</td></tr>
+<tr><td>just tell me</td><td>只对当前这一题退出苏格拉底模式</td></tr>
+<tr><td>save state</td><td>吐出一段可粘贴的存档</td></tr>
+<tr><td>resume from:</td><td>接存档继续</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>两种装法，门槛都不在安装，在于你得先说「教我」。</strong></p>
+<p>frontmatter 的 description 把触发词写死了：teach me、tutor me、quiz me、drill me、help me master；并明确排除一次性的 explain X 与 what is X。</p>
+<table>
+<thead><tr><th>入口</th><th>做法</th><th>代价</th></tr></thead>
+<tbody>
+<tr><td>编码 agent</td><td>把 socratic-tutor 目录拷进 skills 目录，再说「教我 X」</td><td>要记触发词</td></tr>
+<tr><td>纯聊天</td><td>把 SKILL.md 正文粘进对话或系统提示</td><td>每次占 5,243 字节上下文</td></tr>
+</tbody>
+</table>
+<p>纯聊天这条路的代价是上下文：5,243 字节每次会话都得占着。粘完还得自己记得说「教我」，否则它按闸门规则答完就结束，一场教学根本不会开始。</p>
+<p>存档是纯文本。save state 会吐出一段含主题、等级表、误区笔记与已覆盖内容的块，换会话时用 resume from: 接回去。技能自己不落盘、不写文件，<span class="hl">状态放在你的剪贴板里</span>。</p>
+<p>还有一处容易被忽略：它要求「有工具可用时出实操作业，检查真实输出而不是用户的描述」。这条把评分从嘴上移到手上，也是它比一般学习提示词更硬的地方。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>最大的风险不是它不好用，是等级由提问的那个模型自己给。</strong></p>
+<p>issue #26 是这个问题最实在的版本。用户 SiyiHuang 在 12-02 报告：模型在高难主题上讲错，他去纠正，技能却顺着他叙述里的次要不准确去抓，判成他基础概念没懂，同时对模型自己的错轻轻带过。这条被打上 forwarded-to-js-devs 标签，3 个赞，0 条评论。</p>
+<p>他自己加了前置闸门，说「略有改善，但单人学习速度根本没法比较」。这句话点到要害：技能没有任何学习增益的测量，README 也没给。</p>
+<p>issue #28 是算术版本。4–10 个子技能配 3–5 道诊断题，覆盖不住是必然的，但技能仍要求给每个子技能定级。报告者给了三条改法：按子技能数调题量、设计能同时覆盖多个子技能的问题、允许标「未评估」。</p>
+<p>仓库这边的反应也清楚。4 个未结里 2 个 issue、2 个 PR，两个 PR 恰好都是改文本：#30 给 README 加 skills CLI 安装命令，#24 修两处文档不一致。README 明写不收改文本的 PR，于是它们就那么开着。</p>
+<p>SKILL.md 自 11-03 17:53 那次提交后没再改过一次，作者账号是 public-release，提交说明是内部版本号 v0.18~preview.133.03+642。33 天、1,115 个 fork，<span class="hl">想改的人只能改自己那份</span>。</p>
+<p>README 的 Prior art 一节倒是老实：提问教学法比 LLM 老得多，同类提示词不少，这份是内部写的，「并不知情地取自任何其他实现」。它没宣称首创，只宣称自用。</p>
+<p>所以它的正确用法是当一份可抄的提问纪律：一次一题、答错换窄问题、升级要两次独立检查，这几条直接搬进自己的提示词就行。要拿它当评测工具，先想清楚判分的是同一个模型——它讲错的时候，这套流程不会替你发现。</p>
+<div class="info-box">
+<p>数据核对（2026-12-06）：</p>
+<ul>
+<li>身份：16,817 星 / 1,115 fork / 85 watcher，建库 11-03，推送 11-30。</li>
+<li>许可：MIT，版权方 Jane Street Group, LLC。</li>
+<li>文件：完整树 7 条未截断；SKILL.md 5,243 字节，README 1,603 字节。</li>
+<li>提交：4 次；SKILL.md 仅 11-03 一次，作者 public-release。</li>
+<li>未结：4 条 = 2 issue + 2 PR；Release 接口 404，无版本。</li>
+</ul>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>一份把「教我」拆成诊断、五级表与间隔复习的提问规程。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/janestreet/agent_skills" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/janestreet/agent_skills" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 16,817 星 / 1 个技能 / 7 个文件</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent%20Skill">#Agent Skill</a>
+      <a href="../../home/home.html?q=%E6%8F%90%E7%A4%BA%E8%AF%8D">#提示词</a>
+      <a href="../../home/home.html?q=%E6%95%99%E5%AD%A6">#教学</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：janestreet/agent_skills · GitHub · 技能文本 MIT</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

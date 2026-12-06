@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.36万星、41个工具：默认12个，保稳定的也是12个 · EXPECTOPATRONUS</title>
+    <meta name="description" content="ffmpeg-skill 把 41 个 FFmpeg 操作做成带契约、带复测的本地工具；但 MCP 默认只列 12 个，4.x 只保 12 个稳定接口，语音转写还要另装引擎。自带基准在剪辑术语任务上还输给了裸 ffmpeg。" />
+    <meta name="keywords" content="GitHub, 开源, Agent Skill, FFmpeg, 视频剪辑" />
+    <meta property="og:title" content="1.36万星、41个工具：默认12个，保稳定的也是12个" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="ffmpeg-skill 把 41 个 FFmpeg 操作做成带契约、带复测的本地工具；但 MCP 默认只列 12 个，4.x 只保 12 个稳定接口，语音转写还要另装引擎。自带基准在剪辑术语任务上还输给了裸 ffmpeg。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-kajisho5-ffmpeg-skill/gh-kajisho5-ffmpeg-skill.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-kajisho5-ffmpeg-skill/gh-kajisho5-ffmpeg-skill.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-kajisho5-ffmpeg-skill/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.36万星、41个工具：默认12个，保稳定的也是12个","description":"ffmpeg-skill 把 41 个 FFmpeg 操作做成带契约、带复测的本地工具；但 MCP 默认只列 12 个，4.x 只保 12 个稳定接口，语音转写还要另装引擎。自带基准在剪辑术语任务上还输给了裸 ffmpeg。","image":"https://expectopatronus00.github.io/post/gh-kajisho5-ffmpeg-skill/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-kajisho5-ffmpeg-skill/gh-kajisho5-ffmpeg-skill.html"},"datePublished":"2026-12-02","dateModified":"2026-12-02"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>1.36万星、41个工具：默认12个，保稳定的也是12个</h1>
+      <p>13,557 星、41 个工具，MCP 默认只列 12 个。它让编码 agent 用类型化命令剪本地视频，写完再复测；但仓库自己的基准里，4.3.4 是 63/72，裸 ffmpeg 是 66/72，4.x 也只保 12 个工具稳定。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-02</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.36万星、41个工具：默认12个，保稳定的也是12个 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>1.36 万星、41 个工具：ffmpeg-skill 把「让模型猜 ffmpeg 参数」改成调用有名字、有自检的工具。</strong></p>
+<p>kajisho5/ffmpeg-skill 创建于 2026-09-03，MIT 许可，主语言 Python。仓库接口在 12-02 复核为 13,557 星、1,080 fork、28 个未结条目；拆开看是 16 个 issue 与 12 个 PR，最近推送就在当天。</p>
+<p>最新版 v4.39.0 于 12-01 由自动发布流程生成，只有源码包、没有额外资产；package.json 也写 4.39.0。它没把剪辑做成聊天界面，而是给编码 agent 一套本地命令行脚本。</p>
+<p>仓库根目录有 41 个条目，其中 24 个目录、17 个文件；CHANGELOG.md 629 KB，契约文档 182 KB，设计决策文档 689 KB，README 单份就有 146 KB。文档体量明显大于脚本体量。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源口径</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>13,557 / 1,080</td><td>仓库接口，12-02</td></tr>
+<tr><td>未结条目</td><td>28（16 issue + 12 PR）</td><td>仓库接口 + search/issues</td></tr>
+<tr><td>创建 / 推送</td><td>09-03 / 12-02</td><td>仓库接口</td></tr>
+<tr><td>许可 / 默认分支</td><td>MIT / main</td><td>仓库接口</td></tr>
+<tr><td>最新版本</td><td>v4.39.0（12-01，0 资产）</td><td>releases/latest</td></tr>
+</tbody>
+</table>
+<p>核心承诺只有一句：每个工具读自己的输入，按类型参数执行，再把写出的文件测一遍。读不到的数值记成 not_measured，不记成通过；失败时返回非零退出码与 stderr 原因，不会静默成功。</p>
+<p><span class="hl">它卖的不是剪辑审美，是验收纪律。</span>README 反复说，判断哪一刀好、画面是否好看属于人和调用它的 agent，仓库只负责报告与测量。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它把工作流拆成探针、类型化脚本、契约、能力探测、复测五步，每一步都把「猜」换成「读」。</strong></p>
+<p>README 给的顺序是探针、编辑、合规检查、复测、看帧。编辑优先流拷贝，只有帧精确剪切、滤镜、格式变化或关键帧距离超出容差时才重编码。</p>
+<ul>
+<li><code>probe.py</code>：测时长、帧率（含 VFR）、分辨率、位深、HDR、旋转与每条音轨。</li>
+<li><code>doctor</code>：读 ffmpeg 的编码器、解码器、滤镜与 bsfs，逐工具回答 usable。</li>
+<li><code>contract --json</code>：输出每个工具的输入输出结构、所需能力与验收步骤。</li>
+<li><code>look.py</code>：把画面拼成 PNG 联系表，让调用方用自己的视觉检查。</li>
+</ul>
+<p>SPEC 是关键：<code>input_schema</code> 不在代码旁手写，而是在运行时从同一个 <code>argparse</code> 解析器推导；CI 发现漂移就让构建失败。</p>
+<p>MCP 的工具表又从契约翻译出来。<span class="hl">工具名和参数因此很难各写一套。</span>新增一个 flag，命令行、契约与协议接口同时变更，<code>mcp/server.py</code> 自己不保存工具表。</p>
+<p>默认值也偏保守：超时 1800 秒，结束时删除半成品，目标与任一输入相同直接拒绝，覆盖已有输出必须显式给 <code>--overwrite</code>。</p>
+<p>实现上还有两处讲究：doctor 的退出码分 0、1、2 三档，对应全可用、有缺失、只剩未知；一个普通剪辑在技能说明里被要求只调用一次工具，不要先探针再空跑一遍。</p>
+<p>测不到的东西会被点名。每个写入工具都在 <code>unverified</code> 里列出没测的属性，比如主体构图、字幕可读性、调色观感与音画同步。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>「41 个工具」至少有三个口径：41 个脚本、42 个契约条目、MCP 默认只列 12 个。</strong></p>
+<p>README 的工具表逐行数正好 41 个脚本，分成六组。契约还收录一个别名，它是 <code>fit --rect</code> 的快捷方式，标了 alias_of；所以数出 42 也有依据。</p>
+<table>
+<thead><tr><th>分组</th><th>默认列出 / 全部</th><th>代表工具</th></tr></thead>
+<tbody>
+<tr><td>分析检查</td><td>2 / 3</td><td>probe、look、scenes</td></tr>
+<tr><td>剪辑</td><td>3 / 23</td><td>cut、fit、silence</td></tr>
+<tr><td>音频</td><td>2 / 3</td><td>audio、loudness、sync</td></tr>
+<tr><td>画面</td><td>2 / 4</td><td>caption、graphics</td></tr>
+<tr><td>交付</td><td>2 / 4</td><td>export、check</td></tr>
+<tr><td>编排</td><td>1 / 4</td><td>render、batch</td></tr>
+<tr><td><strong>合计</strong></td><td><strong>12 / 41</strong></td><td>另有 1 个别名可调用</td></tr>
+</tbody>
+</table>
+<p>压到 12 是为了上下文预算。协议接口的默认响应是 75.4 kB，约 1.9 万 token；全量 41 个是 193.8 kB，约 4.8 万 token；五工具白名单只有 26.4 kB。</p>
+<p>没列出的 29 个仍可按名字调用。设 <code>FFMPEG_SKILL_MCP_FULL=1</code> 才会把 41 个全部列出，别名依旧不列。</p>
+<p>4.x 还把承诺拆开：12 个 core 到 5.0 前不改工具名、参数、JSON 键和退出码；其余 29 个 beta 可以在一个小版本通知后，于下个小版本改动。</p>
+<p>环境也不轻。FFmpeg 6.1+ 与 Python 3.10+ 是硬门槛，安装器还要 Node 16+；Python 3.10 自 4.38.0 起已标弃用，5.0 要求 3.11+。安装器默认把副本写进 agent 的技能目录。</p>
+<p>能力探测分三种状态：available、missing、unknown。列表读不出来时记 unknown，不记 missing；普通 Homebrew 版常缺 libass 或 zscale，<code>doctor</code> 会让总体 ok 为 false。</p>
+<p>CI 每轮覆盖 FFmpeg 6.1、7.1、8.x、9.x，以及 Python 3.10 与 3.13 两端。0.9.0 曾因 8.x 缩短滤镜标志列而把全部滤镜误报为缺失，0.9.1 改成按输入输出标记识别。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>最省事的路径是 setup 一次，再用 doctor 的逐工具结果决定接哪些工具进 agent。</strong></p>
+<ul>
+<li><code>npx ffmpeg-skill setup</code>：装到本机找到的 agent 目录，缺 FFmpeg 时调 brew、winget 或 apt，最后跑 doctor。</li>
+<li><code>npx ffmpeg-skill doctor --json</code>：看 tools 字段里每个工具的 usable，别只看总体 ok。</li>
+<li><code>npx ffmpeg-skill contract --json</code>：读机器可读契约，给规划器或自动化脚本用。</li>
+</ul>
+<p>setup 需要 Node 16+ 与 Python 3.10+，它自己不装这两样；<code>--no-ffmpeg</code> 可以阻止它调用包管理器。装完不会自动更新，重跑安装命令才会刷新技能副本。</p>
+<table>
+<thead><tr><th>安装途径</th><th>适用对象</th><th>前提</th></tr></thead>
+<tbody>
+<tr><td>npm 技能目录</td><td>Claude Code、Cursor、Codex</td><td>Node 16+</td></tr>
+<tr><td>Claude Code 插件</td><td>2.1.275 及更高</td><td>仓库即 marketplace</td></tr>
+<tr><td>Codex 插件</td><td>Codex CLI</td><td>稀疏检出 .claude-plugin</td></tr>
+<tr><td>Gemini 扩展</td><td>Gemini CLI</td><td>克隆整个仓库</td></tr>
+<tr><td>MCP 服务</td><td>没有 shell 的客户端</td><td>stdio JSON-RPC</td></tr>
+<tr><td>MCP Registry</td><td>从注册表安装</td><td>io.github.kajisho5/ffmpeg-skill</td></tr>
+</tbody>
+</table>
+<p>协议接口还带五个预置流程：reel、podcast、multicam、delivery_check 与 hdr。它们只是命令模板，不是新工具；客户端也可以只开五个工具，把上下文压到六千多 token。</p>
+<p>MCP 客户端可以给服务配 <code>FFMPEG_SKILL_ROOTS</code>，把输入输出限制在指定目录；脚本自身不开网络，所有 ffmpeg 输入都带 <code>-protocol_whitelist file</code>。</p>
+<p>转写是例外。字幕转写与静音工具的人声标记需要本机另装 Parakeet 或 Whisper 引擎，首次运行会下载权重，Hugging Face 客户端还会用你已登录的 token。</p>
+<p>README 给的验收例子很具体：裁两段、竖屏、导出 Reels 后，agent 应报出时长、分辨率、帧率与声道，并附上它看过的联系表，而不是只说「已完成」。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>自带基准并不一边倒，41 个工具里被承诺稳定的只有 12 个。</strong></p>
+<p>基准文档把同一批请求分别给带 skill 和只给 ffmpeg 的模型。scratch-24 在 4.4.1 上写成 71/72，裸 ffmpeg 对照是 66/72；但 4.3.4 那行恰好反过来，是 63/72 对 66/72。</p>
+<table>
+<thead><tr><th>任务集</th><th>版本</th><th>带 skill</th><th>只给 ffmpeg</th></tr></thead>
+<tbody>
+<tr><td>scratch-24</td><td>4.3.4</td><td>63/72</td><td>66/72</td></tr>
+<tr><td>scratch-24</td><td>4.4.1</td><td>71/72</td><td>66/72</td></tr>
+<tr><td>named-cuts-9</td><td>4.4.1</td><td>20/27</td><td>21/27</td></tr>
+</tbody>
+</table>
+<p>每个格子只跑一次，文档自己提醒「一两道题的差别当噪声看」。九条剪辑术语请求里，J-cut 与 L-cut 两家都接近零，装了 skill 也没有明显优势。</p>
+<p>成本与调用数有转折：4.3.4 是 11.1 次、$0.70，4.4.1 降到 6.5 次、$0.31；可有一个模型用了 skill 反而从 7.8 次升到 9.0 次。</p>
+<p><span class="hl">项目自己的论文也没替它背书。</span>Zenodo 位置论文把 ffmpeg-skill 评为「部分符合」它定义的验证纪律，而不是完全符合。</p>
+<p>安全文档只支持最新版、没有 LTS，漏洞要走私下报告；隐私文档说默认不遥测，可选的 usage 记录只存选项名和结果码，不存路径与文本。</p>
+<p>它还内带一张 FFmpeg 漏洞表，来源核对到 2026-10-22。版本落后只打印警告，不改变总体 ok 与逐工具 usable；发行版回端口会显示「早于修复版本」，不等于确有漏洞。</p>
+<p>把它当本地剪辑的验收层最划算：先按逐工具结果判断这台机器能跑哪些，再用 12 个稳定工具搭主流程；那 29 个 beta 与语音转写，等版本钉住再说。</p>
+<div class="info-box">
+<strong>数据核对</strong>
+<ul>
+<li>仓库：13,557 星 / 1,080 fork；28 未结 = 16 issue + 12 PR；创建 09-03，推送 12-02；MIT。</li>
+<li>版本：v4.39.0 于 12-01 发布，0 资产；package.json 同为 4.39.0。</li>
+<li>工具：41 个脚本 + 1 个 crop 别名；MCP 默认列 12，全量 41。</li>
+<li>上下文：75.4 kB / 1.9 万 token；193.8 kB / 4.8 万；26.4 kB / 6,600。</li>
+<li>基准：scratch-24 71/72 对 66/72；named-cuts 20/27 对 21/27；每格 1 次。</li>
+<li>门槛：FFmpeg 6.1+ / Python 3.10+；3.10 已弃用，5.0 要 3.11+。</li>
+</ul>
+<p>核对时间 2026-12-02；来源为 api.github.com 与 README、SKILL.md、SECURITY.md、PRIVACY.md、docs/benchmark.md 原文。</p>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>给编码 agent 用的本地 FFmpeg 工具集，带机器可读契约与逐工具复测。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 13,557 星 / 41 工具 / 12 个稳定</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent%20Skill">#Agent Skill</a>
+      <a href="../../home/home.html?q=FFmpeg">#FFmpeg</a>
+      <a href="../../home/home.html?q=%E8%A7%86%E9%A2%91%E5%89%AA%E8%BE%91">#视频剪辑</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：kajisho5/ffmpeg-skill · GitHub · MIT</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

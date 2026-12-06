@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1万星的游戏改装库：300份笔记只有11个成品 · EXPECTOPATRONUS</title>
+    <meta name="description" content="10,050 星的 universal-modder 让任何编码 agent 改 PC 游戏：13 个技能、16 份引擎手册、300 条字段笔记，标成已发布的只有 11 条。" />
+    <meta name="keywords" content="Skill, 开源, 游戏" />
+    <meta property="og:title" content="1万星的游戏改装库：300份笔记只有11个成品" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="10,050 星的 universal-modder 让任何编码 agent 改 PC 游戏：13 个技能、16 份引擎手册、300 条字段笔记，标成已发布的只有 11 条。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-rehan-remade-universal-modder/gh-rehan-remade-universal-modder.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-rehan-remade-universal-modder/gh-rehan-remade-universal-modder.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-rehan-remade-universal-modder/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1万星的游戏改装库：300份笔记只有11个成品","description":"10,050 星的 universal-modder 让任何编码 agent 改 PC 游戏：13 个技能、16 份引擎手册、300 条字段笔记，标成已发布的只有 11 条。","image":"https://expectopatronus00.github.io/post/gh-rehan-remade-universal-modder/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-rehan-remade-universal-modder/gh-rehan-remade-universal-modder.html"},"datePublished":"2026-12-05","dateModified":"2026-12-05"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>1万星的游戏改装库：300份笔记只有11个成品</h1>
+      <p>10,050 星、66 天、0 个 Release。universal-modder 把「改任意 PC 游戏」拆成十步流程和 300 条 agent 写的字段笔记，标成已发布的只有 11 条。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-05</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1万星的游戏改装库：300份笔记只有11个成品 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>一万星的仓库，0 个 Release，版本号还停在 0.2.0。</strong></p>
+<p>rehan-remade/universal-modder 建库于 2026-09-30，12-05 复核为 10,050 星、1,142 fork，MIT 许可，主体是 Python 写的 CLI。最近一次推送就在 12-05 当天，66 天从零涨到一万星。</p>
+<p>README 的一句话是：把任何 AI 编码 agent 指向你自己拥有的 PC 游戏。它自己找引擎、读真实代码、用 fal 生成美术与音效、进游戏里验证、剪一条展示片，最后把过程写成笔记留给下一个 agent。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>10,050 / 1,142</td><td>仓库接口，12-05</td></tr>
+<tr><td>未结条目</td><td>40（5 issue + 35 PR）</td><td>search/issues 拆数</td></tr>
+<tr><td>创建 / 推送</td><td>2026-09-30 / 12-05</td><td>仓库接口</td></tr>
+<tr><td>许可 / 语言</td><td>MIT / Python</td><td>仓库接口</td></tr>
+<tr><td>Release</td><td>0 个</td><td>releases 接口返回空数组</td></tr>
+<tr><td>版本号</td><td>0.2.0</td><td>pyproject.toml</td></tr>
+</tbody>
+</table>
+<p>仓库接口把 40 个未结拆开，是 5 个 issue 加 35 个 PR。releases 接口返回空数组，<span class="hl">它至今没发过一个版本</span>，README 给的八条安装路径全部指向 main 或各家 marketplace。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它交付的不是「改游戏」这个能力，是一份能传给下一个 agent 的施工日志。</strong></p>
+<p>主技能 mod-any-game 把一次改装写成固定十步，每一步都有对应技能兜底。README 把这十步摊开，顺序本身比任何单条命令都重要。</p>
+<ol>
+<li><strong>搜知识库</strong>：先看别人在这款游戏上踩过什么坑</li>
+<li><strong>侦察</strong>：认出引擎、版本、反作弊、存档目录</li>
+<li><strong>选路线</strong>：managed、native、data、asset-only 里挑一条</li>
+<li><strong>建安全区</strong>：先备份存档再动手</li>
+<li><strong>读真实代码</strong>：ILSpy、Ghidra、Frida 对着二进制看</li>
+<li><strong>做一条竖切</strong>：先让最小改动在游戏里跑起来</li>
+<li><strong>生成资产</strong>：fal 出图、3D、配音、音乐</li>
+<li><strong>真机验证</strong>：截图、录屏、按 PID 杀进程</li>
+<li><strong>打包发布</strong>：lint 拦游戏文件与泄露的 key</li>
+<li><strong>写字段笔记</strong>：版本、路线、坑，开 PR 回仓库</li>
+</ol>
+<p>13 个技能按环节切开，各管一段，没有一个是「万能提示词」。</p>
+<table>
+<thead><tr><th>技能</th><th>管什么</th></tr></thead>
+<tbody>
+<tr><td>mod-any-game</td><td>总纲：十步循环、安全硬规则、16 份引擎手册</td></tr>
+<tr><td>game-recon</td><td>产出 MODDING_PLAN.md：引擎、加载器、反作弊、社区路线</td></tr>
+<tr><td>reverse-engineering</td><td>ILSpy / Cpp2IL / Ghidra / Cheat Engine，逆向文件格式并往返验证</td></tr>
+<tr><td>asset-pipeline</td><td>美术切成引擎帧：抠图、调色板、序列图、队伍色遮罩</td></tr>
+<tr><td>game-automation</td><td>启动、截图、安全点击、窗口化、清理崩溃上报</td></tr>
+<tr><td>publish-mod</td><td>lint、按平台打包、署名、发布文案</td></tr>
+</tbody>
+</table>
+<p>examples/ 里有 11 个跑通的例子，README 只挑三个讲。Terraria 的 Fal Arsenal 做了追踪导弹、战术核弹、黑洞枪与两阶段 Boss；帝国时代 II DE 加了一个新文明，单位从 3D 模型按 AoE2 的相机角度渲染成帧。</p>
+<p>第三个是把真 Minecraft 塞进 GTA V 单机：一个 Fabric 模组加一个 ScriptHookV 插件，靠本地 WebSocket 交换相机与事件，再把 Minecraft 的颜色与深度合成进 GTA 的画面。</p>
+<p>knowledge/ 是这套东西的重心：300 条字段笔记，按 165 个游戏分目录。每条要写清能跑通的确切版本、为什么选这条路线、引擎实际行为、怎么验证，以及编号的坑（症状→原因→修法）。</p>
+<p>收尾是三条命令：um kb new 起草、um kb check 校验、um kb pr 开 PR。README 的说法是每个改完游戏的 agent 都能提一条，下一个 agent 从别人的终点开始，而不是重新踩一遍。</p>
+<p>另有三份子 agent 分工：orchestrator 管计划与核对，game-worker 只碰运行中的游戏，offline-worker 只读 SDK 与转储。README 明说三个 agent 的 token 是单个的数倍，只建议用在要跑几天的项目上。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>300 条笔记里标成已发布的只有 11 条，四分之一连引擎都没认出来。</strong></p>
+<p>INDEX.md 由 um kb index 从每条笔记的 front matter 生成，状态字段是 agent 自己填的。按 12-05 的索引逐行统计，300 条笔记的分布是这样。</p>
+<table>
+<thead><tr><th>状态</th><th>条数</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td>working</td><td>176</td><td>58.7%</td></tr>
+<tr><td>in-progress</td><td>110</td><td>36.7%</td></tr>
+<tr><td>released</td><td>11</td><td>3.7%</td></tr>
+<tr><td>idea / abandoned</td><td>2 / 1</td><td>1.0%</td></tr>
+</tbody>
+</table>
+<p>引擎字段同样能看出覆盖率：native 75 条、unknown 74 条、unreal 27 条、unity-mono 22 条、java 22 条。unknown 占 24.7%，说明「认引擎」这一步在不少游戏上没走通，笔记照样进了索引。</p>
+<p>写笔记的主力很集中：178 条署名 Claude Code (Opus 5.5)，其次是 OpenCode (DeepSeek V4.1 Flash) 33 条、Codex (GPT-6) 12 条。这份「agent 写给 agent」的语料，实际上是一家模型的语料。</p>
+<p>35 个开放 PR 里，27 个标题以 kb: 开头，占 77%。队列的主体是笔记不是代码，<span class="hl">瓶颈已经从「怎么改」挪到了「谁审」</span>。</p>
+<p>README 与磁盘之间还有四处口径差，都指向同一件事：文档跟着 main 写，版本号没人跟。</p>
+<table>
+<thead><tr><th>项目</th><th>README 说法</th><th>实际</th></tr></thead>
+<tbody>
+<tr><td>技能数</td><td>表里 12 行</td><td>skills/ 下 13 个 SKILL.md，多出 blitz3d-decomp</td></tr>
+<tr><td>示例</td><td>Built with it 列 3 个</td><td>examples/ 有 11 个目录</td></tr>
+<tr><td>命令组</td><td>表里 15 组</td><td>um/ 有 19 个 Python 模块</td></tr>
+<tr><td>版本</td><td>pyproject 写 0.2.0</td><td>Release 0 个</td></tr>
+</tbody>
+</table>
+<p>这些差不影响用，但按 README 的清单去数功能，一定会少数。反过来，按 skills/ 目录去数，又多出没写进文档的第十三个技能。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>装它是一条命令，跑通它要三样东西：Python 3.10+、ffmpeg，和一个付费的 fal Key。</strong></p>
+<p>八条安装路径覆盖了主流编码 agent，同一套技能按各家认的目录分发。Claude Code 与 Codex 走插件市场，其余走扩展或克隆。</p>
+<table>
+<thead><tr><th>Agent</th><th>安装</th></tr></thead>
+<tbody>
+<tr><td>Claude Code</td><td>/plugin marketplace add rehan-remade/universal-modder</td></tr>
+<tr><td>Codex</td><td>codex plugin marketplace add rehan-remade/universal-modder</td></tr>
+<tr><td>Gemini CLI</td><td>gemini extensions install 仓库地址</td></tr>
+<tr><td>Cursor</td><td>Cursor Marketplace，或克隆后读 AGENTS.md</td></tr>
+<tr><td>任意 agent</td><td>npx skills add 仓库地址（只要技能）</td></tr>
+<tr><td>什么都没有</td><td>git clone 后在仓库里启动 agent</td></tr>
+</tbody>
+</table>
+<p>素材链路是唯一绕不开钱的地方。fal 出图、3D 模型、贴图、配音、音乐；Sprixen 与 Voidless 是另外两家付费服务，各要各的 key，只做 2D sprite。不想花钱可以 um comfy 接本地 ComfyUI，但它只出图。</p>
+<p>命令行按功能切成 15 组：scan 找出已装游戏并指纹引擎与反作弊，fal 出素材，sprite 与 render3d 把美术变成引擎帧，win 管截图、录屏和只发给游戏的输入，backup 快照存档，publish 在发布前拦游戏文件。</p>
+<p>环境门槛不高但零碎：Git、Python 3.10+、ffmpeg，3D 转 sprite 还要 Blender 在 PATH 里。Windows 游戏可以原生驱动，也可以从 WSL 里跑。</p>
+<p>它给自己划的边界写在 AGENTS.md 与 CONTRIBUTING.md 里，读起来比功能表更值得看：</p>
+<ul>
+<li>只碰你自己拥有的游戏：单机、联机、或你自己开的服务器</li>
+<li>不注入带反作弊的线上客户端，不给其他玩家写作弊</li>
+<li>不绕过反作弊、DRM 与所有权校验</li>
+<li>不打包游戏文件与反编译代码，只发自己的代码、资产与补丁</li>
+<li>动键鼠、装 loader、发 PR 之前先问人</li>
+</ul>
+<p>这些规则有可执行的阈值：笔记里自己的代码片段超过 150 行判失败、超过 60 行告警。SECURITY.md 还写明两个 passthrough 示例在 127.0.0.1:25599 上监听且不带 token，这是设计如此，能连上就是能用。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>一万星买到的是一套流程和一份笔记库，「能改任何游戏」的技术含量在边界之外。</strong></p>
+<p>3.7% 的 released 与 110 条 in-progress 放在一起看，这套东西的真实产出是「跑到一半的路」。这不丢人，很多笔记本身就是在记录死路；但 showcase 视频展示的是少数跑通的成品，两者不是一回事。</p>
+<p>unknown 那 74 条更值得注意。认不出引擎，后面的路线只能靠猜，而笔记仍然会进索引，下一个 agent 搜到它时，拿到的是一条「没认出来」的结论。知识库的价值取决于第一条笔记的质量，不是条数。</p>
+<p>付费链条也没藏：一万星的开源项目，素材仍要走 fal、Sprixen、Voidless 三家。代码是 MIT 的，出图按次计费，<span class="hl">免费的部分只有流程与笔记</span>。</p>
+<p>审稿是真正的瓶颈。27 条 kb: PR 在队列里排着，标准写在 CONTRIBUTING 里，但执行的人还是维护者。agent 能写笔记，不能替人签字，这是它没有 Release 的另一个解释。</p>
+<p>判断：把它当路线图与踩坑手册读，价值很高；把它当「一键改游戏」装，会失望。它最硬的部分是 16 份引擎手册与 300 条带确切版本的笔记，不是那句 slogan。</p>
+<div class="info-box">
+<p><strong>数据核对</strong>（核对时间 2026-12-05，来源 api.github.com）</p>
+<ul>
+<li>仓库：rehan-remade/universal-modder，MIT，Python，建库 2026-09-30</li>
+<li>复核值：10,050 星 / 1,142 fork / 40 未结（5 issue + 35 PR）</li>
+<li>结构：13 个技能 / 16 份引擎手册 / 300 条笔记 / 11 个示例 / 3 个子 agent</li>
+<li>版本：Release 0 个，pyproject 写 0.2.0</li>
+<li>笔记状态：working 176 / in-progress 110 / released 11 / idea 2 / abandoned 1</li>
+<li>未核到：fal、Sprixen、Voidless 的具体计费单价，本文不写价格</li>
+</ul>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>13 个技能、16 份引擎手册、300 条字段笔记，全部在同一个仓库里。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/rehan-remade/universal-modder" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/rehan-remade/universal-modder" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 指向任意游戏的改装技能包</span>
+      </a>
+      <a class="plat-card" href="https://universalmodder.com" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">universalmodder.com</span>
+        <span class="pd">官方预告的模组中心，尚未上线</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Skill">#Skill</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E6%B8%B8%E6%88%8F">#游戏</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">本文数据来自 rehan-remade/universal-modder 仓库接口与 knowledge/INDEX.md，核对于 2026-12-05。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

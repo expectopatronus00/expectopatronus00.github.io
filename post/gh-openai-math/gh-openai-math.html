@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.89万星、736篇手稿：连形式化都标着未审核 · EXPECTOPATRONUS</title>
+    <meta name="description" content="OpenAI 把未具名内部模型产出的 736 篇数学手稿、376 个结果家族一次性开源，宣称解决 VP≠VNP、ETH 与 Smale 第九问题。形式化目录自标 review: unchecked，3 篇撤稿不在手稿目录里。" />
+    <meta name="keywords" content="GitHub, 数学, 形式化验证, 开源, AI" />
+    <meta property="og:title" content="1.89万星、736篇手稿：连形式化都标着未审核" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="OpenAI 把未具名内部模型产出的 736 篇数学手稿、376 个结果家族一次性开源，宣称解决 VP≠VNP、ETH 与 Smale 第九问题。形式化目录自标 review: unchecked，3 篇撤稿不在手稿目录里。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-openai-math/gh-openai-math.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-openai-math/gh-openai-math.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-openai-math/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.89万星、736篇手稿：连形式化都标着未审核","description":"OpenAI 把未具名内部模型产出的 736 篇数学手稿、376 个结果家族一次性开源，宣称解决 VP≠VNP、ETH 与 Smale 第九问题。形式化目录自标 review: unchecked，3 篇撤稿不在手稿目录里。","image":"https://expectopatronus00.github.io/post/gh-openai-math/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-openai-math/gh-openai-math.html"},"datePublished":"2026-12-05","dateModified":"2026-12-05"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · 数学手稿</div>
+      <h1>1.89万星、736篇手稿：连形式化都标着未审核</h1>
+      <p>OpenAI 在 10-06 开源了一个数学仓库：736 篇手稿、376 个结果家族，如今 18,902 星。宣称的结论包括 VP≠VNP、ETH 为假、矩阵乘法指数 9/4。仓库关闭议题，PR 一开就自动锁评论。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-05</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI技术</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.89万星、736篇手稿：连形式化都标着未审核 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>736 篇手稿、376 个结果家族、18,902 星，仓库描述是空的，议题也是关的。</strong></p>
+<p>openai/math 建库于 2026-10-06，当天 21:58 打了第一个提交。两个月下来只有 15 次提交、7 个 PR，没有 release，也没有 tag。</p>
+<p>描述字段为空，topics 为空，issues 关闭。想在 GitHub 上留一句话，唯一入口是开 PR；而 PR 一开，工作流就会把对话锁住。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>18,902 / 2,091</td><td>仓库接口，12-05</td></tr>
+<tr><td>创建 / 最近推送</td><td>2026-10-06 / 2026-12-05</td><td>仓库接口</td></tr>
+<tr><td>提交 / PR / Release</td><td>15 / 7 / 0</td><td>commits、pulls、releases</td></tr>
+<tr><td>许可</td><td>Apache-2.0</td><td>LICENSE 全文</td></tr>
+<tr><td>议题</td><td>关闭（has_issues=false）</td><td>仓库接口</td></tr>
+<tr><td>仓库 size 字段</td><td>1,012,505 KB</td><td>接口字段，不与 tree 相加</td></tr>
+</tbody>
+</table>
+<p>它宣称的结论不是小题目。下表按手稿目录里的原话摘，多数是留了几十年的公开问题。</p>
+<table>
+<thead><tr><th>宣称的结论</th><th>手稿</th></tr></thead>
+<tbody>
+<tr><td>任意域上 VP ≠ VNP</td><td>VP and VNP are different，11-23</td></tr>
+<tr><td>指数时间假设（ETH）为假</td><td>The Exponential Time Hypothesis is False，10-25</td></tr>
+<tr><td>矩阵乘法指数为 9/4</td><td>11-24</td></tr>
+<tr><td>线性规划强多项式算法（Smale 第九问题）</td><td>11-24</td></tr>
+<tr><td>多项式 Hirsch 猜想被否</td><td>11-24</td></tr>
+<tr><td>四维光滑 Poincaré 猜想为假</td><td>家族 381，12-04</td></tr>
+<tr><td>Hadwiger 猜想反例</td><td>09-23</td></tr>
+<tr><td>CM 阿贝尔簇上的有理 Hodge 猜想</td><td>10-26</td></tr>
+</tbody>
+</table>
+<p>README 把定位写得很清楚：这些手稿「最好被理解成一种原始研究数据，而不是打磨过的学术论文」，署名、优先权与并行工作「完全交给数学界判断」。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>生产流程是一次批量生成，验收被整体推给外部。</strong></p>
+<p>所有结果出自同一个未具名的 OpenAI 内部模型。README 说平均每个结果用掉 3 小时 ChatGPT Pro 思考算力，整个评测大约提了 4,000 道题。</p>
+<p>4,000 道题不会原样发布。它们被聚合成结果家族，再拆成手稿，并要求达到某个显著性水平。376 个家族里，一个家族可能同时包含主结果、伴随论证、推论和替代证明。</p>
+<p>例外只有两处：黎曼 zeta 函数的无零点区域，以及 CM 阿贝尔簇的 Hodge 猜想。另外那篇 Re(s) &gt; 11/12 的写作经过人工润色。</p>
+<p>更新走 Codex 流水线。7 个合并提交全部来自 openai/codex/update-* 分支，提交信息是「Add six manuscripts…」这类整批描述。</p>
+<table>
+<thead><tr><th>时间</th><th>这一批加了什么</th></tr></thead>
+<tbody>
+<tr><td>10-08</td><td>首批手稿与 Lean 形式化</td></tr>
+<tr><td>10-12</td><td>打开 PR 即锁评论的工作流</td></tr>
+<tr><td>10-26</td><td>两篇新稿（局部光滑、ETH）</td></tr>
+<tr><td>10-29</td><td>对齐 CM Hodge 的 Comparator 声明</td></tr>
+<tr><td>11-24</td><td>VP ≠ VNP 手稿与 Lean</td></tr>
+<tr><td>11-25</td><td>11-24 批次的 9 篇手稿</td></tr>
+<tr><td>12-05</td><td>6 篇 exotic four-spheres</td></tr>
+</tbody>
+</table>
+<p>每次都是整批落库，没有逐篇提交的痕迹。<span class="hl">读者看到的是版本快照，不是评审过程</span>。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>形式化层是这套材料唯一的机器验收，而它自己标着未审核。</strong></p>
+<p>README 说仓库「约 42% 的顶层结果已形式化」。这个数字的出处是 history.md 10-07 那条：300 / 719 = ~42%，当时目录里是 719 篇。</p>
+<p>现在目录是 736 篇。42% 没有被重算过，719 这个分母也已经不存在了。</p>
+<p>机器可读的口径是另一套。lean/formalization.yaml 登记 187 篇手稿、226 条主结果声明；CONTENTS.md 挂了 249 个 Lean 文档链接。</p>
+<table>
+<thead><tr><th>口径</th><th>数字</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td>顶层结果形式化率</td><td>~42%（300/719）</td><td>README + history 10-07</td></tr>
+<tr><td>Lean 文档链接</td><td>249 个，对 376 个家族</td><td>CONTENTS.md</td></tr>
+<tr><td>yaml 登记手稿</td><td>187 篇</td><td>formalization.yaml sources</td></tr>
+<tr><td>yaml 主结果声明</td><td>226 条</td><td>formalization.yaml main_results</td></tr>
+<tr><td>Lean 源文件</td><td>≥53,543 个 .lean</td><td>git tree，已在 55,188 节点截断</td></tr>
+</tbody>
+</table>
+<p>三个数不能互相换算：42% 的分母是手稿，249 的分母是家族，187 的分母又是手稿但只算主结果被登记的。这里只照抄，不做加减。</p>
+<p>更值得注意的是 yaml 末尾三个字段：status 的 scope 写 Partial progress，automation 的 methods 只有 agent，review 的 status 是 unchecked。</p>
+<p>也就是说，连形式化验证这一层，官方给出的状态是「部分进展」「由 agent 生成」「未审核」。</p>
+<p>10-07 还有一次撤稿。一篇关于 split abelian eightfolds 上 Weil 类的证明，在稳定化迹论证里符号写反，导致有符号二重点计数不为零。</p>
+<p>通知里的算式是 I_new = I(f1) − m = −2m ≠ 0，于是 Eliashberg–Murphy 抵消定理的前提不成立，后续的定向手术构造失效。</p>
+<p>连带作废两篇：一篇 Kuga–Satake 对应，一篇 K3 曲面乘积上的有理 Hodge 猜想。通知都写明「撤稿只针对证明，不表示命题为假」。</p>
+<p>这三篇的目录还在磁盘上，但 CONTENTS.md 的 736 篇里查不到。撤稿信息只写在各自 README 和 history.md 里。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>把它当论文库读：先查版本与撤稿，再看形式化覆盖到哪一步。</strong></p>
+<ol>
+<li>先读 overview.pdf，376 个家族各有一段描述。</li>
+<li>用 CONTENTS.md 找具体论文，每篇后面跟摘要与 PDF 直链。</li>
+<li>打开单篇目录的 README，确认版本日期与有没有撤稿通知。</li>
+<li>需要机器验证时，读 lean/docs/ 下同编号文档，那里写明形式化范围。</li>
+<li>要自己复核，用 Comparator 配置跑对应声明。</li>
+</ol>
+<table>
+<thead><tr><th>入口</th><th>里面有什么</th></tr></thead>
+<tbody>
+<tr><td>overview.pdf</td><td>376 个家族的描述</td></tr>
+<tr><td>CONTENTS.md</td><td>736 篇的标题、摘要、PDF 链接</td></tr>
+<tr><td>preprints/&lt;标题&gt;-&lt;日期&gt;/</td><td>单篇 PDF、源码、BibTeX、README</td></tr>
+<tr><td>lean/docs/&lt;编号&gt;.md</td><td>该结果的形式化范围与 Comparator 链接</td></tr>
+<tr><td>lean/formalization.yaml</td><td>187 篇手稿的主结果声明清单</td></tr>
+</tbody>
+</table>
+<p>版本策略是保留旧版。磁盘上 767 个目录，比目录文档多 31 个：28 个标题保留了 2 个以上版本目录，另有 3 篇撤稿目录不在文档里，两者相加比 31 多 1，差额不强行解释。</p>
+<p>引用要用单篇目录里的 BibTeX 块，不要引整个仓库。手稿 PDF 会更新，旧版留在原目录里可访问，归档链接钉在具体 commit 上。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>它最诚实的地方是承认这是原始数据，代价是验收责任全部转移出去。</strong></p>
+<p>18,902 星的成果，公开反馈通道是零。议题关闭，PR 一开就被 pull_request_target 触发的工作流锁住评论，作者只在 history.md 里写「会尽快修」。</p>
+<p>三次撤稿全部由作者自查发现，不是社区报的。反过来说，736 篇里还剩多少同类错误，取决于作者自己什么时候再查一遍。</p>
+<p>手稿之间不是独立样本。一次符号错误带倒两篇依赖它的论文，<span class="hl">家族结构让错误会传播，也让纠错必须成组进行</span>。</p>
+<p>42% 的处境很典型：它是 10-07 的快照，目录从 719 涨到 736 之后没人重算。42%、249、187 三个数摆在一起，读者无法判断到底多少结果真被机器验证过。</p>
+<p>成本也不可复现。3 小时思考算力乘 4,000 道题，用的是未发布的内部模型；外部团队没法复跑，只能逐篇读证明。</p>
+<p>唯一让人放心的信号来自外部：10-26 那批里，ETH 的证明交给了一个由 Impagliazzo、Paturi、Williams 带领的独立小组审阅，作者按对方要求提前公开材料。这说明他们清楚验收得由别人来做。</p>
+<p>所以这不是「AI 证明了什么」的新闻。它更像一次发布形态的实验：把模型产出当原始数据、把验收外包给数学界、把错误记成版本号而不是勘误表。<span class="hl">读者要自带审稿能力，才配得上这份数据</span>。</p>
+<div class="info-box">
+<p>数据核对（2026-12-05）：</p>
+<ul>
+<li>身份：openai/math，18,902 星 / 2,091 fork，10-06 建库，Apache-2.0。</li>
+<li>版本：15 提交 / 7 PR / 0 release / 0 tag，推送 12-05。</li>
+<li>目录：CONTENTS.md 736 篇、376 家族；磁盘 767 个目录。</li>
+<li>形式化：yaml 187 篇 / 226 条声明，review 为 unchecked。</li>
+<li>口径：42% 出自 10-07 的 300/719，与 249、187 不同分母，未相加。</li>
+<li>体量：git tree 在 55,188 节点截断，lean/ 下 53,974 个文件。</li>
+</ul>
+<p>接口 api.github.com 与仓库原始文件核对。</p>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>736 篇手稿、376 个家族，附 Lean 形式化与撤稿记录。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/openai/math" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/openai/math" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 18,902 星 / 736 篇 / Apache-2.0</span>
+      </a>
+      <a class="plat-card" href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">手稿目录</span>
+        <span class="pd">CONTENTS.md · 376 个家族与 PDF 直链</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E6%95%B0%E5%AD%A6">#数学</a>
+      <a href="../../home/home.html?q=%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81">#形式化验证</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=AI">#AI</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：openai/math · GitHub · Apache-2.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

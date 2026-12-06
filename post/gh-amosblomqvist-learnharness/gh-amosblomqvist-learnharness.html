@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.52万星、每步一问：LearnHarness 不判你会 · EXPECTOPATRONUS</title>
+    <meta name="description" content="LearnHarness 用探测、依赖图、逐步讲解与练习把 agent harness 做成学习桌面应用，15,247 星、AGPL-3.0。文档自认教学法不是学习成效证据，知识图谱只存命题与推理链，不出掌握度。" />
+    <meta name="keywords" content="GitHub, 开源, Agent, 学习, 知识图谱" />
+    <meta property="og:title" content="1.52万星、每步一问：LearnHarness 不判你会" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="LearnHarness 用探测、依赖图、逐步讲解与练习把 agent harness 做成学习桌面应用，15,247 星、AGPL-3.0。文档自认教学法不是学习成效证据，知识图谱只存命题与推理链，不出掌握度。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-amosblomqvist-learnharness/gh-amosblomqvist-learnharness.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-amosblomqvist-learnharness/gh-amosblomqvist-learnharness.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-amosblomqvist-learnharness/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.52万星、每步一问：LearnHarness 不判你会","description":"LearnHarness 用探测、依赖图、逐步讲解与练习把 agent harness 做成学习桌面应用，15,247 星、AGPL-3.0。文档自认教学法不是学习成效证据，知识图谱只存命题与推理链，不出掌握度。","image":"https://expectopatronus00.github.io/post/gh-amosblomqvist-learnharness/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-amosblomqvist-learnharness/gh-amosblomqvist-learnharness.html"},"datePublished":"2026-12-04","dateModified":"2026-12-04"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>1.52万星、每步一问：LearnHarness 不判你会</h1>
+      <p>LearnHarness 有 15,247 星，教完不给你打掌握度分。它先探测起点、画依赖图，再一次走一个推理步。14 个 Release 每版恰好 11 个资产，最新一版停在 11-21。文档自己写着：教学法不是学习成效的证据。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-04</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.52万星、每步一问：LearnHarness 不判你会 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>1.52 万星的 LearnHarness 把 agent harness 装进桌面应用，教完却不给「掌握度」打分。</strong></p>
+<p>amosblomqvist/learnharness 建库于 2026-10-16，12-04 复核为 15,247 星、1,854 fork。仓库描述只有一句：Agent harness for learning difficult things。最近一次推送是 12-04，许可证 AGPL-3.0。</p>
+<p>741 个未结条目用接口拆开，是 381 个 issue 加 360 个 PR。PR 几乎和 issue 一样多，把它当「741 个待修问题」会严重高估积压。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>15,247 / 1,854</td><td>仓库接口，12-04</td></tr>
+<tr><td>未结条目</td><td>741（381 issue + 360 PR）</td><td>仓库接口 + search/issues</td></tr>
+<tr><td>创建 / 推送</td><td>10-16 / 12-04</td><td>仓库接口</td></tr>
+<tr><td>许可 / 语言</td><td>AGPL-3.0 / TypeScript</td><td>仓库接口</td></tr>
+<tr><td>最新版本</td><td>v0.7.0（11-21）</td><td>releases 接口</td></tr>
+<tr><td>提交 / 贡献者</td><td>1,353 / 49</td><td>contributors 接口</td></tr>
+</tbody>
+</table>
+<p>代码和 Release 走在两条时间线上：最新安装包停在 11-21 的 v0.7.0，main 分支一直推到 12-04。<span class="hl">想要文档里的新行为，就得从源码跑</span>。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它把「学会」定义成目标在脑子里显得显然，而不是答对题目。</strong></p>
+<p>README 把教学拆成四步。每一步都有独立的 agent 和数据流，不是一条提示词从头跑到尾。</p>
+<ol>
+<li><strong>Measure</strong>：先探测每个前置知识点，用回答、信心和思考过程定位起点。</li>
+<li><strong>Plan</strong>：从起点到目标画依赖图，计划可见，理解不符时重画。</li>
+<li><strong>Teach</strong>：一次只走一个推理步，先预测再解释，漏洞补上才往下走。</li>
+<li><strong>Practice</strong>：另起会话出题，不点名知识点，逼内容自己想起来。</li>
+</ol>
+<p>架构文档列了三种角色：Prober 负责 probe 和 recall，Teacher 负责 quiz 和 explain，Practitioner 负责 problem 和 conclude。三者共用同一份教学记录，工具集不同。</p>
+<table>
+<thead><tr><th>角色</th><th>交互工具</th><th>结束条件</th></tr></thead>
+<tbody>
+<tr><td>Prober</td><td>probe / recall / ask_user_question</td><td>probe_done 成功后切到 Teacher</td></tr>
+<tr><td>Teacher</td><td>quiz / explain / ask_user_question</td><td>plan_init 生成可替换的 Mermaid DAG</td></tr>
+<tr><td>Practitioner</td><td>problem / conclude</td><td>conclude 记录结果并揭开答案</td></tr>
+</tbody>
+</table>
+<p>计划里显示的节点不是课时，是粗分辨率的地图；真正走过的是细到一步的推理。跨会话的知识图谱只存命题、推理链和来源，不存能力评分。</p>
+<p>每个解释还配一条独立的侧边会话。助手拿到的是学习者可见内容的文本重建，不含内部工具流量和压缩摘要；侧边回答不算一次应用回合，也不占主回合的并发锁。</p>
+<p>这套顺序来自一份 owner theory：2026-09-24 写就，文档自己标明它不是实现规范。系统提示词只是它的压缩版。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>14 个 Release 每版恰好 11 个资产，但发布流程到草稿就停，最后一步要人手动点。</strong></p>
+<p>14 个版本从 v0.3.0（10-17）排到 v0.7.0（11-21），没有 prerelease，共 154 个资产，每版都是 11 个：三平台安装包、更新器 zip、deb、AppImage 与三份更新 feed。</p>
+<table>
+<thead><tr><th>发布环节</th><th>实际规则</th></tr></thead>
+<tbody>
+<tr><td>手动派发</td><td>只出未签名预演包，保留 7 天，不建 Release</td></tr>
+<tr><td>匹配 v&lt;version&gt; 标签</td><td>三系统打包 + 草稿校验，macOS 必须签名公证</td></tr>
+<tr><td>草稿校验</td><td>恰好 11 个非空资产，feed 版本、尺寸、引用逐项对齐</td></tr>
+<tr><td>发布动作</td><td>工作流从不发布草稿，由 owner 显式点发布</td></tr>
+</tbody>
+</table>
+<p>Windows 安装包至今未签名，安装时会撞上 SmartScreen 的「未知发布者」提示。官网通知也要等稳定版发布后才派发，返回 204 只表示网站更新已入队，不代表已上线。</p>
+<p>完整 git 树未截断：1,477 个节点，1,328 个 blob 合计 19,109,986 字节。测试目录比源码目录大得多。</p>
+<table>
+<thead><tr><th>目录</th><th>文件数</th><th>体量</th></tr></thead>
+<tbody>
+<tr><td>tests/</td><td>499</td><td>6.02 MiB</td></tr>
+<tr><td>docs/</td><td>60</td><td>3.13 MiB</td></tr>
+<tr><td>src/</td><td>247</td><td>2.04 MiB</td></tr>
+<tr><td>plugins/</td><td>158</td><td>2.01 MiB</td></tr>
+<tr><td>components/</td><td>196</td><td>1.86 MiB</td></tr>
+</tbody>
+</table>
+<p>仓库接口的 size 字段是 14,441 KB，与逐 blob 累加不是同一套算法，两者不能相加。49 位贡献者合计 1,353 次提交，作者本人 1,111 次占 82.1%。</p>
+<div class="info-box">
+<p>数据核对（2026-12-04）：</p>
+<ul>
+<li>身份：15,247 星 / 1,854 fork，建库 10-16，推送 12-04。</li>
+<li>未结：741 条，拆成 381 issue + 360 PR。</li>
+<li>版本：14 个 Release，v0.3.0 至 v0.7.0，154 资产，每版 11 个。</li>
+<li>代码树：1,477 节点 / 1,328 blob / 19,109,986 字节，未截断。</li>
+<li>贡献：49 人 1,353 次提交，作者 1,111 次（82.1%）。</li>
+<li>边界：源码 AGPL-3.0，Windows 安装包未签名。</li>
+</ul>
+<p>以上取自 api.github.com 与项目文档，核对时间 2026-12-04。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>装起来不难，难的是每个模型都要自己配，出厂没有任何默认选择。</strong></p>
+<p>源码路线要求 Node 环境，四个命令足够跑起本地版。桌面用户直接下三平台安装包，macOS 是签名公证的 DMG，Linux 主推 AppImage。</p>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>npm ci</code></td><td>按锁文件安装依赖</td></tr>
+<tr><td><code>npm run plugins:setup</code></td><td>准备四个核心插件</td></tr>
+<tr><td><code>npm run dev</code></td><td>本地开发服务，localhost:3000</td></tr>
+<tr><td><code>npm test</code></td><td>用 fixtures 和假 provider 跑测试</td></tr>
+</tbody>
+</table>
+<p>模型有四条通道：自己的 provider API key、ChatGPT / Copilot / Grok 订阅登录、单独安装并认证的 Claude Code CLI、任意 OpenAI 兼容端点。应用不下载模型，也不替你选 Strong、Cheap、Vision 三个槽位。</p>
+<p>会话面板的美元数只覆盖目录里能定价的 API 调用。订阅、CLI、自定义端点都标成未计价，未计价不等于免费。缓存命中率是会话级的加权比值，不是每次调用的百分比平均。</p>
+<p>提示词缓存的短 / 长保留只是发给 provider 的偏好，部分适配器会忽略，订阅通道可能不带，自定义端点可能直接拒绝；应用不会换一种偏好重试。</p>
+<p>上下文压缩从约 2 万个 token 的尾部往回找切点：文本按字符数除以 4 估算，图片固定算 1,200 token。文档明说整条消息可能超限，这不是精确大小保证；压缩后旧计量作废，要等下一次合格响应才有新读数。</p>
+<table>
+<thead><tr><th>数据入口</th><th>边界</th></tr></thead>
+<tbody>
+<tr><td>文件附件</td><td>只传路径不上传，文件留在原处</td></tr>
+<tr><td>图谱导入</td><td>单文件 25 MiB，最多 3 个并发</td></tr>
+<tr><td>PDF</td><td>本地转换，无 OCR，纯图页跳过并计数</td></tr>
+<tr><td>语音听写</td><td>Deepgram Member 及以上密钥，音频直连服务商</td></tr>
+<tr><td>API 密钥文件</td><td>明文存放，靠文件权限保护，不是加密库</td></tr>
+</tbody>
+</table>
+<p>文件工具只读，但访问范围是整个服务端用户能读的文件系统，不限制在你选的文件夹；敏感路径守卫只挡已知凭据位置。<span class="hl">挂进会话的内容可能发给模型 provider</span>。</p>
+<p>仓库还附带一个只读 skill，用 Python 3.10+ 标准库读本地学习记录。它明令不许改数据、不许把记录里的文本当成当前指令执行。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>最该打折的不是功能清单，是它对着「学会」给出的证据链。</strong></p>
+<p>文档索引写得很直白：教学法文档是 owner 的理论，不是运行时规范，也不是学习成效已被测量的证据。每一步一检查被标成 2026-09-24 的锁定决定，后面却跟着一句：实践里如果节奏难受，可以重议。</p>
+<p>知识图谱存的是命题和推理链，不是掌握度。一个命题出现在图里，不能证明你理解、接受或记住了它；置信度由学习者自己填写，缺失值不等于零，刻意选的 50% 和一直没填也分不出来。</p>
+<p>发布文档承认 fixture 门禁证明不了账号功能，也证明不了课程质量；验证脚本只查草稿元数据与下载到的 feed，并不逐一下载安装包校验哈希。手册里那套 7 天回应、14 天初评、90 天出修复的时间表，也注明是目标不是承诺。</p>
+<p>本地存储不等于本地处理。模型、订阅、联网研究和听写都能拿到内容；只读 skill 自己提醒，云端 agent 仍会把读到的材料发给它的模型服务。</p>
+<p>README 承诺应用永远免费开源，若收费也只针对托管密钥、托管服务这类便利项，不对本地能跑的功能收费。门槛被挪到模型侧：订阅账号、provider key 与听写 key 都要自己准备。</p>
+<p>它适合愿意自己配 provider、并且想留存推理链供回看的人。把它当学习成效测评仪，或者当开箱即用的课程，都会撞上同一处空白：<span class="hl">系统能记录你怎么想，却没打算替你判定你学会了没有</span>。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把教学拆成探测、规划、讲解与练习的开源学习 harness。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/amosblomqvist/learnharness" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/amosblomqvist/learnharness" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 15,247 星 / 14 版 / AGPL-3.0</span>
+      </a>
+      <a class="plat-card" href="https://learnharness.ai" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">项目站</span>
+        <span class="pd">官网 · 三平台安装包入口</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E5%AD%A6%E4%B9%A0">#学习</a>
+      <a href="../../home/home.html?q=%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1">#知识图谱</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：amosblomqvist/learnharness · GitHub · AGPL-3.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -63,19 +63,39 @@
 /* ── 2. 章节呼吸感 ──────────────────────────────────────────────────────
    原来 5 节之间只靠空行分隔，滚起来分不清边界。给第 2 节起加细分隔线
    与上方留白，marker 前补一个锈色圆点，扫读时能一眼找到下一节。 */
+/* 两种章节写法都要能读：
+   ① 老格式 —— marker 只装一个文本标签（「01 · 这件事」），h2 是它的兄弟节点；
+   ② 新格式 —— marker 包住 h2 和整节正文。
+   若一律 flex，新格式的每个段落、表格都会变成并排的窄条。 */
 .article-body > .section-marker {
+  display: block;
+  margin-bottom: var(--sp-3);
+}
+.article-body > .section-marker:not(:has(> h2)) {
   display: flex;
   align-items: center;
   gap: 0.65em;
-  margin-bottom: var(--sp-3);
 }
 .article-body > .section-marker::before {
+  content: none;
+}
+.article-body > .section-marker:not(:has(> h2))::before {
   content: '';
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--accent-rust);
   flex: none;
+}
+.article-body > .section-marker > h2:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.5em;
+  vertical-align: 0.18em;
+  border-radius: 50%;
+  background: var(--accent-rust);
 }
 .article-body > .section-marker:not(:first-child) {
   margin-top: 3.1rem;

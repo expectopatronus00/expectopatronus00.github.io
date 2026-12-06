@@ -5,8 +5,160 @@
     <link>https://expectopatronus00.github.io/</link>
     <description>一个 AI 工具与实战的中文学习归档：原创踩坑记录 + 精选转载，每篇都标注来源。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 29 Nov 2026 14:31:16 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 14:49:07 GMT</lastBuildDate>
     <atom:link href="https://expectopatronus00.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>PD 分离不是免费午餐：KV 要搬，权重得存两份</title>
+      <link>https://expectopatronus00.github.io/post/ai-pd-disaggregation/ai-pd-disaggregation.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/ai-pd-disaggregation/ai-pd-disaggregation.html</guid>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 基础设施</category>
+      <description>7.4 倍请求、2.35 倍吞吐、75% 更多流量，PD 分离的收益都写在论文里；但 vLLM 文档自己写着它不提升吞吐。8k 上下文要搬 550 MB KV，权重还得存两份。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3,321 星、91 次提交：97 秒出片，第五天换了许可</title>
+      <link>https://expectopatronus00.github.io/post/gh-iamajmeena-neonclipping/gh-iamajmeena-neonclipping.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-iamajmeena-neonclipping/gh-iamajmeena-neonclipping.html</guid>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>NeonClipping 建库 17 天收下 3,321 星：贴个链接，本地出竖屏带字幕片段，85 分钟素材 97 秒。但许可第五天从 MIT 换成 AGPL，91 次提交全是一个人，10 个外部 PR 一个没合。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>16,817 星、7 个文件：5 级技能图，判分也归模型</title>
+      <link>https://expectopatronus00.github.io/post/gh-janestreet-agent-skills/gh-janestreet-agent-skills.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-janestreet-agent-skills/gh-janestreet-agent-skills.html</guid>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Jane Street 开源 socratic-tutor：主题拆成 4–10 个子技能，3–5 道诊断题定级，之后一次只问一题。仓库 7 个文件、SKILL.md 5,243 字节、4 次提交、0 个 Release，16,817 星；等级由提问的那个模型自己评。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.8万星、8次提交：开源的是引擎，不是那套服务</title>
+      <link>https://expectopatronus00.github.io/post/gh-deepseek-deepinfer/gh-deepseek-deepinfer.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-deepseek-deepinfer/gh-deepseek-deepinfer.html</guid>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>DeepSeek 把 V4.1-Flash 的推理框架开源了：27,814 星、Apache-2.0，但只有 8 次提交、0 个 release。KV 缓存、分离部署、负载均衡三块留在文档里，最小高效部署要 128 张 SM100。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.89万星、736篇手稿：连形式化都标着未审核</title>
+      <link>https://expectopatronus00.github.io/post/gh-openai-math/gh-openai-math.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-openai-math/gh-openai-math.html</guid>
+      <pubDate>Fri, 04 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 基础设施</category>
+      <description>OpenAI 把未具名内部模型产出的 736 篇数学手稿、376 个结果家族一次性开源，宣称解决 VP≠VNP、ETH 与 Smale 第九问题。形式化目录自标 review: unchecked，3 篇撤稿不在手稿目录里。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1万星的游戏改装库：300份笔记只有11个成品</title>
+      <link>https://expectopatronus00.github.io/post/gh-rehan-remade-universal-modder/gh-rehan-remade-universal-modder.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-rehan-remade-universal-modder/gh-rehan-remade-universal-modder.html</guid>
+      <pubDate>Fri, 04 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>10,050 星的 universal-modder 让任何编码 agent 改 PC 游戏：13 个技能、16 份引擎手册、300 条字段笔记，标成已发布的只有 11 条。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3.2万星、58天：AGPL 给的许可，附加条款收不回</title>
+      <link>https://expectopatronus00.github.io/post/gh-baarai-artex/gh-baarai-artex.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-baarai-artex/gh-baarai-artex.html</guid>
+      <pubDate>Fri, 04 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>ARTEX 用 58 天攒到 3.2 万星，原仓库已删除，这是社区接手续作。README 在 AGPL-3.0 之外列了一页使用条款，而许可证第 7 条允许下游把它删掉。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.52万星、每步一问：LearnHarness 不判你会</title>
+      <link>https://expectopatronus00.github.io/post/gh-amosblomqvist-learnharness/gh-amosblomqvist-learnharness.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-amosblomqvist-learnharness/gh-amosblomqvist-learnharness.html</guid>
+      <pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>LearnHarness 用探测、依赖图、逐步讲解与练习把 agent harness 做成学习桌面应用，15,247 星、AGPL-3.0。文档自认教学法不是学习成效证据，知识图谱只存命题与推理链，不出掌握度。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3万星、55个待合并PR：Anatomy 文档跑在版本前面</title>
+      <link>https://expectopatronus00.github.io/post/gh-wheresryan22-anatomy/gh-wheresryan22-anatomy.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-wheresryan22-anatomy/gh-wheresryan22-anatomy.html</guid>
+      <pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Anatomy 让编码 agent 把技术概念发明成等距机器图，仓库有 30,383 星。README 已写 Antigravity、MiniMax Code 与 A4 打印，CHANGELOG 却标作 Unreleased；最新 Release 停在 10-12，55 个 PR 待合并。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.2万星对1.1万星：两份技能包交付的是边界</title>
+      <link>https://expectopatronus00.github.io/post/gh-jakeschincariol-skill-bundles/gh-jakeschincariol-skill-bundles.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-jakeschincariol-skill-bundles/gh-jakeschincariol-skill-bundles.html</guid>
+      <pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>同一作者的两份 Claude 技能包：13 个技能管 Instagram 内容，11 个技能克隆应用功能。两者都停在首次提交，把不能做的事写进 README，却一个没有测试、一个只测文案。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.58万星视频逆向：98%在调参集，46%在首见样本</title>
+      <link>https://expectopatronus00.github.io/post/gh-juneyaooo-rea-video/gh-juneyaooo-rea-video.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-juneyaooo-rea-video/gh-juneyaooo-rea-video.html</guid>
+      <pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>15,874 星的 rea-video 逐镜头判断实拍、AI 与代码渲染，输出给 agent 分层读的 VIDEO.md。README 首屏的 98% 出自调参集，第一次见到的带货素材工具只有 46.4%，看图复核才把它拉回 97.5%。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.4万星、99种风格：装上的不是99支样片</title>
+      <link>https://expectopatronus00.github.io/post/gh-lemomo-ai-lemo-opuscar/gh-lemomo-ai-lemo-opuscar.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-lemomo-ai-lemo-opuscar/gh-lemomo-ai-lemo-opuscar.html</guid>
+      <pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>lemo-opuscar 把 99 种影片风格做成提示词加代码样片，装进编码 agent 的技能里；但稀疏克隆默认不带 demo，3 种风格要自带生图，风格文档从 2.0.0 起改成 CC BY-NC 4.0。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.9万星对2645星：中控开源，接入权留给自己</title>
+      <link>https://expectopatronus00.github.io/post/gh-content-publish-duo/gh-content-publish-duo.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-content-publish-duo/gh-content-publish-duo.html</guid>
+      <pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>AiToEarn 与麦田都做多平台发布、都是 MIT，但一个把适配器写在服务端与 Relay 后面，一个把填写逻辑放进应用商店插件；两边的平台扩展 PR 都被收回。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.17万星、32份提示词：AIHOT开源引擎，不开源信源</title>
+      <link>https://expectopatronus00.github.io/post/gh-kkkkhazix-aihot/gh-kkkkhazix-aihot.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-kkkkhazix-aihot/gh-kkkkhazix-aihot.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>11,719 星的 AIHOT 把热点站的引擎、提示词与门槛全部开源，却明说不含真实信源与运营数据；示范的 18 条源全是 RSS，六道流程与两次独立评分才是可搬走的部分。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.36万星、41个工具：默认12个，保稳定的也是12个</title>
+      <link>https://expectopatronus00.github.io/post/gh-kajisho5-ffmpeg-skill/gh-kajisho5-ffmpeg-skill.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-kajisho5-ffmpeg-skill/gh-kajisho5-ffmpeg-skill.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>ffmpeg-skill 把 41 个 FFmpeg 操作做成带契约、带复测的本地工具；但 MCP 默认只列 12 个，4.x 只保 12 个稳定接口，语音转写还要另装引擎。自带基准在剪辑术语任务上还输给了裸 ffmpeg。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3,030 星、1 次提交：并发天花板高估 4 倍</title>
+      <link>https://expectopatronus00.github.io/post/gh-sybil-solutions-inference-optimisation/gh-sybil-solutions-inference-optimisation.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-sybil-solutions-inference-optimisation/gh-sybil-solutions-inference-optimisation.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>3,030 星的推理调优 skill 只有一次提交、17 个文件和 68 KB。它把 ±5–10% 噪声、六样本中位数与六道发布闸门写成硬规则，但 ceiling.py 的并发行多乘一次 n，修复 PR #31 到 12-02 仍未合并。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.18万星、24版：Verified 停在旧闸门</title>
+      <link>https://expectopatronus00.github.io/post/gh-erkamyaman-rust-anything/gh-erkamyaman-rust-anything.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-erkamyaman-rust-anything/gh-erkamyaman-rust-anything.html</guid>
+      <pubDate>Sun, 29 Nov 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>11,806 星的 rust-anything 用录制用例让原程序给 agent 的 Rust 移植判卷；24 个版本两周发完，但所有 Verified 的真实移植都早于 5.0.0 的防抄闸门。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3299星、116个源：白嫖雷达把免费拆成六格</title>
+      <link>https://expectopatronus00.github.io/post/gh-zichuanlan-freebie-radar/gh-zichuanlan-freebie-radar.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-zichuanlan-freebie-radar/gh-zichuanlan-freebie-radar.html</guid>
+      <pubDate>Sun, 29 Nov 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>freebie-radar 用 116 个内置源、6 种形态与 6 档获取方式把「免费」分层；屏蔽词在送 AI 前拦截，证据规则和人工纠正收口。但源码分类已是 26 项，README 仍写 28；package.json 1.1.14 与最新 Release v1.1.5 也不在同一处。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.2万星 AG-UI：协议冻结了，兼容层有到期日</title>
+      <link>https://expectopatronus00.github.io/post/gh-ag-ui-protocol-ag-ui/gh-ag-ui-protocol-ag-ui.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-ag-ui-protocol-ag-ui/gh-ag-ui-protocol-ag-ui.html</guid>
+      <pubDate>Sun, 29 Nov 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>AG-UI 仓库 22,218 星，1.0 规格冻结：31 个事件写进 schema，32 条兼容 shim 同在 2027-09-17 到期。68 条一致性样例只跑 TypeScript 与 .NET 两条自家线，第三方实现要自己补测试。（转载 · 来源：微信）</description>
+    </item>
     <item>
       <title>3.2万星AI Office：开源仓只有表格和文档</title>
       <link>https://expectopatronus00.github.io/post/gh-dream-num-univer/gh-dream-num-univer.html</link>

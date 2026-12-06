@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PD 分离不是免费午餐：KV 要搬，权重得存两份 · EXPECTOPATRONUS</title>
+    <meta name="description" content="7.4 倍请求、2.35 倍吞吐、75% 更多流量，PD 分离的收益都写在论文里；但 vLLM 文档自己写着它不提升吞吐。8k 上下文要搬 550 MB KV，权重还得存两份。" />
+    <meta name="keywords" content="推理部署, PD 分离, vLLM, KV 缓存" />
+    <meta property="og:title" content="PD 分离不是免费午餐：KV 要搬，权重得存两份" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="7.4 倍请求、2.35 倍吞吐、75% 更多流量，PD 分离的收益都写在论文里；但 vLLM 文档自己写着它不提升吞吐。8k 上下文要搬 550 MB KV，权重还得存两份。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/ai-pd-disaggregation/ai-pd-disaggregation.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/ai-pd-disaggregation/ai-pd-disaggregation.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/ai-pd-disaggregation/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"PD 分离不是免费午餐：KV 要搬，权重得存两份","description":"7.4 倍请求、2.35 倍吞吐、75% 更多流量，PD 分离的收益都写在论文里；但 vLLM 文档自己写着它不提升吞吐。8k 上下文要搬 550 MB KV，权重还得存两份。","image":"https://expectopatronus00.github.io/post/ai-pd-disaggregation/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/ai-pd-disaggregation/ai-pd-disaggregation.html"},"datePublished":"2026-12-06","dateModified":"2026-12-06"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">INFERENCE · 推理部署</div>
+      <h1>PD 分离不是免费午餐：KV 要搬，权重得存两份</h1>
+      <p>DistServe 报 7.4 倍请求，Splitwise 报 2.35 倍吞吐，Mooncake 在 Kimi 上多扛 75% 请求。但同一份 vLLM 文档里写着一句很少被转述的话：分离预填充不提升吞吐。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-06</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 4 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI技术</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="PD 分离不是免费午餐：KV 要搬，权重得存两份 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>把 PD 分离推上台面的三个数字，前提条件比数字本身更重要。</strong></p>
+<p>2024 年 1 月，DistServe 把预填充和接码分到不同 GPU 上跑。OSDI'24 的最终版给出的结论是：同样延迟约束下，每张卡能多服务 7.4 倍请求，或者把 SLO 收紧 12.6 倍。</p>
+<p>同期的 Splitwise 走的是另一条路：用阶段拆分换硬件异构，吞吐高 1.4 倍、成本低 20%；或者同预算下吞吐 2.35 倍。</p>
+<p>Kimi 背后的 Mooncake 更直白，真实负载下多扛 75% 请求，模拟场景最多 525%。</p>
+<table>
+<thead><tr><th>工作</th><th>核心结论</th><th>口径</th></tr></thead>
+<tbody>
+<tr><td>DistServe</td><td>7.4 倍请求 / 12.6 倍更紧 SLO</td><td>goodput，&gt;90% 请求在约束内</td></tr>
+<tr><td>Splitwise</td><td>1.4 倍吞吐且成本降 20%</td><td>换用更适合 decode 的卡</td></tr>
+<tr><td>Mooncake</td><td>真实负载多 75%，模拟最高 525%</td><td>KVCache 池化 + 分离</td></tr>
+</tbody>
+</table>
+<p>三年过去，vLLM 和 SGLang 都把分离部署做进了主干，「上线就该拆」逐渐成了默认动作。</p>
+<p>但同一份 vLLM 文档里有一句加粗的提示，转述的人很少带上：<span class="hl">分离预填充不提升吞吐</span>。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 拆开的真正理由</h2>
+<p><strong>理由只有一个：预填充和接码吃的是两种完全不同的资源。</strong></p>
+<p>预填充一次算完整段 prompt，矩阵乘把算力打满，是 compute-bound，衡量它的指标是首 token 延迟 TTFT。</p>
+<p>接码每步只吐一个 token，算力用不上多少，瓶颈在读权重和 KV 缓存，是 memory-bound，衡量指标是每 token 间隔 TPOT。</p>
+<p>两者混在一批里会互相干扰：预填充插队会拉高接码的尾延迟；一套并行策略也没法同时讨好两种负载。</p>
+<p>拆开之后可以分别配。DeepSeek 的生产系统就是这么干的：预填充用 EP32 横跨 4 个节点，接码用 EP144 横跨 18 个节点。</p>
+<table>
+<thead><tr><th>维度</th><th>预填充</th><th>接码</th></tr></thead>
+<tbody>
+<tr><td>瓶颈</td><td>算力</td><td>显存带宽</td></tr>
+<tr><td>延迟指标</td><td>TTFT</td><td>TPOT</td></tr>
+<tr><td>合适并行</td><td>张量并行、小规模 EP</td><td>大规模 EP、大 batch</td></tr>
+<tr><td>DeepSeek 配置</td><td>EP32 / 4 节点</td><td>EP144 / 18 节点</td></tr>
+</tbody>
+</table>
+<p>注意最后一行：接码要的节点数是预填充的 4.5 倍。这个比例本身就是答案——分离的价值来自「两段需要的资源差得远」，比例接近时，拆开只是多一次搬运。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 拆开的账单</h2>
+<p><strong>拆开不免费，第一项开销是 KV 缓存搬运。</strong></p>
+<p>每个请求在预填充端算出的 KV，必须完整送到接码端。按公开配置推算，DeepSeek 的 MLA 每 token 68.6 KB，即 61 层 × 576 维 × 2 字节。</p>
+<p>一个 8k 上下文的请求就是 550 MB。换成 GQA 的 70B 级模型，每 token 320 KB，8k 直接到 2.6 GB。</p>
+<table>
+<thead><tr><th>模型类型</th><th>每 token KV</th><th>8k 上下文</th><th>50 GB/s</th><th>25 GB/s</th></tr></thead>
+<tbody>
+<tr><td>MLA（61 层 / 576 维）</td><td>68.6 KB</td><td>550 MB</td><td>11 ms</td><td>22 ms</td></tr>
+<tr><td>GQA（80 层 / 8 KV 头）</td><td>320 KB</td><td>2.6 GB</td><td>52 ms</td><td>105 ms</td></tr>
+</tbody>
+</table>
+<p>50 GB/s 是 400G RDMA 的理论上限，25 GB/s 是 PCIe 4.0 x16 的实测水平。没有 RDMA 的机器上，光搬 KV 就能吃掉几十到上百毫秒，而接码的 TPOT 预算通常只有几十毫秒。</p>
+<p>第二项是权重：预填充实例和接码实例各自要加载一份完整模型。单机放一份都紧的模型，拆开就是两份都放不下。</p>
+<p>第三项是运维面。三样东西一起变多：</p>
+<ul>
+<li>实例：两套进程，加一层请求路由</li>
+<li>传输：vLLM 列了 9 种 connector，能上生产的只有 NIXL、Mooncake、LMCache 几个</li>
+<li>故障点：任一段挂掉，整条链路都不可用</li>
+</ul>
+<p>这三项加起来，才是「拆」的真实成本。论文里通常只算第一项。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 什么规模才划算</h2>
+<p><strong>判断标准不是先不先进，是三个能不能：两段能不能都喂满、有没有高速互联、SLO 是不是真的卡在 TTFT 和 TPOT 上。</strong></p>
+<table>
+<thead><tr><th>场景</th><th>建议</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>单卡 / 单机，无 RDMA</td><td>不拆</td><td>权重放两份就满了，KV 只能走 PCIe</td></tr>
+<tr><td>多机，普通以太网</td><td>先不拆</td><td>传输延迟会吃掉分离带来的收益</td></tr>
+<tr><td>多机 + RDMA，长上下文高并发</td><td>值得拆</td><td>两段都能喂满，TTFT / TPOT 可分别调</td></tr>
+<tr><td>有平台团队维护路由与监控</td><td>同上</td><td>运维成本有人接</td></tr>
+</tbody>
+</table>
+<p>不拆也有办法控尾延迟。vLLM 文档自己写着：chunked prefill 配一个合适的 chunk size，同样能控制 tail ITL，只是这个值难调，所以分离部署更「可靠」。</p>
+<p>「更可靠」说的是工程确定性，不是性能更高。这两件事经常被合成一句话讲。</p>
+<p>如果一定要给自己一个上手顺序，我建议这样排：</p>
+<ol>
+<li>量化，把显存占用降下来</li>
+<li>开 prefix caching，吃掉重复的系统提示词</li>
+<li>调 chunked prefill 的 chunk size，压 tail ITL</li>
+<li>以上都到顶了，再评估分离</li>
+</ol>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>论文里的倍数，前提比结论更值得看。</strong></p>
+<ul>
+<li>7.4 倍是 goodput，不是 throughput：指满足 TTFT 与 TPOT 约束下每卡能服务的请求数，SLO 一放宽，倍数立刻缩水</li>
+<li>Splitwise 的 1.4 倍依赖「给接码换更便宜的卡」，手上卡型单一时拿不到</li>
+<li>Mooncake 的 525% 是模拟场景，真实负载是 75%，而且它的核心是 KVCache 池化，功劳不能全记在「拆开」上</li>
+</ul>
+<p>还有一层动机：推荐 PD 分离听起来比调 batch size 高级，口播时更容易显得懂行。但上线后要维护两套实例、一个路由层、一套 KV 传输监控，这些活不会出现在视频里。</p>
+<p>我的判断：<span class="hl">PD 分离是 SLO 工程，不是省钱工程</span>。它的目标是在严苛延迟约束下把已有集群榨干，前提是你已经有一个集群。</p>
+<p>个人用户和小团队，把单卡喂满的收益远大于拆开。量化、prefix caching、chunked prefill，任何一项的投入产出都比多养一套接码集群高。</p>
+<p>等你的瓶颈真的是「预填充拖慢了接码的尾延迟」，而不是「模型跑不动」，再回来看这套架构。</p>
+<div class="info-box">
+<p>数据核对：论文数字取自 arXiv 摘要原文，架构数字取自 DeepSeek 官方推理系统说明，KV 体积为按公开配置推算。</p>
+<ul>
+<li>DistServe（arXiv 2401.09670，OSDI'24）：7.4 倍请求 / 12.6 倍更紧 SLO，&gt;90% 请求在约束内</li>
+<li>Splitwise（arXiv 2311.18677）：1.4 倍吞吐且成本低 20%；同预算下 2.35 倍</li>
+<li>Mooncake（arXiv 2407.00079 v5）：模拟场景最高 525%，真实负载多 75% 请求</li>
+<li>DeepSeek V3/R1：预填充 EP32 / 4 节点，接码 EP144 / 18 节点；峰值 278 节点 H800，单节点 73.7k 输入 token/s、14.8k 输出 token/s</li>
+<li>KV 体积：61 层 × 576 维 × 2 字节 = 68.6 KB/token，属推算值，非实测</li>
+</ul>
+<p>核对时间 2026-12-06。</p>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看 vLLM 的官方文档</h3>
+        <p>分离预填充被标注为实验特性，文档第一句就写了它不提升吞吐。</p>
+      <a class="cta-btn" id="cta-link" href="https://docs.vllm.ai/en/latest/features/disagg_prefill.html" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 打开文档
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://arxiv.org/abs/2401.09670" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">DistServe</span>
+        <span class="pd">论文 · OSDI'24 · 7.4 倍请求</span>
+      </a>
+      <a class="plat-card" href="https://arxiv.org/abs/2407.00079" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">Mooncake</span>
+        <span class="pd">论文 · KVCache 池化 + 分离</span>
+      </a>
+      <a class="plat-card" href="https://docs.vllm.ai/en/latest/features/disagg_prefill.html" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">vLLM 文档</span>
+        <span class="pd">实验特性 · 9 种 connector</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=%E6%8E%A8%E7%90%86%E9%83%A8%E7%BD%B2">#推理部署</a>
+      <a href="../../home/home.html?q=PD%20%E5%88%86%E7%A6%BB">#PD 分离</a>
+      <a href="../../home/home.html?q=vLLM">#vLLM</a>
+      <a href="../../home/home.html?q=KV%20%E7%BC%93%E5%AD%98">#KV 缓存</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">参考：DistServe（OSDI'24）· Splitwise · Mooncake · vLLM 文档</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

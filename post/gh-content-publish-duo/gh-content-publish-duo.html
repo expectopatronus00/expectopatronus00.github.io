@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.9万星对2645星：中控开源，接入权留给自己 · EXPECTOPATRONUS</title>
+    <meta name="description" content="AiToEarn 与麦田都做多平台发布、都是 MIT，但一个把适配器写在服务端与 Relay 后面，一个把填写逻辑放进应用商店插件；两边的平台扩展 PR 都被收回。" />
+    <meta name="keywords" content="GitHub, 开源, Agent Skill, 内容发布" />
+    <meta property="og:title" content="2.9万星对2645星：中控开源，接入权留给自己" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="AiToEarn 与麦田都做多平台发布、都是 MIT，但一个把适配器写在服务端与 Relay 后面，一个把填写逻辑放进应用商店插件；两边的平台扩展 PR 都被收回。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-content-publish-duo/gh-content-publish-duo.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-content-publish-duo/gh-content-publish-duo.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-content-publish-duo/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2.9万星对2645星：中控开源，接入权留给自己","description":"AiToEarn 与麦田都做多平台发布、都是 MIT，但一个把适配器写在服务端与 Relay 后面，一个把填写逻辑放进应用商店插件；两边的平台扩展 PR 都被收回。","image":"https://expectopatronus00.github.io/post/gh-content-publish-duo/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-content-publish-duo/gh-content-publish-duo.html"},"datePublished":"2026-12-03","dateModified":"2026-12-03"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">横评 · 开源项目</div>
+      <h1>2.9万星对2645星：中控开源，接入权留给自己</h1>
+      <p>2.9 万星的 AiToEarn 与 2645 星的麦田，都在让 AI 把一期内容发到多个平台。前者 14 个平台适配器写在服务端，后者 7 个平台里国内四家只填不发布。两份最新文档都写明，平台扩展不再对外部 PR 开放。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-03</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2.9万星对2645星：中控开源，接入权留给自己 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>这两个仓库体量差十一倍，但都把「接哪个平台」当成自己手里的事。</strong></p>
+<p>yikart/AiToEarn 创建于 2025-02-24，29,002 星、4,939 fork，MIT 许可，主语言 TypeScript。</p>
+<p>CzzzzzzJ/mdldm-maitian 创建于 2026-11-14，2,645 星、643 fork，同为 MIT，主语言 JavaScript。两者都自称多平台发布中控，都把 agent 放进发布链路。</p>
+<table>
+<thead><tr><th>字段</th><th>AiToEarn</th><th>麦田</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>29,002 / 4,939</td><td>2,645 / 643</td></tr>
+<tr><td>创建 / 推送</td><td>2025-02-24 / 12-02</td><td>2026-11-14 / 12-03</td></tr>
+<tr><td>未结条目</td><td>1（1 issue + 0 PR）</td><td>6（5 issue + 1 PR）</td></tr>
+<tr><td>release / tag</td><td>28 / 31</td><td>2 / 2</td></tr>
+<tr><td>提交 / 贡献者</td><td>2,676 / 30</td><td>117 / 9</td></tr>
+<tr><td>完整文件树</td><td>3,159 blob / 127.7 MB</td><td>148 blob / 6.86 MB</td></tr>
+</tbody>
+</table>
+<p>完整树拉下来，AiToEarn 有 3,985 个条目，麦田只有 173 个。但两边最大的目录都不是业务代码：前者的 presentation/ 装了 24 MB 截图，后者的 docs/ 占仓库字节 86.6%。</p>
+<p><span class="hl">星标差十倍，文件差二十倍，目录结构却同样被截图撑着。</span>仓库体积在这里不能当作接入能力的证据，真正要看的是平台实现放在哪一层。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>AiToEarn 把平台适配器写进服务端，麦田把填写逻辑放进应用商店插件。</strong></p>
+<p>AiToEarn 的 14 个平台目录位于后端的 channels/platforms 下，每个目录 12 到 26 个文件；发布、排期、账号、分析、互动各自成模块。自部署需要 Docker 与 API Key，官方还建议配置 Relay 来完成平台授权。</p>
+<p>v2.5.0 的发布说明把 Relay 拆成两份：Server Relay 管发布平台授权，AI Relay 管平台提供的 AI 模型；同一版还写明「清理非开源业务残留」。</p>
+<table>
+<thead><tr><th>层</th><th>AiToEarn</th><th>麦田</th></tr></thead>
+<tbody>
+<tr><td>平台实现</td><td>后端 14 个适配器目录</td><td>Chrome 插件，不在仓库内</td></tr>
+<tr><td>授权方式</td><td>官方 Relay 代做 OAuth</td><td>自己在专用 Chrome 登录</td></tr>
+<tr><td>agent 接口</td><td>MCP 地址 + API Key</td><td>仓库内一个发布 skill</td></tr>
+<tr><td>数据落点</td><td>自部署服务端</td><td>本机 SQLite + 网页大屏</td></tr>
+<tr><td>互动自动化</td><td>点赞、收藏、关注、AI 回复</td><td>明确不做</td></tr>
+</tbody>
+</table>
+<p>麦田这一侧只有 51 个源文件，核心 hub.mjs 约 53 KB。平台填写在插件里，仓库只留 2.3 KB 的 plugin.mjs 加载插件引擎、10 KB 的 chrome-shim.mjs 模拟浏览器调试接口。</p>
+<ul>
+<li>国内四家：B站、抖音、小红书、视频号只填写，最后一下由人点。</li>
+<li>海外与自有站点：X、YouTube、Instagram 回读一致后自动提交。</li>
+<li>数据：每天采播放与互动，第 1、3、7 天自动出复盘卡片。</li>
+<li>通知：飞书群收开跑、待点发布、异常与日报卡片。</li>
+</ul>
+<p>这条分界写在 README 里：<span class="hl">不存任何平台密码，登录态留在专用 Chrome 的 profile。</span>麦田还声明自身不上报数据，知识站链接可一键关掉。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>两边的自述数字都能核到，但核到的口径和交付状态不是一回事。</strong></p>
+<p>AiToEarn README 写「一键分发到 14+ 主流平台」，正文列了 14 个名字。代码里正好 14 个平台目录，却不是逐字对应：视频号与公众号共用 wechat，X 对应 twitter，另多出一个 google-business。</p>
+<table>
+<thead><tr><th>自述</th><th>实测</th><th>差在哪</th></tr></thead>
+<tbody>
+<tr><td>14+ 主流平台</td><td>14 个适配目录</td><td>14 个名字映射 13 个目录，多出一个 Google Business</td></tr>
+<tr><td>8 套客户端插件</td><td>112 份 SKILL.md</td><td>每套恰好 14 份，后端另有 32 份</td></tr>
+<tr><td>28 个 release</td><td>最新 v2.5.0（06-24）</td><td>到 12-02 仍有推送，162 天没有新版本</td></tr>
+<tr><td>暂不接受外部 PR</td><td>153 个已合并 PR</td><td>现行政策写在 README，历史记录没有清零</td></tr>
+</tbody>
+</table>
+<p>麦田的仓库简介列 6 个平台，README 正文列 7 个，快手算可选的第 8 个。12-03 的 v0.5.0 发布说明写明：快手适配器在发布助手 0.7.1 里，当天仍在 Chrome 应用商店审核。</p>
+<p>同一份发布说明还记录了三次平台侧变化：抖音作品页改成滚动加载后又变了一次，Threads 繁体界面读不到粉丝数，视频号定时被平台记成晚两小时。<span class="hl">接平台不是写一次就完的接口活。</span></p>
+<div class="info-box">
+<p>数据核对（GitHub API 与仓库原文，2026-12-03）：</p>
+<ul>
+<li>身份：AiToEarn 29,002★ / 4,939 fork、MIT；麦田 2,645★ / 643 fork、MIT。</li>
+<li>未结拆分：1 = 1 issue + 0 PR；6 = 5 issue + 1 PR。</li>
+<li>完整树：3,985 条 / 3,159 blob / 127.7 MB；173 条 / 148 blob / 6.86 MB。</li>
+<li>版本：28 release / 31 tag；2 release / 2 tag，最新分别为 v2.5.0 与 v0.5.0。</li>
+<li>提交：2,676 次 / 30 账号；117 次 / 9 账号。</li>
+<li>边界：两仓 README 与 release notes 均限制平台扩展 PR；快手插件当日仍在审核。</li>
+</ul>
+<p>核对时间：2026-12-03。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>要平台矩阵和 agent 全链路走 AiToEarn，要本地留痕和人工确认走麦田。</strong></p>
+<table>
+<thead><tr><th>你的条件</th><th>选 AiToEarn</th><th>选麦田</th></tr></thead>
+<tbody>
+<tr><td>海外平台矩阵</td><td>14 个平台适配器</td><td>只覆盖 X / YouTube / Instagram</td></tr>
+<tr><td>国内平台最后一下</td><td>交给出版链路</td><td>由你亲手点</td></tr>
+<tr><td>授权凭据</td><td>借官方 Relay 完成 OAuth</td><td>用自己登录的浏览器 profile</td></tr>
+<tr><td>数据留在哪</td><td>自部署服务端</td><td>本机 SQLite，可关所有上报</td></tr>
+<tr><td>自己加新平台</td><td>外部 PR 暂不收</td><td>平台扩展 PR 不再收</td></tr>
+<tr><td>要自动互动</td><td>点赞收藏关注与 AI 回复</td><td>设计上不做</td></tr>
+</tbody>
+</table>
+<p>AiToEarn 的部署命令很短，前置工作却不少：要按文档配置 JWT_SECRET 和 Relay，再用 API Key 接 MCP。官方说明 Relay 用来借凭据完成抖音、小红书、TikTok 等平台的授权，省去自行申请开发者账号。</p>
+<p>麦田的一行安装脚本把本体和发布助手装到 ~/maitian/，Windows 另有 PowerShell 版；agent 安装走仓库里的 agent-install.md，把发布 skill 装进各客户端自己的 skill 目录。</p>
+<ul>
+<li><code>node src/hub.mjs doctor</code>：只体检登录态，不上传。</li>
+<li><code>node src/hub.mjs plan</code>：把一期登记进分发计划。</li>
+<li><code>node src/hub.mjs run</code>：分批填写，国内平台停在你点发布。</li>
+<li><code>node src/hub.mjs sync</code>：回填链接与发布记录。</li>
+</ul>
+<p>查重失败时麦田不再当成「没有重复」继续上传，而是停在待你处理并写明原因。这是 12-03 版本把失败口径改成保守处理的一部分。</p>
+<p>v0.5.0 还把网页口令从守护进程日志、隧道文件和飞书通知里移除，并加了跨进程发布锁，避免守护进程、手动 run 与网页任务同时上传同一期。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>MIT 给的是代码使用权，没有给你新增平台的接入权。</strong></p>
+<p>AiToEarn README 写「暂不接受外部 Pull Request」，新功能由官方评估排期；麦田 v0.5.0 写「不再接受平台扩展类 PR，新平台由维护者统一接入」。两边都留了 issue 通道，接入层却同时收紧。</p>
+<p>这不只是封闭。AiToEarn 用官方 Relay 换授权与 AI 能力，麦田靠应用商店自动更新插件来跟上平台改版。平台一侧一变，外部适配器的维护成本会很快转到使用者身上。</p>
+<table>
+<thead><tr><th>你的情况</th><th>选择</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>要 14 平台矩阵与 MCP</td><td>AiToEarn</td><td>服务端适配器与 Relay 已备好</td></tr>
+<tr><td>国内四家且要自己点发布</td><td>麦田</td><td>人工确认是设计前提</td></tr>
+<tr><td>数据只留本机</td><td>麦田</td><td>SQLite、本地大屏、可关上报</td></tr>
+<tr><td>想自己新增一个平台</td><td>都不选</td><td>只能自维护 fork，升级要自己跟</td></tr>
+</tbody>
+</table>
+<p><span class="hl">真正该问的不是「哪个开源」，而是「哪一层开源」。</span>两个仓库都把调度台交给你，把接入权留在维护者手里；153 个和 60 个历史合并 PR 说明这条路以前走得通，现在被主动关上了。</p>
+<p>如果你要一套立刻可用的多平台后端，AiToEarn 给的是部署脚本和 Relay；如果你要一个看清每期数据、把最后一下握在手里的本地工作台，麦田给的是源码和那个按钮；如果你要的是自己接一个新平台，这两个仓库都还没打算把钥匙交出来。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看两个原始仓库</h3>
+        <p>一个做服务端多平台发布中控，一个做本地发布工作台与数据大屏。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/yikart/AiToEarn" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 AiToEarn
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/yikart/AiToEarn" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">AiToEarn</span>
+        <span class="pd">repo · 14 个服务端平台适配器 / 29,002 星</span>
+      </a>
+      <a class="plat-card" href="https://github.com/CzzzzzzJ/mdldm-maitian" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">麦田</span>
+        <span class="pd">repo · 本地发布中控 + 大屏 / 2,645 星</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent%20Skill">#Agent Skill</a>
+      <a href="../../home/home.html?q=%E5%86%85%E5%AE%B9%E5%8F%91%E5%B8%83">#内容发布</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：yikart/AiToEarn × CzzzzzzJ/mdldm-maitian · GitHub · MIT</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

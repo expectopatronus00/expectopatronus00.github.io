@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.17万星、32份提示词：AIHOT开源引擎，不开源信源 · EXPECTOPATRONUS</title>
+    <meta name="description" content="11,719 星的 AIHOT 把热点站的引擎、提示词与门槛全部开源，却明说不含真实信源与运营数据；示范的 18 条源全是 RSS，六道流程与两次独立评分才是可搬走的部分。" />
+    <meta name="keywords" content="GitHub, AIHOT, 热点雷达, Agent, 开源" />
+    <meta property="og:title" content="1.17万星、32份提示词：AIHOT开源引擎，不开源信源" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="11,719 星的 AIHOT 把热点站的引擎、提示词与门槛全部开源，却明说不含真实信源与运营数据；示范的 18 条源全是 RSS，六道流程与两次独立评分才是可搬走的部分。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-kkkkhazix-aihot/gh-kkkkhazix-aihot.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-kkkkhazix-aihot/gh-kkkkhazix-aihot.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-kkkkhazix-aihot/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.17万星、32份提示词：AIHOT开源引擎，不开源信源","description":"11,719 星的 AIHOT 把热点站的引擎、提示词与门槛全部开源，却明说不含真实信源与运营数据；示范的 18 条源全是 RSS，六道流程与两次独立评分才是可搬走的部分。","image":"https://expectopatronus00.github.io/post/gh-kkkkhazix-aihot/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-kkkkhazix-aihot/gh-kkkkhazix-aihot.html"},"datePublished":"2026-12-02","dateModified":"2026-12-02"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">GITHUB · 开源项目</div>
+      <h1>1.17万星、32份提示词：AIHOT开源引擎，不开源信源</h1>
+      <p>11,719 星、2,708 fork、32 份提示词：AIHOT 把热点站的引擎从线上原样导出，却不带走真实信源与运营数据。18 条示范源全是 RSS，门槛与评分标准公开，校准仍要自己做。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-02</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.17万星、32份提示词：AIHOT开源引擎，不开源信源 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>11,719 星的 AIHOT 开源的是一套<span class="hl">热点站引擎</span>，不是一份能直接抄走的信源名单。</strong></p>
+<p>截至 2026-12-02，KKKKhazix/AIHOT 有 11,719 星、2,708 fork，09-28 建库，当天仍有推送，许可证 MIT，仓库开启了模板生成。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>11,719 / 2,708</td></tr>
+<tr><td>建库 / 推送</td><td>2026-09-28 / 2026-12-02</td></tr>
+<tr><td>许可证</td><td>MIT；名字与 Logo 不在许可内</td></tr>
+<tr><td>仓库性质</td><td>is_template 为 true；releases/latest 返回 404</td></tr>
+<tr><td>未结条目</td><td>接口记 1；检索拆出 0 issue + 1 PR</td></tr>
+</tbody>
+</table>
+<p>README 说得很直接：这是线上 aihot.news 正在跑的同一份引擎，从线上导出，不是打磨过的通用框架。模型榜、Codex 重置监控、主题页大事记、可安装的 Agent Skill 与运营工具都只留在线上。</p>
+<p>开源版给 agent 的入口是 MCP 和站点的 <code>/agent</code> 页面。作者同时写明：仓库里没有 AIHOT 的真实信源与运营数据，18 个海外 AI 资讯源只是能跑起来的示范。</p>
+<p>「说在前面」还有一句自述：作者是设计师出身，半年前还看不太懂代码，这套代码是和 AI 一起重写的。这是写在 README 里的前提，不是外部推测。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>一条资料要过六道关，评分标准写在提示词里，入选门槛写在配置文件里。</strong></p>
+<p>从信源进来开始，依次是判重、预筛、两次独立评分、结构化与写作、归组去重，最后进热度与出刊。每一步的提示词都在 <code>industry/prompts/</code>，接口列到 32 个文件。</p>
+<ul>
+<li>判重与预筛：prefilter.md 只拦明显无关，拿不准的继续往下走。</li>
+<li>评分与结构化：selection-score.md 和 structure.md 并行执行。</li>
+<li>写作：按 content-understanding.md 写中文标题、摘要与推荐理由。</li>
+<li>归组：group-*.md 把同一件事的报道并成事件，未确认前不进精选。</li>
+</ul>
+<p>评分不是一句「你觉得重要吗」。<code>selection-score.md</code> 要求对实质份量、信息增量、证据强度、共振面、可用性五轴各打 0–10 整数，再按事件类型加权，结果落在 0–100。</p>
+<table>
+<thead><tr><th>类型</th><th>实质</th><th>增量</th><th>证据</th><th>共振</th><th>可用</th></tr></thead>
+<tbody>
+<tr><td>模型发布</td><td>3</td><td>2</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td>产品上线</td><td>2</td><td>2</td><td>1</td><td>2</td><td>3</td></tr>
+<tr><td>工具或提示词</td><td>1</td><td>2</td><td>1</td><td>2</td><td>4</td></tr>
+<tr><td>研究论文</td><td>5</td><td>3</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>行业事件</td><td>3</td><td>1</td><td>2</td><td>4</td><td>0</td></tr>
+<tr><td>观点分析</td><td>1</td><td>3</td><td>1</td><td>4</td><td>1</td></tr>
+<tr><td>教程解释</td><td>1</td><td>1</td><td>1</td><td>3</td><td>4</td></tr>
+</tbody>
+</table>
+<p>提示词明确不让模型知道信源分级、来源名、旧分数与门槛，也不许把大厂、名校、长正文、数字多、SOTA 当自动加分项。加权结果不许改，不许为了靠近整十而改分。</p>
+<p>门槛另写在 <code>industry/selection.ts</code>：同一份标准独立打两次分，两次之和不低于两倍门槛才算够分，页面显示两次的平均。</p>
+<table>
+<thead><tr><th>项目</th><th>数值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>T1 / T1_5 / T2</td><td>60 / 65 / 76</td><td>官方一手 / 官方账号 / 媒体与个人</td></tr>
+<tr><td>类别下限</td><td>70 / 76</td><td>生态与基础设施 / 评测榜单，只抬不降</td></tr>
+<tr><td>写作下限</td><td>50</td><td>未入选但高于此分，也按精选写法写</td></tr>
+<tr><td>浏览下限</td><td>40</td><td>全部动态只出高于此分的资料，搜索不受限</td></tr>
+</tbody>
+</table>
+<p>文档自己说这组门槛偏严，是 AI 行业一直在用的口味；换行业要拿一两百条标注样本跑 <code>scripts/eval-selection.ts</code> 校准，先改标准再动门槛。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>示范信源只有 18 条，而且全是 RSS；六种信源是框架能力，不是开箱配置。</strong></p>
+<p><code>industry/sources.json</code> 里 18 条示范源，10 条 T1、8 条 T2，全部是 RSS：OpenAI News、Google DeepMind、Hugging Face 等官方源，以及 The Verge、TechCrunch、Simon Willison 等媒体与个人源。</p>
+<table>
+<thead><tr><th>维度</th><th>实测</th></tr></thead>
+<tbody>
+<tr><td>信源类型</td><td>RSS 18 条；网页列表、JSON、X、公众号、外部推送各 0 条</td></tr>
+<tr><td>分级</td><td>T1 10 条 / T2 8 条，没有 T1_5</td></tr>
+<tr><td>抓取间隔</td><td>60 分钟 4 条 / 120 分钟 11 条 / 180 分钟 3 条</td></tr>
+</tbody>
+</table>
+<p>热度按事件算，不按文章算：48 小时内每个独立来源只记一次，24 小时减半。重复抓取和一家媒体连发十篇，都不会把事件顶上去。</p>
+<table>
+<thead><tr><th>出刊</th><th>默认时间</th><th>规则</th></tr></thead>
+<tbody>
+<tr><td>日报</td><td>08:00</td><td>覆盖前一日 08:00 至当日 08:00；前 12 条进正文，最多 10 条快讯，同一信源最多 2 条</td></tr>
+<tr><td>周报</td><td>周一 10:00</td><td>从本周日报汇编，取前 20 件</td></tr>
+<tr><td>月报</td><td>每月 1 日 10:30</td><td>从本月日报汇编，取前 30 件</td></tr>
+</tbody>
+</table>
+<p>日报按规则编排，不调用模型；跟进事件要有当事方新动作，或至少 4 家信源报道。周报月报的模型只写总述与栏目导读，写出了条目里没有的名字或数字，那段就不用。</p>
+<p>成本也写得很具体。部署文档记着：用示范信源本地首跑 152 条资料，一共约 930 次模型调用；付费的 X、公众号、Jina 默认不启用，填 key 才走。</p>
+<p>后台给每个付费服务设每分钟、每小时、每天上限，填 0 立即停。省钱顺序是先查每一步的 token，再关思考模式，再换便宜模型，最后减少无关信源。</p>
+<div class="info-box">
+<strong>数据核对</strong>
+<ul>
+<li>仓库：11,719 星 / 2,708 fork；建库 09-28，推送 12-02；MIT；模板仓库，无正式 release。</li>
+<li>提示词：32 个文件；评分五轴、七类权重；门槛 T1 60 / T1_5 65 / T2 76。</li>
+<li>示范信源：18 条全为 RSS，T1 10 + T2 8；间隔 60/120/180 分钟分别 4/11/3 条。</li>
+<li>成本：152 条资料首跑约 930 次模型调用；付费采集默认关闭。</li>
+<li>口径：未结 1 = 1 PR + 0 issue；Node 要求 ≥24.22.1，部署文档的非 Docker 章节写 24.11 以上。</li>
+</ul>
+核对时间 2026-12-02。
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>三行命令能把站跑起来，真正的工作量在 <span class="hl">site/ 与 industry/</span> 两个目录。</strong></p>
+<ul>
+<li><code>git clone https://github.com/KKKKhazix/AIHOT.git myhot</code>：拉下框架。</li>
+<li><code>node scripts/init-env.ts --llm-key &lt;你的 Key&gt;</code>：生成配置，默认按 DeepSeek 填。</li>
+<li><code>docker compose up -d --build</code>：起服务，打开 localhost:3000，后台在 <code>/admin</code>。</li>
+</ul>
+<p>Compose 起五个容器：db、setup、api、worker、web；应用自身是三个进程。worker 才抓信源、调模型、出刊，网页不调模型。首次导入一百多条资料大约半小时处理完。</p>
+<table>
+<thead><tr><th>文件</th><th>改什么</th></tr></thead>
+<tbody>
+<tr><td>site/site.ts</td><td>站名、行业词、出刊时间、公开接口分类</td></tr>
+<tr><td>industry/taxonomy.ts、topics.json</td><td>分类、标签、主题</td></tr>
+<tr><td>industry/sources.json</td><td>首次启动导入的信源</td></tr>
+<tr><td>industry/prompts/</td><td>精选标准与写作要求，行业 KnowHow 写在这里</td></tr>
+<tr><td>industry/selection.ts</td><td>入选门槛</td></tr>
+<tr><td>site/models.ts</td><td>每一步用哪个模型，不改就用环境变量里的默认模型</td></tr>
+</tbody>
+</table>
+<p>README 给 agent 的起手式是先读 <code>AGENTS.md</code> 与 <code>docs/customize.md</code>，说清关心哪些信源、什么消息重要，再跑类型检查、测试和 smoke。</p>
+<p>接入侧在 <code>/agent</code> 页面复制 MCP、RSS 或 API 方式；只能读网页的 agent 从 <code>/api/v1/agent</code> 开始，接口说明在 <code>/openapi-v1.json</code>。MCP 默认只接受站点主机与本机地址。</p>
+<p>中国大陆服务器另有三件事：npm 走国内镜像、Docker 配镜像加速、海外信源走 <code>EGRESS_PROXY_URL</code>；对外服务还要 ICP 备案，备案号填进 <code>site/site.ts</code>。</p>
+<p>版本口径要按更严的准备：<code>package.json</code> 要求 Node ≥24.22.1，部署文档的非 Docker 章节写 24.11 以上；README 徽章写 PostgreSQL 17，部署文档写 16 或 17。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>许可说不授权名字和 Logo，默认模板却替你把署名挂在页脚上。</strong></p>
+<p>LICENSE 是 MIT，NOTICE 与 README 都写明 AIHOT 的名字与 Logo 不在许可范围，请换成自己的站名；<code>docs/customize.md</code> 又重复了一遍。</p>
+<p>但 <code>site/site.ts</code> 的默认 footerNote 是「由 AIHOT 开源框架驱动」，poweredBy 默认是链回 aihot.news 的 AIHOT。部署文档说明不想要就写 null。换站名不等于品牌干净，要手动改两处。</p>
+<p>README 的性能图写着页面中位数 10 毫秒、95% 在 50 毫秒内，接口中位数 6 毫秒、95% 在 12 毫秒内。那是线上原站的实测图，README 没给复现方法，别当成 2 核 4 GB 机器上的承诺。</p>
+<p>2,708 次 fork 也不能读作贡献人数：仓库开启了模板生成，fork 里混着从模板建出来的站；releases/latest 返回 404，没有可下载的正式发布包。唯一未结条目是 PR，不是 issue。</p>
+<p>更实际的问题是口味迁移。T1 60、T2 76 是作者为 AI 领域调的，文档自称偏严；法律或 HR 的新闻密度不同，照抄只是用 AI 的标准筛另一个行业。</p>
+<p>英文 README 还提醒，界面和站点写出来的文字默认全是中文，换语言要自己翻译提示词和界面文案。做非中文行业站，这不是改一个配置项的事。</p>
+<p>把它当一套带默认口味的引擎更接近实际：拿走可改的提示词、门槛和模块边界，把信源、标注样本与品牌当成自己的活。省下的是搭架子的时间，省不掉判断什么算新闻。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>自己找热点、自己写日报的网站框架，提示词与门槛全部公开</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/KKKKhazix/AIHOT" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/KKKKhazix/AIHOT" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 11,719 星 / 32 份提示词 / MIT</span>
+      </a>
+      <a class="plat-card" href="https://aihot.news" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">线上原站</span>
+        <span class="pd">AIHOT · 同一份引擎的线上版本</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=AIHOT">#AIHOT</a>
+      <a href="../../home/home.html?q=%E7%83%AD%E7%82%B9%E9%9B%B7%E8%BE%BE">#热点雷达</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：GitHub API（仓库元数据、contents/industry/prompts 文件清单、releases/latest 与 search/issues 分项）与 KKKKhazix/AIHOT 的 README.md、README.en.md、NOTICE、site/site.ts、industry/selection.ts、industry/sources.json、industry/prompts/selection-score.md、docs/selection.md、docs/deploy.md、docs/architecture.md、docs/customize.md 原文。核对时间 2026-12-02。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

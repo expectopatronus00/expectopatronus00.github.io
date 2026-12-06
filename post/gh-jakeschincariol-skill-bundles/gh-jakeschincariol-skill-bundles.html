@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.2万星对1.1万星：两份技能包交付的是边界 · EXPECTOPATRONUS</title>
+    <meta name="description" content="同一作者的两份 Claude 技能包：13 个技能管 Instagram 内容，11 个技能克隆应用功能。两者都停在首次提交，把不能做的事写进 README，却一个没有测试、一个只测文案。" />
+    <meta name="keywords" content="GitHub, 开源, Agent Skill, 技能包" />
+    <meta property="og:title" content="1.2万星对1.1万星：两份技能包交付的是边界" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="同一作者的两份 Claude 技能包：13 个技能管 Instagram 内容，11 个技能克隆应用功能。两者都停在首次提交，把不能做的事写进 README，却一个没有测试、一个只测文案。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-jakeschincariol-skill-bundles/gh-jakeschincariol-skill-bundles.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-jakeschincariol-skill-bundles/gh-jakeschincariol-skill-bundles.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-jakeschincariol-skill-bundles/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.2万星对1.1万星：两份技能包交付的是边界","description":"同一作者的两份 Claude 技能包：13 个技能管 Instagram 内容，11 个技能克隆应用功能。两者都停在首次提交，把不能做的事写进 README，却一个没有测试、一个只测文案。","image":"https://expectopatronus00.github.io/post/gh-jakeschincariol-skill-bundles/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-jakeschincariol-skill-bundles/gh-jakeschincariol-skill-bundles.html"},"datePublished":"2026-12-04","dateModified":"2026-12-04"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">横评 · 开源项目</div>
+      <h1>1.2万星对1.1万星：两份技能包交付的是边界</h1>
+      <p>Jakeschincariol 的两个仓库合计两万多星，却只有三次提交。一个用 13 个技能把发帖前的活做完，一个用 11 个技能把应用拆开重造；它们交付的，是一份写清边界的手册。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-04</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.2万星对1.1万星：两份技能包交付的是边界 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>这两个仓库加起来两万多星，加起来只有三次提交。</strong></p>
+<p>Jakeschincariol 在 2026-09-13 建了 instagram-agent-skill，当天两次提交后再没动过；10-03 建了 replica-skill，至今只有一次提交。</p>
+<p>到 12-04，前者 11,978 星、1,850 fork，后者 11,496 星、2,097 fork。两者都是 MIT、主语言 Python、单一贡献者，零 tag、零 release。</p>
+<table>
+<thead><tr><th>字段</th><th>instagram-agent-skill</th><th>replica-skill</th></tr></thead>
+<tbody>
+<tr><td>创建 / 最后推送</td><td>09-13 / 09-13</td><td>10-03 / 10-03</td></tr>
+<tr><td>星标 / fork</td><td>11,978 / 1,850</td><td>11,496 / 2,097</td></tr>
+<tr><td>技能数（README / 文件树）</td><td>13 / 13</td><td>11 / 11</td></tr>
+<tr><td>提交 / 贡献者</td><td>2 / 1</td><td>1 / 1</td></tr>
+<tr><td>未结条目</td><td>84（59 issue + 25 PR）</td><td>49（34 issue + 15 PR）</td></tr>
+</tbody>
+</table>
+<p>Instagram 包两次提交相隔不到一分钟，第二次只是恢复句首大写；Replica 包的那一次提交信息直接写着「11 个技能，v1.0」。</p>
+<p>完整树分别只有 28 和 39 个文件，183 KB 与 163 KB。两份仓库都主打「不注册、不要 API key、不接服务」，内容就是 SKILL.md 加本地脚本。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>前者把技能平铺成命令，后者把技能串成流水线，交付物都是调用顺序。</strong></p>
+<p>Instagram 包的 13 个技能彼此独立，任意一个都能单独跑；Replica 包的 11 个技能要求按顺序执行，前一步写出的文件就是后一步的输入。</p>
+<table>
+<thead><tr><th>分组（本文口径）</th><th>Instagram 技能</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>内容生成</td><td>ig-reel / ig-caption / ig-carousel / ig-story / ig-repurpose</td><td>脚本、字幕、轮播、故事、二次剪辑</td></tr>
+<tr><td>研究与分析</td><td>ig-viral / ig-audit / ig-profile / ig-plan</td><td>对标账号、复盘、主页评分、排期</td></tr>
+<tr><td>互动文案</td><td>ig-comment / ig-reply / ig-dm</td><td>评论、私信、订阅关键词回复</td></tr>
+<tr><td>文本处理</td><td>ig-human</td><td>去隐形字符、清套话、五项打分</td></tr>
+</tbody>
+</table>
+<p>Replica 的流水线分成四段：recon 到 design 负责读和画，build 到 backend 负责造，test 与 diff 负责验，entrepreneur 到 deploy 负责改、命名、上架和发布。</p>
+<p>安装方式也一样。用 <code>/plugin marketplace add</code> 加仓库再 install，或者把技能文件夹复制进本地 skills 目录；把单个 SKILL.md 贴进对话也能跑，但会失去本地脚本。</p>
+<p>脚本只用标准库：Instagram 包 6 个 Python 文件，Replica 包 6 个工具脚本加 7 个测试文件。两份仓库都没有联网采集，取数靠你自己提供文本和截图。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节</h2>
+<p><strong>Instagram 包把失败数字写进 README，Replica 包把文案写进测试。</strong></p>
+<p>Instagram 的作者拿 74 条真实短钩子做过自测，样本来自 5 个频道各自最好的 8 条和最差的 8 条，播放量 931 到 550,000。</p>
+<table>
+<thead><tr><th>自测项</th><th>结果</th><th>作者给的结论</th></tr></thead>
+<tbody>
+<tr><td>识别烂钩子</td><td>AUC 0.83，10 条烂钩子里 9 条低于真实样本中位数</td><td>可以参考</td></tr>
+<tr><td>挑出爆款</td><td>AUC 0.56，接近抛硬币</td><td>不要指望</td></tr>
+<tr><td>公式分类器</td><td>命名率从 8% 改到 49%</td><td>其余 51% 选择不分类</td></tr>
+</tbody>
+</table>
+<p>作者还把清理效果算成分数：一段故意写坏的文案，五项检测给出 32.5 分；跑完替换脚本、结构仍未重写后升到 79.7 分，差 47.2 分。README 注明这五项只是本地启发式规则，不是检测服务接口。</p>
+<p>钩子公式在 hooks.json 里正好 26 条，主页评分表 12 项，套话词表由 96 个词和 58 个短语组成。README 说的 154 条与文件一致；但它写「五个工具」，文件树里其实有 6 个 Python 脚本。</p>
+<p>同一份 README 还记了一个平台变化：Instagram 的标签上限在 2025-12-18 从 30 改成 5，caption.py 按新上限检查。技能包把这类会过期的规则写在文档里，而不是放在远端更新。</p>
+<p>Replica 侧更硬的部分是测试。tests 目录 7 个文件，其中 test_repo.py 会检查根目录恰好 11 个技能、README 是否逐字包含指定文案，以及全仓 Markdown、Python、JSON 里有没有破折号。</p>
+<ul>
+<li>imgdiff.py：把两张截图转成边缘图，只比位置不比颜色。</li>
+<li>parity.py：按 must / should / could 加权，故意不做的项目不计入。</li>
+<li>reviews.py：丢掉没有链接的评论，少于 3 条或只来自一个站点就标为稀薄。</li>
+<li>sweep.py：扫出原应用名、域名和配色，清理前不允许部署。</li>
+</ul>
+<p>README 里「18 屏、7 流程、140 条评论、功能 86 分」是举例说明一次克隆的产出，不是仓库跑出来的统计。这部分要当成演示，不能当作基准。</p>
+<div class="info-box">
+<p><strong>数据核对：</strong></p>
+<ul>
+<li>仓库身份：两个仓库 09-13 与 10-03 创建，MIT，星标 11,978 / 11,496，fork 1,850 / 2,097。</li>
+<li>提交与版本：2 / 1 次提交，各 1 名贡献者，无 tag / release，插件清单都写 1.0.0。</li>
+<li>目录：13 / 11 份 SKILL.md；6 / 6 个工具脚本；Replica 另有 7 个测试文件。</li>
+<li>配置：26 条钩子公式、12 项主页评分、96 词 + 58 短语；未结 84 = 59 + 25、49 = 34 + 15。</li>
+<li>边界：作者自测 AUC 0.56 那一项由 README 自报，仓库没有测量脚本。</li>
+</ul>
+<p>核对时间：2026-12-04。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>把它们当可执行的手册用，不要当成会自动跑的服务。</strong></p>
+<p>做内容的人先花十分钟填 voice.md，再让 ig-reel 出钩子和时间轴、ig-caption 检查前 125 个字符、ig-human 清理文本。所有技能都停在可复制的文案，最后一步由人发布。</p>
+<p>做产品的人按 Replica 的十一步顺序走，recon 先量规模，diff 给缺口清单，deploy 前必须过品牌清理。日历、支付要接你自己的密钥，商标和条款检查也得自己做。</p>
+<p>它的 README 不承诺「完美克隆」：日历类工具要数周，电子表格引擎不是同一量级；每个技能描述必须超过 200 字符、正文超过 60 行，这是它自己的测试文件写死的。</p>
+<table>
+<thead><tr><th>你的情况</th><th>选哪个</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>要持续产出社媒文案，并且愿意自己发布</td><td>Instagram 包</td><td>13 个命令覆盖写、测、复盘</td></tr>
+<tr><td>要把一个已有产品的功能重写成自己的版本</td><td>Replica 包</td><td>流水线带差异评分和品牌清理闸门</td></tr>
+<tr><td>想要自动发帖、自动爬数据、自动克隆内容</td><td>都不要</td><td>两份 README 都明确拒绝这件事</td></tr>
+</tbody>
+</table>
+<p>还有一层使用成本：两个仓库最后推送分别在 09-13 与 10-03，84 和 49 个未结条目仍开着，插件清单都写 1.0.0 却没有 release 可锁版本。依赖它们时要按快照处理，别假设上游会修。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>星标证明这份文档传播得广，不证明它还在被维护。</strong></p>
+<p>两个仓库的 fork 数都接近星标的六分之一，技能包的安装方式本身就包含复制仓库，这些 fork 里有多少是安装、有多少是改造，接口给不出答案。</p>
+<p>更值得看的是「严谨」落在哪一层。Instagram 包愿意写出 AUC 0.56 这种不好看的结果，却没有一个测试文件；Replica 包有 7 个测试文件，检查结果却是 README 文案和破折号，没有验证流水线真能造出可运行的应用。</p>
+<p>两份 README 都写了漂亮的边界：不自动发帖、不爬登录墙、不复制原应用资产。但边界写在文档里，不等于 agent 每次都遵守；MIT 许可也管不了平台条款。<span class="hl">判断一个技能包，先看它愿意公开哪一种失败，再看它的检查代码到底在验结果还是验文案。</span></p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看两个原始仓库</h3>
+        <p>一个管社媒内容流程，一个管应用克隆流水线。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 Instagram skill
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">Instagram skill</span>
+        <span class="pd">repo · 13 个技能 / 11,978 星</span>
+      </a>
+      <a class="plat-card" href="https://github.com/Jakeschincariol/replica-skill" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">Replica skill</span>
+        <span class="pd">repo · 11 个技能 / 11,496 星</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent%20Skill">#Agent Skill</a>
+      <a href="../../home/home.html?q=%E6%8A%80%E8%83%BD%E5%8C%85">#技能包</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：Jakeschincariol/instagram-agent-skill × Jakeschincariol/replica-skill · GitHub · MIT</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.8万星、8次提交：开源的是引擎，不是那套服务 · EXPECTOPATRONUS</title>
+    <meta name="description" content="DeepSeek 把 V4.1-Flash 的推理框架开源了：27,814 星、Apache-2.0，但只有 8 次提交、0 个 release。KV 缓存、分离部署、负载均衡三块留在文档里，最小高效部署要 128 张 SM100。" />
+    <meta name="keywords" content="GitHub, 开源, 推理, DeepSeek" />
+    <meta property="og:title" content="2.8万星、8次提交：开源的是引擎，不是那套服务" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="DeepSeek 把 V4.1-Flash 的推理框架开源了：27,814 星、Apache-2.0，但只有 8 次提交、0 个 release。KV 缓存、分离部署、负载均衡三块留在文档里，最小高效部署要 128 张 SM100。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-deepseek-deepinfer/gh-deepseek-deepinfer.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-deepseek-deepinfer/gh-deepseek-deepinfer.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-deepseek-deepinfer/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2.8万星、8次提交：开源的是引擎，不是那套服务","description":"DeepSeek 把 V4.1-Flash 的推理框架开源了：27,814 星、Apache-2.0，但只有 8 次提交、0 个 release。KV 缓存、分离部署、负载均衡三块留在文档里，最小高效部署要 128 张 SM100。","image":"https://expectopatronus00.github.io/post/gh-deepseek-deepinfer/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-deepseek-deepinfer/gh-deepseek-deepinfer.html"},"datePublished":"2026-12-06","dateModified":"2026-12-06"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 推理框架</div>
+      <h1>2.8万星、8次提交：开源的是引擎，不是那套服务</h1>
+      <p>27,814 星、3,437 个 fork，全仓 8 次提交、5 个贡献者、0 个 release。DeepSeek 10 月把 V4.1-Flash 的推理框架开源，README 自己写明：要把它变成在线服务，还差三块没放出来的代码。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-06</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2.8万星、8次提交：开源的是引擎，不是那套服务 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>2.8 万星、3,437 个 fork，代码却只有 8 次提交。</strong></p>
+<p>DeepSeek 在 2026-10-16 建了 deepseek-ai/DeepInfer，10-20 用一次初始提交把代码整包放进来，到 12-02 最后一次推送，全仓累计 8 次提交、5 个贡献者账号、0 个 release、0 个 tag。</p>
+<p>仓库的自我定位是「跑 DeepSeek 大规模生产服务的高性能推理框架」，但同段紧接着限定：这次开源提供的是离线推理。支持的模型只有一行，DeepSeek-V4.1-Flash。</p>
+<table>
+<thead><tr><th>字段</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>创建 / 最后推送</td><td>2026-10-16 / 2026-12-02</td></tr>
+<tr><td>星标 / fork</td><td>27,814 / 3,437</td></tr>
+<tr><td>语言 / 许可</td><td>Python / Apache-2.0</td></tr>
+<tr><td>提交 / 贡献者</td><td>8 / 5</td></tr>
+<tr><td>发布 / 标签</td><td>0 / 0</td></tr>
+<tr><td>未结</td><td>295 个 PR，issue 入口已关闭</td></tr>
+</tbody>
+</table>
+<p>8 次提交的构成也说明它的形态：3 次是 Q&amp;A 文档更新，2 次修复，1 次依赖版本，1 次运行时与文档的混合更新，剩下那次是初始提交。</p>
+<p>11-03 到 12-01 之间整整 28 天没有一次提交，而这段时间星标还在涨。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 它开了什么、留了什么</h2>
+<p><strong>开源的是引擎，不是把它变成在线服务的那三块。</strong></p>
+<p>README 的能力清单列了八条，全部是引擎内部的东西：</p>
+<ul>
+<li>优化过的 kernel：FlashMLA、DeepGEMM、DeepEP、TileKernels、DeepSelect，加自研 TileLang 算子。</li>
+<li>并行：Attention DP、均衡 CP、MoE EP 加 EPLB。</li>
+<li>DSpark 投机解码，按置信度分配验证算力。</li>
+<li>SWA 有界重放，只重算尾部一段。</li>
+<li>异步调度，CPU 排批与设备执行重叠，默认开。</li>
+<li>batch-invariant 推理与确定性采样。</li>
+<li>结构化输出，支持正则、JSON schema、EBNF。</li>
+</ul>
+<p>但同一份 README 又列了一段「要组成完整推理服务还需要、本次未包含」：KV 缓存系统、VE/Prefill/Decode 分离部署、DP 副本间的前后段负载均衡。</p>
+<p>这三块没有消失，它们写在 <code>doc/inference_deployment_qa.md</code> 里。34,954 字节，从集群拓扑一直问到 SWA 重放，连存储服务器配几块盘都写了。</p>
+<p>代码层面对得上。完整树 388 个文件里，只有 <code>store_kv_cache</code> 这类设备级 kernel，没有独立的 KV 缓存服务、没有 3FS 客户端、没有负载均衡器。核心引擎目录 6 个文件 85.5 KB，worker 目录 11 个文件 133.6 KB。</p>
+<p>两份文档对「没开什么」的说法还不完全一致：README 列三块，Q&amp;A 只说「KV 缓存管理与负载均衡这两块与内部基础设施耦合太紧，尚未完全开源」，对分离部署的措辞变成「大部分必需功能已实现」。</p>
+<p>所以「生产级」描述的是它原来在哪儿跑，不是你现在能拿到什么。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 生产系统的数字</h2>
+<p><strong>真正有信息量的是这套系统在自家集群里的账本，不是功能列表。</strong></p>
+<p>Q&amp;A 开头给的三个数，是全文最硬的：</p>
+<table>
+<thead><tr><th>指标</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>单集群吞吐</td><td>155 万亿 token / 天</td></tr>
+<tr><td>每加速器小时收入（闲时价）</td><td>SM100 为 47.5 美元，Ascend 950DT 为 17.6 美元</td></tr>
+<tr><td>最小高效部署单元</td><td>64 卡 prefill + 64 卡 decode，共 128 卡</td></tr>
+<tr><td>KV 缓存池</td><td>3FS 上约 100 PiB SSD，每 GPU 逻辑 14.4 TB</td></tr>
+<tr><td>缓存保留</td><td>agent 流量 3 天，chatbot 流量 7 天</td></tr>
+</tbody>
+</table>
+<p>并行策略也写死了：prefill 用 EP2–8 / DP2–8，取 HBM 允许的最小值；decode 用 EP64–128 / DP64–128，取卡允许的最大值。CP 与 TP 都不用，因为实测 CP 端到端比 DP 慢最多 5%。</p>
+<p>几个可以对照的自评数字：</p>
+<ul>
+<li>专家负载均衡度 moe_lb：prefill 1.074 与 1.045，decode 1.090，越接近 1 越均衡。</li>
+<li>线上负载均衡达到离线完美均衡的约 80%。</li>
+<li>SWA 每序列只存 1,415,040 字节，即 20 层 × 134 token × 528 字节。</li>
+</ul>
+<p>吞吐口径要单独说。benchmark 打印的 decode 吞吐是「每秒步数 × 请求数 × 6 ÷ CP」，文档自己注明这是满接受口径，每请求每步按 1 加 nextn 共 6 个 token 算，不看真实接受率。</p>
+<p>而同一份文档的 DSpark 表里，实际接受长度是 3.2 到 3.3。按 4.3 个 token 折算，满接受口径的数字会高估约四成。这是本文的折算，官方没这么算。</p>
+<table>
+<thead><tr><th>官方写的</th><th>读的时候要注意</th></tr></thead>
+<tbody>
+<tr><td>decode 吞吐按 1 加 nextn 计</td><td>满接受口径，实际接受约 3.2–3.3</td></tr>
+<tr><td>profiler 里的步时</td><td>单请求时被抬高最多近 50%，只能看 kernel 组成</td></tr>
+<tr><td>profiler 退出后</td><td>仍有约 7–11% 残留减速</td></tr>
+<tr><td>FlashMLA 开源版</td><td>少一个手调 SASS，decode kernel 慢 5–10%</td></tr>
+<tr><td>内部 draft model</td><td>比开源版新，官方称差距不大</td></tr>
+</tbody>
+</table>
+<div class="info-box">
+<p><strong>数据核对：</strong></p>
+<ul>
+<li>仓库：2026-10-16 创建，12-02 推送，Python，Apache-2.0，27,814 星 / 3,437 fork。</li>
+<li>规模：完整树 388 个文件 / 5.14 MB，其中 300 个 .py 占 2.65 MB，26 个测试文件仅 159.7 KB。</li>
+<li>版本：0 个 release、0 个 tag；342 个 PR 中合并 7 个，295 个仍开放。</li>
+<li>未结差异：接口 open_issues_count 为 321，search 口径为 295 个 PR、0 个 issue，按索引延迟处理，未断言。</li>
+<li>边界：吞吐折算与「慢 5–10%」的解读依据官方文档原文，非实测。</li>
+</ul>
+<p>核对时间：2026-12-06。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>门槛不在命令，在硬件名单和模型名单。</strong></p>
+<p>构建是三步：先导出 <code>DEEPINFER_ACCELERATOR</code>，跑 <code>./build.sh</code>，再跑离线推理示例。默认权重是 V4.1-Flash 的 1017 版本，首次运行从 Hugging Face 拉取。</p>
+<table>
+<thead><tr><th>项目</th><th>要求</th></tr></thead>
+<tbody>
+<tr><td>加速卡</td><td>NVIDIA SM100，或华为 Ascend 950</td></tr>
+<tr><td>主机</td><td>Ascend 侧需 aarch64</td></tr>
+<tr><td>系统</td><td>Linux</td></tr>
+<tr><td>工具链</td><td>GCC 13 以上、Python 3.12、CUDA 13.2 以上或 CANN 9.3</td></tr>
+<tr><td>官方基准配置</td><td>SM100 用 4 卡 prefill + 64 卡 decode，Ascend 用 8 + 64</td></tr>
+</tbody>
+</table>
+<p>硬件名单只有这两行。README 没有列 Hopper，也没有列更早的卡，所以手里是 H100 或 H800 的话，这份仓库现在跑不起来。</p>
+<p>模型名单也只有一行。想拿它跑别的开源权重，文档没给路径。</p>
+<p>评测分两段：先生成、再打分，打分可以换裁判重跑而不用重新推理。参考 Pass@1 是 AIME 2026 的 99.9%、GPQA Diamond 的 93.4%、HLE-Full 的 42.6%，文档自己注明这只是指示性数字，用来确认部署配对了。</p>
+<table>
+<thead><tr><th>你的情况</th><th>建议</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td>要读大规模推理系统怎么搭</td><td>值得读 Q&amp;A</td><td>3FS、分桶、EPLB 的取舍都写了</td></tr>
+<tr><td>手里是 SM100 或 Ascend 950</td><td>可以试离线推理</td><td>官方示例与评测脚本齐全</td></tr>
+<tr><td>只有 Hopper 或消费级卡</td><td>暂时用不上</td><td>硬件名单不含，无回退路径</td></tr>
+<tr><td>想要开箱即用的在线服务</td><td>不要指望</td><td>KV 缓存、分离部署、负载均衡都没放</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>星标买的是 DeepSeek 这个名字，不是这份代码的成熟度。</strong></p>
+<p>外部参与的通道基本没在走。342 个 PR 里合并了 7 个，占 2.0%；295 个还开着，最近五个都是 12-04 新提的。Issues 入口是关掉的，仓库只留了 Discussions。</p>
+<p>8 次提交、5 个账号、0 个 release，这个组合更像一次发布快照：把内部代码整包导入，之后只做修复和文档迭代，社区在 PR 里排队，维护方在内部合并。</p>
+<p>还有一个结构性的慢，散落在文档各处：</p>
+<ul>
+<li>FlashMLA 开源版缺一个手调 SASS，decode kernel 慢 5–10%。</li>
+<li>draft model 内部版更新，开源版落后。</li>
+<li>Q&amp;A 反复出现「内部版差不多」「端到端最多差 5%」这类说法。</li>
+</ul>
+<p>这几句单独看都是安慰，合起来是一个结论：<span class="hl">开源版被设计成永远比内部版慢一点</span>。这不奇怪，但意味着你复现不出它公布的那条曲线。</p>
+<p>规模也是硬门槛。最小高效部署是 64 卡 prefill 加 64 卡 decode，128 张 SM100 起。个人开发者拿不到，能用的是云厂和有集群的团队。</p>
+<p>所以这份仓库的正确用法，是当架构说明书加单机验证集：读 Q&amp;A 学它怎么拆 P/D、怎么用 3FS 存 KV、怎么按上下文长度分桶；跑示例确认自己那套环境起得来。</p>
+<p>指望 clone 下来就是一个能扛 155 万亿 token 的服务，会失望。真正决定你能不能省钱的不是这 388 个文件，是那三块没开的东西——自建 KV 缓存和路由，工程量都在那边。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>DeepSeek 生产服务的推理引擎，离线版开源。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/deepseek-ai/DeepInfer" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/deepseek-ai/DeepInfer" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">DeepInfer</span>
+        <span class="pd">repo · V4.1-Flash 推理框架 / 27,814 星</span>
+      </a>
+      <a class="plat-card" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">默认权重</span>
+        <span class="pd">Hugging Face · V4.1-Flash-1017</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E6%8E%A8%E7%90%86">#推理</a>
+      <a href="../../home/home.html?q=DeepSeek">#DeepSeek</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：deepseek-ai/DeepInfer · GitHub · Apache-2.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

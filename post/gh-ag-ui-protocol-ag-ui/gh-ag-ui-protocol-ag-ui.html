@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.2万星 AG-UI：协议冻结了，兼容层有到期日 · EXPECTOPATRONUS</title>
+    <meta name="description" content="AG-UI 仓库 22,218 星，1.0 规格冻结：31 个事件写进 schema，32 条兼容 shim 同在 2027-09-17 到期。68 条一致性样例只跑 TypeScript 与 .NET 两条自家线，第三方实现要自己补测试。" />
+    <meta name="keywords" content="GitHub, 开源, Agent 协议, 前端" />
+    <meta property="og:title" content="2.2万星 AG-UI：协议冻结了，兼容层有到期日" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="AG-UI 仓库 22,218 星，1.0 规格冻结：31 个事件写进 schema，32 条兼容 shim 同在 2027-09-17 到期。68 条一致性样例只跑 TypeScript 与 .NET 两条自家线，第三方实现要自己补测试。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-ag-ui-protocol-ag-ui/gh-ag-ui-protocol-ag-ui.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-ag-ui-protocol-ag-ui/gh-ag-ui-protocol-ag-ui.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-ag-ui-protocol-ag-ui/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2.2万星 AG-UI：协议冻结了，兼容层有到期日","description":"AG-UI 仓库 22,218 星，1.0 规格冻结：31 个事件写进 schema，32 条兼容 shim 同在 2027-09-17 到期。68 条一致性样例只跑 TypeScript 与 .NET 两条自家线，第三方实现要自己补测试。","image":"https://expectopatronus00.github.io/post/gh-ag-ui-protocol-ag-ui/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-ag-ui-protocol-ag-ui/gh-ag-ui-protocol-ag-ui.html"},"datePublished":"2026-11-30","dateModified":"2026-11-30"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>2.2万星 AG-UI：协议冻结了，兼容层有到期日</h1>
+      <p>AG-UI 22,218 星，1.0 规格在 2026-09-17 冻结，31 个事件类型写进了 schema。但 32 条兼容 shim 的到期日同在 2027-09-17，68 条一致性样例只跑自家两条客户端线。协议稳不等于实现免费。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-11-30</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2.2万星 AG-UI：协议冻结了，兼容层有到期日 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>AG-UI 有 22,218 星：它卖的不是某个 SDK，而是 agent 与前端之间的事件契约。</strong></p>
+<p>ag-ui-protocol/ag-ui 创建于 2025-05-07，11-30 仍有推送，MIT 许可，主语言 TypeScript。仓库自述要连接任意 agent 与任意应用，把流式 token、工具调用、共享状态和人工确认收进同一条双向事件流。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>22,218 / 2,116</td><td>仓库接口（11-30 核）</td></tr>
+<tr><td>未结条目</td><td>641（329 issue + 312 PR）</td><td>仓库 + search/issues</td></tr>
+<tr><td>创建 / 推送</td><td>2025-05-07 / 11-30</td><td>仓库接口</td></tr>
+<tr><td>完整文件树</td><td>7,941 条目 / 6,120 blob / 75.6 MB</td><td>git tree，未截断</td></tr>
+<tr><td>发布</td><td>81 个 release，03-28 至 11-27</td><td>releases API</td></tr>
+</tbody>
+</table>
+<p>它把位置说得很清楚：MCP 给 agent 工具和上下文，A2A 让 agent 之间协作，AG-UI 负责把 agent 送到用户面前。同一个 agent 可以同时用三者，AG-UI 也能接在说 MCP 或 A2A 的 agent 前面。仓库把这套定位画成协议栈图，强调三者互补而不是互相替代。</p>
+<p>README 自称被 Google、Microsoft、Amazon、Oracle 采用，集成列表列了 22 个具名条目，首页表格是 11 个加「+11 more」。这是项目自述的覆盖面，不等于每家都跑过自家的一致性测试。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>协议把「流式输出」拆成 31 个可枚举事件，写进 schema，SDK 从 schema 生成。</strong></p>
+<p>客户端发一次 RunAgentInput：消息、前端提供的工具、共享状态与上下文都在里面。agent 回的是带类型的事件，八个家族覆盖运行生命周期、文本、工具调用、状态、推理、活动、子 agent 与透传。</p>
+<table>
+<thead><tr><th>事件家族</th><th>典型事件</th><th>解决什么</th></tr></thead>
+<tbody>
+<tr><td>运行与步骤</td><td>RUN_STARTED / RUN_FINISHED</td><td>开始、结束、错误与取消结果</td></tr>
+<tr><td>文本消息</td><td>TEXT_MESSAGE_CHUNK</td><td>逐块吐字，可取消可续跑</td></tr>
+<tr><td>工具调用</td><td>TOOL_CALL_RESULT</td><td>前后端工具往返与结果内容</td></tr>
+<tr><td>状态</td><td>STATE_SNAPSHOT / STATE_DELTA</td><td>共享状态的快照与 JSON Patch</td></tr>
+<tr><td>推理</td><td>REASONING_ENCRYPTED_VALUE</td><td>推理过程与供应商签名透传</td></tr>
+<tr><td>活动 / 子 agent / 透传</td><td>ACTIVITY_DELTA / RAW / CUSTOM</td><td>进度、嵌套委派与自定义负载</td></tr>
+</tbody>
+</table>
+<p>门槛被刻意压低：只有运行生命周期是必需的，最小 agent 发几个事件就能跑起来，其余能力按需加。1.0 还把行为规则写成 BCP 14 语言，未知事件与格式错误分开处理，前者被剥离并告警，后者直接致命。</p>
+<p>传输层定义了两种绑定：HTTP + SSE 与 HTTP + Protobuf，后者按媒体类型协商、4 字节长度前缀分帧。JSON Schema 管结构，规格文档管行为，这条分工是 1.0 才定下来的；0.x 的行为一直住在 TypeScript 客户端里。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>1.0 的「冻结」只冻结了协议本身：draft 已经长出两项变更，32 条兼容 shim 则统一在 2027-09-17 到期。</strong></p>
+<ul>
+<li>规格：1.0 的 schema 有 98 个定义，去掉两个基类后正好 31 个事件类型，与 README 口径一致。</li>
+<li>draft：1.1 写的是「大改暂无」，两项小改分别给推理事件加 encryptedValueType、给工具结果加 error。</li>
+<li>兼容：DEPRECATIONS.md 列出 32 条待退役形状，到期日全部是 2027-09-17，从 1.0 发布日算满十二个月。</li>
+<li>一致性：68 条样例按清单逐条钉住，跑在 TypeScript 与 .NET 两条自家的测试线上。</li>
+</ul>
+<p>1.1 的两项改动都要求对 1.0 端点安全：新字段可选，老端点剥离后继续跑。但处理细节并不统一——工具结果的 error 在 JSON 线上会告警，在 protobuf 线上可以静默剥离，宽松实现还能既不警告也不保留。</p>
+<p>兼容层更像一份有期限的账单。三个按版本插入的中间件分别改写出站输入、加工返回流、转换旧版 THINKING 事件；其中一个会丢掉子 agent 事件并抹掉 subagentRunId。警告可以用环境变量关掉，转换本身关不掉。</p>
+<table>
+<thead><tr><th>材料</th><th>说了什么</th><th>边界</th></tr></thead>
+<tbody>
+<tr><td>README</td><td>1.0 稳定且冻结，双向兼容</td><td>说的是 schema 与事件规则</td></tr>
+<tr><td>docs/spec/draft</td><td>1.1 已有两项小改</td><td>每项都必须能被 1.0 端点安全遇到</td></tr>
+<tr><td>DEPRECATIONS.md</td><td>32 条 shim 同日到期</td><td>到期后旧形状彻底失效</td></tr>
+<tr><td>conformance/README</td><td>样例是自家客户端的回归测试</td><td>不是第三方认证套件</td></tr>
+</tbody>
+</table>
+<p>一致性语料说得尤其直白：有一条例外样例故意断言与规格相反的行为，用来钉住 TypeScript 端尚未补上的缺口。要把语料指向第三方客户端，还得放宽三组断言、删掉 .NET 专属覆盖项，而文档写明目前没有工具代做这件事。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>最快路径是脚手架；想看清协议，就直接手写服务端和客户端各三十行。</strong></p>
+<table>
+<thead><tr><th>路径</th><th>命令</th><th>前置条件</th></tr></thead>
+<tbody>
+<tr><td>脚手架应用</td><td><code>npx create-ag-ui-app@latest</code></td><td>模板默认调 OpenAI，要设 <code>OPENAI_API_KEY</code></td></tr>
+<tr><td>最小服务端</td><td><code>pip install ag-ui-protocol fastapi uvicorn</code></td><td>Python 3.9+，这个例子不需要 API key</td></tr>
+<tr><td>最小客户端</td><td><code>npm install @ag-ui/client tsx</code></td><td>Node.js 20+，本地 8000 端口</td></tr>
+</tbody>
+</table>
+<p>官方 SDK 只有三条线：TypeScript、Python、.NET，都从同一份 schema 生成。README 另列 Kotlin、Go、Java、Dart、Rust、Ruby、C++、Swift 八个社区 SDK，这些不在同一份 schema 生成链路上。</p>
+<p>选型时先分清三件事：AG-UI 管运行时事件，A2UI 一类的生成式 UI 规范描述「界面长什么样」，MCP 管工具与上下文。把 A2UI 的负载塞进 AG-UI 事件传，是 README 给出的组合方式，不是二选一。这也解释了为什么仓库同时收着 A2A 与 MCP 中间件。</p>
+<ul>
+<li>接入：最小 agent 只需响应一次运行请求并吐出生命周期事件。</li>
+<li>扩展：文本、工具、状态、推理按需要逐步加，不必一次实现 31 个事件。</li>
+<li>老客户端：先查 DEPRECATIONS.md 的到期日，再决定走兼容中间件还是升级。</li>
+<li>验收：自家两条线之外的实现，别把 68 条样例当成现成通行证。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>冻结的协议降低了接口争执，没有降低兼容成本；成本被挪到了 shim 到期日与自行补齐的测试里。</strong></p>
+<p>81 个 release 从 03-28 排到 11-27，平均约三天一版。最新一版同时发了 <code>@ag-ui/mastra@2.1.0</code> 与 <code>ag-ui-langgraph@0.1.0</code>，两者都带破坏性变更：保留字段被适配器接管、每次运行换新的 RequestContext、默认开启运行指导。</p>
+<p><span class="hl">协议稳，不等于适配器稳。</span>641 个未结条目里 312 个是 PR，说明活跃度很高，也说明集成面在持续改。32 条 shim 到 2027-09-17 同日到期，届时还在用旧形状的端点要一次性面对全部迁移。</p>
+<table>
+<thead><tr><th>问题</th><th>仓库里能查到的证据</th><th>该保留的判断</th></tr></thead>
+<tbody>
+<tr><td>谁保证兼容</td><td>68 条样例只跑 TS 与 .NET</td><td>第三方实现要自己补测试</td></tr>
+<tr><td>谁负责安全</td><td>SECURITY.md 写的是 CopilotKit 邮箱</td><td>没有版本支持表可查</td></tr>
+<tr><td>谁在维护</td><td>23 份 SKILL.md，13 份在维护目录</td><td>维护流程也靠 agent 说明书</td></tr>
+</tbody>
+</table>
+<p>安全文档给了 48 小时确认、5 个工作日调查、30 天修复的承诺，却没有支持版本表；报告邮箱仍是 security@copilotkit.ai。协议已有 0.x、1.0 与 draft 三条线，读者得自己判断哪个版本还在修补范围内。</p>
+<div class="info-box">
+<strong>数据核对</strong>
+<ul>
+<li>仓库：22,218 星 / 2,116 fork；641 未结 = 329 issue + 312 PR；创建 2025-05-07，推送 11-30；MIT。</li>
+<li>文件树：7,941 条目 / 6,120 blob / 75.6 MB；sdks 2,487 文件，integrations 1,692 文件。</li>
+<li>规格：1.0 schema 98 个定义、31 个事件；draft 两项小改（#2888、#3232），大改暂无。</li>
+<li>兼容：32 条退役形状，到期日均为 2027-09-17；1.0 发布于 2026-09-17。</li>
+<li>一致性：68 条样例、2 条自家测试线；一条样例故意断言与规格相反的行为。</li>
+<li>发布：81 个 release，03-28 至 11-27；最新一版含 2 个带破坏性变更的包。</li>
+<li>边界：社区 SDK 8 个；23 份 SKILL.md；SECURITY.md 无支持版本表。</li>
+</ul>
+<p>核对时间 2026-11-30；来源为 api.github.com、仓库 README、规格与一致性文档全文。</p>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把 agent 事件流接进前端应用的开放协议与多语言 SDK。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/ag-ui-protocol/ag-ui" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 31 个事件 / 68 条一致性样例</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent%20%E5%8D%8F%E8%AE%AE">#Agent 协议</a>
+      <a href="../../home/home.html?q=%E5%89%8D%E7%AB%AF">#前端</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：ag-ui-protocol/ag-ui · GitHub · MIT（由 CopilotKit 发起）</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
