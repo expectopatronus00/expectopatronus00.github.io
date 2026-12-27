@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1,351星 Songe：闲时才训练，好坏由你自己的对话判 · EXPECTOPATRONUS</title>
+    <meta name="description" content="它插在编码 agent 与本地模型之间，闲时把对话里的纠正练成 LoRA；新版本必须在你自己的 24 个对话时刻里赢过旧版才上线。硬件矩阵里十几个组合标着 untested。" />
+    <meta name="keywords" content="本地训练, 开源, LoRA" />
+    <meta property="og:title" content="1,351星 Songe：闲时才训练，好坏由你自己的对话判" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="它插在编码 agent 与本地模型之间，闲时把对话里的纠正练成 LoRA；新版本必须在你自己的 24 个对话时刻里赢过旧版才上线。硬件矩阵里十几个组合标着 untested。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-sous-labs-songe/gh-sous-labs-songe.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-sous-labs-songe/gh-sous-labs-songe.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-sous-labs-songe/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1,351星 Songe：闲时才训练，好坏由你自己的对话判","description":"它插在编码 agent 与本地模型之间，闲时把对话里的纠正练成 LoRA；新版本必须在你自己的 24 个对话时刻里赢过旧版才上线。硬件矩阵里十几个组合标着 untested。","image":"https://expectopatronus00.github.io/post/gh-sous-labs-songe/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-sous-labs-songe/gh-sous-labs-songe.html"},"datePublished":"2026-12-18","dateModified":"2026-12-18"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · LOCAL TRAINING</div>
+      <h1>1,351星 Songe：闲时才训练，好坏由你自己的对话判</h1>
+      <p>1,351 星的 sous-labs/songe 不生成模型，它插在编码 agent 与本地模型之间，趁你离开时把对话里的纠正练成 LoRA。默认不联网、没有显卡就只代理不训练；新版本还要先在你自己的对话时刻里赢了旧版才上线。它仍在推送，但仓库只有 5 个 tag，版本号停在 0.1.0a17。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-18</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1,351星 Songe：闲时才训练，好坏由你自己的对话判 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：1,351 星的 Songe，把「学习」放在你离开之后</h2>
+<p><strong>12 月 18 日复核：sous-labs/songe 有 1,351 星、114 fork、55 个未结项，当天仍在推送代码。</strong></p>
+<p>它 2026 年 11 月 20 日建仓，定位是「你本地模型的训练引擎」：插在编码 agent 与模型服务之间做代理，记录对话，趁你不在时把纠正练成 LoRA。</p>
+<p>README 把话说得很克制：训练需要 NVIDIA 或 AMD 显卡，或 Apple Silicon；没有显卡的机器只做代理和记录，不训练。默认不联网、不上传、无账号。</p>
+<p>把仓库元数据和文档并排读，会看到<span class="hl">一个把闸门写在两头的系统</span>：闲时才训，赢了你自己的对话才上线。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>1,351 / 114</td></tr>
+<tr><td>未结项 / 订阅</td><td>55（11 issue + 44 PR）/ 8</td></tr>
+<tr><td>建仓 / 推送</td><td>2026-11-20 / 2026-12-18</td></tr>
+<tr><td>版本 / 发版</td><td>0.1.0a17（alpha）/ 0 release、5 tag</td></tr>
+<tr><td>贡献者 / 主贡献</td><td>16 人 / BasilMan517 130 次</td></tr>
+<tr><td>许可证 / 主语言</td><td>Apache-2.0 / Python</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>32 GB 单卡</strong>：12 月 1 日新增的 Qwen3.8-Flash-Next 配方，把专家压成 4 bit 留在系统内存。</li>
+<li><strong>多卡拆分</strong>：Deep Dream 可把模型层分到多张卡，面板里自选哪几张参与。</li>
+<li><strong>课程可改</strong>：面板逐条列出课程及来源对话，训练前可关掉或编辑。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：对话不训练，练的是模型自己写的练习场景</h2>
+<p><strong>它把「记住偏好」和「改权重」拆成两种梦，<span class="hl">只有后者动模型</span>。</strong></p>
+<p>Quick Dream 只写一条文本注释，由代理追加到系统提示词末尾，最多 10 条；删掉注释就能撤销。Deep Dream 才训练 LoRA，原权重留在原地。</p>
+<p>默认路径下，真实对话从不被训练。Songe 先读出纠正、明确规则、重试和工具错误，让模型据此写出短练习场景，再用「原模型看课程、带适配器的模型只看场景」做自蒸馏。</p>
+<table>
+<thead><tr><th>对比</th><th>Quick Dream</th><th>Deep Dream</th></tr></thead>
+<tbody>
+<tr><td>耗时</td><td>几分钟</td><td>一小时以上</td></tr>
+<tr><td>产物</td><td>提示词里的注释，最多 10 条</td><td>LoRA 适配器，可回退任意版本</td></tr>
+<tr><td>训练数据</td><td>无</td><td>模型据课程生成的练习场景</td></tr>
+<tr><td>撤销</td><td>删一条注释</td><td><code>songe undo MODEL</code></td></tr>
+</tbody>
+</table>
+<p>两种梦都受调度约束：agent 安静一段时间、内存够、电量正常才启动，你一回来就停。README 称它默认无账号、无遥测。</p>
+<p>新版本训练完不会直接生效。vLLM、llama.cpp、mlx-lm 在运行时加载适配器；LM Studio 与 Ollama 拿到合并后的副本，加载前还要再测一次漂移与健康度。</p>
+<p>Agent 侧自动配置的是 opencode 与 pi。Codex CLI 只讲 Responses API，初始化脚本还不管它，要自己把 provider 地址写进 config.toml，指向本机的 7613 端口。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：上线闸门量的是你，不是通用能力</h2>
+<p><strong>新版本必须通过三道检查，<span class="hl">判卷人是你原模型的权重</span>。</strong></p>
+<p>每次 Dream 最多判 24 个时刻：来自真实对话的后续节点，以及留作测试的练习场景；每个对话或课程先分一个，再考虑第二个。不足 5 个有效时刻就拒绝上线。</p>
+<p>两个版本都从上下文独立作答，最多 384 token。原权重不看左右对比，只回答「这个答复是否照着反馈做」，并且分别判分；相同动作算平局，平局不计入胜负。</p>
+<p>判卷时思考在支持的模板里被关掉，答复被起写成固定前缀，只留 yes 或 no、最多 48 token；读不出结论的也算平局，训练用的老师偏好不参与破平局。</p>
+<table>
+<thead><tr><th>闸门</th><th>阈值</th><th>不过就</th></tr></thead>
+<tbody>
+<tr><td>判分时刻</td><td>每次最多 24 个，至少 5 个实测</td><td>拒绝，等下次</td></tr>
+<tr><td>胜负</td><td>赢 &gt; 输</td><td>拒绝</td></tr>
+<tr><td>漂移</td><td>KL ≤ 0.05 nats/token</td><td>降到半强度再试</td></tr>
+<tr><td>健康</td><td>工具调用合法率不降、空答复不增</td><td>拒绝或降到半强度</td></tr>
+</tbody>
+</table>
+<p>漂移先在你已答对的时刻上量，样本不够就退回 150 条内置通用提示；候选先按全强度试，再按 0.5 倍试，第一档全过才用。</p>
+<p>自家 benchmark 反而把边界写得更明白：8 条课程、每条 3 个训练场景和 4 个未见场景，另有 8 个无关请求与 6 个不该套用课程的请求。</p>
+<p>默认的 0.5B CPU 跑法里，给出课程文本时答对 22/24，训练后不看课程只有 4/24；留作测试的课程从 0/8 到 4/8 再回到 0/8，这一版没有被采纳。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先看矩阵里你的组合测没测过</h2>
+<p><strong>装起来只要两条命令，<span class="hl">真正要查的是支持矩阵</span>。</strong></p>
+<p>Python 3.11 以上，用 uv 或 pipx 装到独立环境，再初始化：代理会找模型服务和 agent，列出要改的设置，问一次确认。macOS 另有 Homebrew 路径。</p>
+<p>它改动的范围写得很清楚：数据目录按系统落在应用支持目录、XDG 目录或本地应用数据目录；另有登录后自启的后台服务，以及 agent 配置里一条带备份的 provider。</p>
+<table>
+<thead><tr><th>命令</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>uv tool install songe</code></td><td>装进独立环境</td></tr>
+<tr><td><code>songe init</code></td><td>发现模型服务与 agent，问一次后配置</td></tr>
+<tr><td><code>songe sleep</code> / <code>songe open</code></td><td>立刻做一次 Deep Dream / 打开面板</td></tr>
+<tr><td><code>songe status --training</code></td><td>查实际生效的训练参数</td></tr>
+<tr><td><code>songe forget</code> / <code>songe uninstall</code></td><td>删记录 / 停服务并还原 agent 设置</td></tr>
+</tbody>
+</table>
+<p>HARDWARE.md 把状态分得很细：tested 是有实测记录，untested 是代码有路径但没人跑过，unsupported 是代码直接拒绝。</p>
+<ul>
+<li><strong>端到端测过</strong>：LM Studio（macOS）、vLLM（Linux）、Apple Silicon 训练、NVIDIA 显卡训练。</li>
+<li><strong>只测了一部分</strong>：Ollama 只跑过 CI 安装与代理，mlx-lm、Windows、AMD ROCm 没有 Dream 记录。</li>
+<li><strong>明确不支持</strong>：Intel Arc 训练、视觉模型、嵌入模型；多卡训练只在一张卡上进行。</li>
+</ul>
+<p>可选的 Frontier distillation 默认关。打开后每次夜间预算默认 1 美元，密钥、邮箱、电话、IP 与主目录会被改写；代码和文件内容原样发送，需要你先接受清单。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：省心得有前提，考卷是你自己出的</h2>
+<p><strong>三条质疑都指向同一个问题：<span class="hl">它证明的是「对你更好」，不是「更聪明」</span>。</strong></p>
+<p>第一，验收只用你对话里的至多 24 个时刻，判据是「照着你的反馈做」。文档明说这不是 benchmark；自家 benchmark 也承认不测「读对话、写练习场景」这一步，而那正是产品最关键的一环。</p>
+<p>那套 benchmark 的 8 条课程全是「用这条命令、不用那条」，不涉及步骤顺序或何时发问；每条只有 4 个未见场景，文档提醒只看大差距，别盯一两格。</p>
+<p>第二，硬件实测并不轻快。L40S 上一次 Dream 用 185 分钟、24 个时刻里只赢 3 个而被拒；96 GB 卡上 24 个平局被拒；5090 上 Flash-Next 花 3 小时 54 分仍被拒，还要求先停掉你自己的模型服务。</p>
+<p>第三，1,351 星对应的是 16 位贡献者、0 个 release、5 个 tag，最新 tag 是 12 月 1 日的 0.1.0a17。仓库有 313 个 blob、131 个测试文件，工程化程度不低，但仍标着 alpha。</p>
+<p>隐私这条也要按边界读：默认路径不出本机；一旦打开 Frontier distillation，脱敏只覆盖密钥、联系方式和主目录。若改用已登录的 Codex CLI，它读到的文件内容不经过 Songe 脱敏，需要单独确认。</p>
+<div class="info-box">
+<p>数据核对（2026-12-18）：</p>
+<ul>
+<li>仓库：1,351★ / 114 fork / 55 未结（11 issue + 44 PR）/ 8 订阅。</li>
+<li>时间线：11-20 建仓，12-18 推送；0 release / 5 tag，0.1.0a17 提交于 12-01。</li>
+<li>体量：337 项 / 313 blob / 3,228 KB；265 个 .py，src 142、tests 131、docs 9。</li>
+<li>闸门：24 时刻上限、5 个实测下限、384 token、KL 0.05、强度 1.0 与 0.5。</li>
+<li>benchmark：8 课程 ×（3 训练 + 4 未见场景）；默认 0.5B CPU 跑法未采纳。</li>
+<li>边界：无 GPU 只代理；Intel Arc / 视觉 / 嵌入不支持；默认云蒸馏关闭。</li>
+</ul>
+<p>核对时间：2026-12-18。</p>
+</div>
+<p>判断落在这里：把它当「有显卡、愿意拿自己对话当考卷」的本地实验台很合适；指望它替代评测集，或者让 8 GB 的卡也学会，就会撞上那道 0.05 的漂移闸和一张写满 untested 的矩阵。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把对话里的纠正练成本地 LoRA，再用自己的对话决定要不要上线</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/sous-labs/songe" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/sous-labs/songe" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">sous-labs/songe · 本地模型训练引擎</span>
+      </a>
+      <a class="plat-card" href="https://souslabs.ai/songe" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官网</span>
+        <span class="pd">Songe 产品页 · 定位与安装入口</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=%E6%9C%AC%E5%9C%B0%E8%AE%AD%E7%BB%83">#本地训练</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=LoRA">#LoRA</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">© 2025 · 本文为转载整理，原视频来自抖音 @小龙（约 2026-10-21 发布，2459 赞）。原榜星标数据无法逐一与 GitHub 对账，本文已按「干什么、用在哪」重组并标注以仓库实时数据为准。本站仅做学习归档，不做商用。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

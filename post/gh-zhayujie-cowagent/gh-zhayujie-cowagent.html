@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4.8万星 CowAgent：自进化默认开着，文档说关着 · EXPECTOPATRONUS</title>
+    <meta name="description" content="48,306 星的 CowAgent 把长期记忆、自进化与一行安装写在 README 首屏。但代码、安装脚本和文档给出三个默认值：复盘默认开启，权限起点随安装路径变化，文档却写关闭。" />
+    <meta name="keywords" content="GitHub, 开源, Agent, 默认配置" />
+    <meta property="og:title" content="4.8万星 CowAgent：自进化默认开着，文档说关着" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="48,306 星的 CowAgent 把长期记忆、自进化与一行安装写在 README 首屏。但代码、安装脚本和文档给出三个默认值：复盘默认开启，权限起点随安装路径变化，文档却写关闭。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-zhayujie-cowagent/gh-zhayujie-cowagent.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-zhayujie-cowagent/gh-zhayujie-cowagent.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-zhayujie-cowagent/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"4.8万星 CowAgent：自进化默认开着，文档说关着","description":"48,306 星的 CowAgent 把长期记忆、自进化与一行安装写在 README 首屏。但代码、安装脚本和文档给出三个默认值：复盘默认开启，权限起点随安装路径变化，文档却写关闭。","image":"https://expectopatronus00.github.io/post/gh-zhayujie-cowagent/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-zhayujie-cowagent/gh-zhayujie-cowagent.html"},"datePublished":"2026-12-11","dateModified":"2026-12-11"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>4.8万星 CowAgent：自进化默认开着，文档说关着</h1>
+      <p>48,306 星、10,463 fork 的 CowAgent 把自进化、长期记忆与一行安装写在 README 首屏。同一仓库里，代码默认值是开，安装脚本写开，中英文文档表格写关。装完是什么状态，取决于你走哪条路径。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-11</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="4.8万星 CowAgent：自进化默认开着，文档说关着 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 一件事：四万八千星，四个默认口径</h2>
+<p><strong>一行安装就能跑的 CowAgent，<span class="hl">默认状态不写在宣传页里</span>。</strong></p>
+<p>README 把它定义成开源个人 Agent：能规划任务、调用工具与技能、接长期记忆、自己复盘进化，还能分布在多个渠道、多个模型上。这是它拿到 48,306 星的方式。</p>
+<p>但同一仓库里，代码默认值、配置模板、安装脚本注释和中英文文档，对「自进化默认开不开」给出了三种答案。装完是什么状态，取决于你走哪条安装路径。</p>
+<table>
+<thead><tr><th>字段</th><th>本次核对值</th></tr></thead>
+<tbody>
+<tr><td>仓库 / 许可</td><td>zhayujie/CowAgent · MIT · Python</td></tr>
+<tr><td>星标 / fork</td><td>48,306 / 10,463</td></tr>
+<tr><td>建仓 / 最后推送</td><td>2022-08-07 / 2026-12-11</td></tr>
+<tr><td>未结</td><td>60（27 issue + 33 PR）</td></tr>
+<tr><td>版本 / 发布</td><td>2.3.0（11-26）· 共 87 个 release / 101 个 tag</td></tr>
+</tbody>
+</table>
+<p>它此前叫 chatgpt-on-wechat，README 保留了更名说明。11-23 入池时积压分 82，今天第 18 天；实时复核星标未掉、当天仍有推送，热度不衰减。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 自进化：代码说开，文档说关</h2>
+<p><strong>同一个开关，<span class="hl">代码说开，文档说关</span>，安装脚本的注释说老用户关。</strong></p>
+<p>config.py 的 <code>available_setting</code> 把 <code>self_evolution_enabled</code> 设为 True；agent/evolution/config.py 的 <code>DEFAULT_ENABLED</code> 也是 True。配置缺失时，复盘子系统按 True 处理。</p>
+<p>配置模板 config-template.json 写的是 true。一行安装脚本 run.sh 给新装用户写入的也是 true，注释却说「已有用户保持代码默认的 off」——这行注释与它读取的代码默认值相反。</p>
+<p>中英文文档的配置表都写默认 false。英文版同一行的说明又写「新安装默认开启」，一张表内部自相矛盾。文档不能用来判断实际行为。</p>
+<table>
+<thead><tr><th>来源</th><th>自进化默认值</th><th>性质</th></tr></thead>
+<tbody>
+<tr><td>config.py / evolution/config.py</td><td>True</td><td>代码默认值，键缺失时生效</td></tr>
+<tr><td>config-template.json</td><td>true</td><td>模板文件</td></tr>
+<tr><td>run.sh 新装</td><td>True</td><td>安装时显式写入</td></tr>
+<tr><td>run.sh 注释</td><td>off</td><td>与代码默认值冲突</td></tr>
+<tr><td>中英文文档表格</td><td>false</td><td>与上述三处冲突</td></tr>
+</tbody>
+</table>
+<p>打开之后，它不在定时跑：对话空闲满 10 分钟、距上次复盘至少 6 轮才触发，单次复盘最多 12 步。复盘复用主对话模型，但只给读上下文、改记忆与技能文件的权限。</p>
+<p>每次复盘前会备份，对话里说一句撤销就能还原；内置技能受保护不会被改。工程控制做得细，问题是「默认开」这件事没有一处稳定的说明。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 权限：三份文件，三种安装路径</h2>
+<p><strong>README 说「只在可信环境部署」，这句话背后的<span class="hl">权限边界有三套</span>。</strong></p>
+<p>SECURITY.md 写得很直白：read-only、workspace-write、full-access 三种模式是参数级检查，不是操作系统沙箱。要硬边界，得自己打开 <code>agent_security.sandbox</code>，且只覆盖 macOS 与 Linux。</p>
+<p>config.py 里沙箱默认 false、出网默认允许；权限模式默认是 full-access，注释说明是为了让老升级不改变行为。新装的桌面与移动端首次启动会被收紧到 workspace-write。</p>
+<p>源码与 Docker 部署若没有 config.json，一轮脚本安装会显式写入 workspace-write；没有脚本的纯源码启动则落回 full-access。同一份代码，起始权限不同。</p>
+<table>
+<thead><tr><th>安装路径</th><th>起始权限模式</th><th>依据</th></tr></thead>
+<tbody>
+<tr><td>一行脚本新装</td><td>workspace-write</td><td>run.sh 写入 config.json</td></tr>
+<tr><td>桌面 / 移动端首次启动</td><td>workspace-write</td><td>config.py 的 load_config 收紧</td></tr>
+<tr><td>源码 / Docker 无配置文件</td><td>full-access</td><td>读取代码默认值</td></tr>
+<tr><td>OS 沙箱</td><td>默认关闭</td><td>agent_security.sandbox=false</td></tr>
+</tbody>
+</table>
+<p>Web 控制台默认监听 9899 端口，<code>web_password</code> 为空就是无认证访问；README 只在服务器部署段落提醒要自己设密码。OpenAI 兼容的外部 API 默认关闭。</p>
+<p>记忆落在 <code>~/cow/MEMORY.md</code> 等纯文本里，每次对话都会注入系统提示，目标约 30 条；夜间蒸馏默认开启，23:55 跑一次 LLM 整理，不想多付这笔调用需要手动关。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先把默认值写死在本机</h2>
+<p><strong>别从 README 判断开关，<span class="hl">先看本机 config.json 实际写了什么</span>。</strong></p>
+<p>安装后先确认四个键：自进化、权限模式、沙箱、控制台密码。它们决定的是能不能执行、会不会改技能文件、别人能不能访问，比模型选型更靠前。</p>
+<table>
+<thead><tr><th>检查项</th><th>配置文件里的键</th><th>建议</th></tr></thead>
+<tbody>
+<tr><td>夜间复盘</td><td>self_evolution_enabled</td><td>明确写 true 或 false，不留空</td></tr>
+<tr><td>权限起点</td><td>agent_permission_mode</td><td>先 workspace-write，再按需放宽</td></tr>
+<tr><td>命令硬边界</td><td>agent_security.sandbox</td><td>macOS / Linux 打开</td></tr>
+<tr><td>控制台访问</td><td>web_password</td><td>对外网部署必须设置</td></tr>
+<tr><td>夜间蒸馏</td><td>deep_dream_enabled</td><td>按 LLM 调用成本决定</td></tr>
+</tbody>
+</table>
+<p>改完不用重启：进化与安全的配置都在调用时读取。手工整理记忆可以在对话里执行 <code>/memory dream 30</code>，把最近 30 天的日记蒸馏一次，默认取 3 天。</p>
+<ul>
+<li>技能：<code>/skill list</code> 看本机装了什么；仓库自带 3 个内置技能，其余来自外部 Skill Hub。</li>
+<li>渠道：README 表格列 12 个，代码里的 channel 实现有 13 个，多出来的是终端渠道。</li>
+<li>模型：README 列 14 个提供方，网页控制台可分别路由对话、视觉、图像、语音与嵌入。</li>
+</ul>
+<p>复盘结果按日期写在工作区的 memory/evolution 目录，配合备份做回滚；不认同改动时，直接在对话里要求撤销。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：开源的是代码，不是默认设置</h2>
+<p><strong>它的门槛不在功能多少，而在<span class="hl">你得先弄清自己装的是哪一套默认</span>。</strong></p>
+<p>仓库体量不小：2,600 个文件 24.3 MB，其中 tests 占 895 个、docs 占 379 个。5,640 次提交、211 名贡献者里，作者本人 3,319 次，占 60.5%。</p>
+<p>87 个 release 从 1.0.0（2023-02-11）排到 2.3.0（2026-11-26）。星标从 chatgpt-on-wechat 时代累积，四万八千这个数字不等于新热点。</p>
+<p>README 的一行安装从厂商 CDN 拉脚本，仓库里的 run.sh 有 55 KB；Skill Hub、云控制台与 LinkAI 企业托管都是仓库外的服务。MIT 覆盖的是代码，不覆盖这些服务的可用性与数据去向。</p>
+<ul>
+<li>文档默认值写 false，代码与安装脚本写 true：读文档会低估实际行为。</li>
+<li>三种安装路径对应两种权限起点：升级与全新安装的边界不一致。</li>
+<li>沙箱与控制台密码都要自己开：默认状态迎合的是老用户的连续性。</li>
+</ul>
+<p>我的判断是：把它当成一台需要开工配置的 harness，而不是一个开箱即安全的私人助手。先固定那五个键，再谈自进化能带来什么。</p>
+<p>功能可以随使用成长，权限不会；后者只由你装完那一刻的默认值决定。</p>
+</div>
+
+<div class="info-box">
+<p><strong>数据核对</strong>：以下字段取自 GitHub API、仓库源代码与中英文文档，核对时间 2026-12-11。</p>
+<ul>
+<li>身份：48,306★ / 10,463 fork，建仓 2022-08-07、推送 12-11，MIT，Python。</li>
+<li>活跃：未结 60 = 27 issue + 33 PR；101 tag / 87 release，2.3.0 发布于 11-26。</li>
+<li>完整树：2,927 条目 / 2,600 blob / 24.3 MB，truncated=false；tests 895、docs 379。</li>
+<li>代码默认：self_evolution_enabled=True、deep_dream_enabled=True、权限 full-access、沙箱 false。</li>
+<li>安装与文档：run.sh 新装写 workspace-write 与 true；中英文文档表格写 false。</li>
+<li>边界：权限模式为参数级检查，不是 OS 沙箱；web_password 为空即无认证。</li>
+</ul>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>开源个人 Agent harness：记忆、自进化与多渠道接入。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/zhayujie/CowAgent" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/zhayujie/CowAgent" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">CowAgent</span>
+        <span class="pd">repo · 个人 Agent harness / 48,306 星</span>
+      </a>
+      <a class="plat-card" href="https://docs.cowagent.ai/memory/self-evolution" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">自进化文档</span>
+        <span class="pd">docs · 触发条件与配置默认值</span>
+      </a>
+      <a class="plat-card" href="https://github.com/zhayujie/CowAgent/blob/master/SECURITY.md" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">SECURITY.md</span>
+        <span class="pd">repo · 权限模式的边界说明</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E9%BB%98%E8%AE%A4%E9%85%8D%E7%BD%AE">#默认配置</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">事实核对：GitHub API、仓库代码与中英文文档，2026-12-11。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

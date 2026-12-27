@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7.5 万星、2 小时 3 块钱：默认参数先把账翻倍 · EXPECTOPATRONUS</title>
+    <meta name="description" content="jingyaogong/minimind 用 64M 参数讲完从 0 训 LLM：预训练 1.21 小时、SFT 1.10 小时，合计 2.31 小时约 3.0 元。但两个脚本默认 epochs=2，8GB 卡上还会静默塌到 1,800 tokens/s。75,899 星，22 个 Python 文件。" />
+    <meta name="keywords" content="GitHub, 开源, 大模型, 训练, 教程" />
+    <meta property="og:title" content="7.5 万星、2 小时 3 块钱：默认参数先把账翻倍" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="jingyaogong/minimind 用 64M 参数讲完从 0 训 LLM：预训练 1.21 小时、SFT 1.10 小时，合计 2.31 小时约 3.0 元。但两个脚本默认 epochs=2，8GB 卡上还会静默塌到 1,800 tokens/s。75,899 星，22 个 Python 文件。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-jingyaogong-minimind/gh-jingyaogong-minimind.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-jingyaogong-minimind/gh-jingyaogong-minimind.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-jingyaogong-minimind/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"7.5 万星、2 小时 3 块钱：默认参数先把账翻倍","description":"jingyaogong/minimind 用 64M 参数讲完从 0 训 LLM：预训练 1.21 小时、SFT 1.10 小时，合计 2.31 小时约 3.0 元。但两个脚本默认 epochs=2，8GB 卡上还会静默塌到 1,800 tokens/s。75,899 星，22 个 Python 文件。","image":"https://expectopatronus00.github.io/post/gh-jingyaogong-minimind/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-jingyaogong-minimind/gh-jingyaogong-minimind.html"},"datePublished":"2026-12-07","dateModified":"2026-12-07"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · LLM FROM SCRATCH</div>
+      <h1>7.5 万星、2 小时 3 块钱：默认参数先把账翻倍</h1>
+      <p>75,899 星的 minimind 把「从 0 训一个 LLM」压到 64M 参数、2.31 小时、3.0 元。但「2 小时」在脚注里指 SFT 单阶段，表里 SFT 是 1.10 小时，两个脚本还默认跑 2 个 epoch。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-07</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI技术</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="7.5 万星、2 小时 3 块钱：默认参数先把账翻倍 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>75,899 星的项目，README 第一屏写的是「3 块钱、2 小时」。</strong></p>
+<p>jingyaogong/minimind 建库于 2024-07-27，Python 写，Apache-2.0，12-07 复核为 75,899 星、10,046 fork、332 个 watcher，最近一次推送 11-26。</p>
+<p>它要做的事在 description 里就说完了：两小时从 0 训出你的 64M 大模型。不是拿现成模型微调，是从分词器、预训练、SFT 一路写到强化学习，全部自己实现。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>75,899 / 10,046</td><td>仓库接口，12-07</td></tr>
+<tr><td>创建 / 推送</td><td>2024-07-27 / 2026-11-26</td><td>仓库接口</td></tr>
+<tr><td>许可 / 语言</td><td>Apache-2.0 / Python</td><td>LICENSE</td></tr>
+<tr><td>未结</td><td>79（33 issue + 46 PR）</td><td>search/issues 拆分</td></tr>
+<tr><td>Release</td><td>2 条，均 0 资产</td><td>releases 列表</td></tr>
+<tr><td>仓库体积</td><td>39,574 KB</td><td>接口 size 字段</td></tr>
+</tbody>
+</table>
+<p>仓库很轻。完整 git 树 54 个条目、接口返回未截断，其中 22 个是 Python 文件，剩下大半是 README 的配图：images 目录 18 张，共 11 MB。</p>
+<p>README.md 139,169 字节，英文版 153,913 字节，比很多项目的全部源码都长。中文版里塞了 11 张表、21 个折叠块，还有一整节训练开销估算。<span class="hl">它的重量在文档，不在代码</span>。</p>
+<p>GitHub Releases 只有 2 条：v2 发布于 2025-10-21，正文只有一个 readthedocs 链接，0 个资产；minimind-v1 发布于 2024-09-02，同样 0 资产。权重都在 ModelScope 与 HuggingFace。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它把「训一个 LLM」拆成 22 个能一次读完的 Python 文件。</strong></p>
+<p>模型不走 transformers 的现成实现。model/model_minimind.py 19,146 字节，Pre-Norm 加 RMSNorm、SwiGLU 激活、RoPE 位置编码并支持 YaRN 外推，8 层、d_model 768、8 个 q_heads 配 4 个 kv_heads。</p>
+<table>
+<thead><tr><th>版本</th><th>参数</th><th>层数 / 维度</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>minimind-3</td><td>64M</td><td>8 / 768</td><td>Dense，主线</td></tr>
+<tr><td>minimind-3-moe</td><td>198M-A64M</td><td>8 / 768</td><td>4 experts / top-1</td></tr>
+<tr><td>minimind2</td><td>104M</td><td>16 / 768</td><td>历史版本</td></tr>
+<tr><td>minimind2-small</td><td>26M</td><td>8 / 512</td><td>历史版本</td></tr>
+</tbody>
+</table>
+<p>词表只有 6,400。README 拿 Yi 的 64,000、Qwen2 的 151,643 做对照，理由是词表小能压住 embedding 与输出层的参数占比——对 64M 的模型，这两层占比一高，中间层就没地方放了。</p>
+<p>词表小还有个副作用：中文大约 1.5 到 1.7 个字符一个 token，英文 4 到 5 个。README 的 max_seq_len 指的是 token 数而非字符数，所以 768 与 340 这两个默认值差的不是两倍算力。</p>
+<p>训练脚本 9 个，全在 trainer/ 下，一个阶段一个文件：</p>
+<ol>
+<li>train_pretrain.py，预训练，next token prediction</li>
+<li>train_full_sft.py，全参监督微调，tool call 已混进数据</li>
+<li>train_distillation.py，白盒知识蒸馏</li>
+<li>train_lora.py，从 0 实现的 LoRA</li>
+<li>train_dpo.py，偏好对齐</li>
+<li>train_ppo.py / train_grpo.py，两种策略梯度</li>
+<li>train_agent.py，多轮 Tool-Use 的 Agentic RL</li>
+<li>train_tokenizer.py，BPE 加 ByteLevel 词表</li>
+</ol>
+<p>阶段顺序是 pretrain → SFT → RLAIF 或 Agentic RL。MoE 版用 4 experts、top-1 路由，去掉了 shared expert，README 自己说这个配置比同尺寸 dense 慢约 50%，因为 token 要先按专家分桶再分别 forward。</p>
+<p>它连 RL 都做了统一视角：DPO、PPO、GRPO、CISPO 被写成同一目标函数下三个组件（策略项、优势项、KL 正则）的不同实例化，一张表四行就讲完了。<span class="hl">这部分是教材写法，不是工程写法</span>。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>「2 小时 3 块钱」是一个精确到配置的账，不是一个通用承诺。</strong></p>
+<p>仓库自己给了估算表，单位是小时与人民币，租卡单价按 3090 的 1.3 元/时算，并注明「实际价格可自行参考」。</p>
+<table>
+<thead><tr><th>模型</th><th>预训练</th><th>SFT</th><th>Toolcall</th><th>RLAIF</th></tr></thead>
+<tbody>
+<tr><td>minimind-3（64M）</td><td>1.21h / 1.57 元</td><td>1.10h / 1.43 元</td><td>0.90h / 1.17 元</td><td>1.10h / 1.43 元</td></tr>
+<tr><td>minimind-3-moe</td><td>1.69h / 2.20 元</td><td>1.54h / 2.00 元</td><td>1.26h / 1.64 元</td><td>1.54h / 2.00 元</td></tr>
+</tbody>
+</table>
+<p>表下的总结写得很清楚：pretrain_t2t_mini 加 sft_t2t_mini，单卡 3090 跑 1 epoch 约 2.31 小时、约 3.0 元，得到一个叫 minimind-3 Zero 的对话模型；MoE 版是 3.23 小时、4.2 元。</p>
+<p>但首页那句「2 小时 3 块钱」和这张表对不上。README 第 42 行的脚注把「2 小时」定义成 SFT 单阶段跑完 1 epoch 的实测耗时——而表里 SFT 1 epoch 是 1.10 小时。</p>
+<p>更实际的一处在脚本默认值。train_pretrain.py 的 <code>--epochs</code> 默认 2、<code>--max_seq_len</code> 默认 340；train_full_sft.py 的 <code>--epochs</code> 也默认 2。照默认跑，两阶段是 2.42 加 2.20，合计 4.62 小时，按 1.3 元/时是 6.0 元。</p>
+<p>单价本身是个假设。1.3 元/时是作者写死的参数，换成 2 元/时，同一个 2.31 小时就是 4.62 元。<span class="hl">成本数字里唯一的实测项是小时数，其余都是乘出来的</span>。</p>
+<p>issue #966 在 11-28 把这件事量了一遍。报告者在 3060 Ti 8GB 上跑 pretrain_t2t_mini，数据 1,270,238 条、1.24GB，与 README 一致；batch 32 配 seq 768 时每步 13.5 秒，只有约 1,800 tokens/s。</p>
+<p>那个配置下显存顶到 7,959 MiB，单 epoch 外推 148 小时，而且不报 OOM——GPU 占用 100%，功率却很低，是静默塌陷。换 batch 16 配 seq 768，每步 0.35 秒、约 35,400 tokens/s，单 epoch 降到 7.7 小时。</p>
+<p>按脚本默认的 seq 340，约 35,000 tokens/s、单 epoch 3.4 小时，默认两个 epoch 就是 6.9 小时。同一条命令，快慢差 20 倍，全程没有任何报错。</p>
+<p>数据也不止 mini 那两份。主线要 pretrain_t2t 10GB 加 sft_t2t 14GB，全量加起来约 27GB。</p>
+<table>
+<thead><tr><th>文件</th><th>体积</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>pretrain_t2t_mini</td><td>1.2 GB</td><td>快速复现（推荐 seq 768）</td></tr>
+<tr><td>pretrain_t2t</td><td>10 GB</td><td>主线完整预训练（seq 380）</td></tr>
+<tr><td>sft_t2t_mini</td><td>1.6 GB</td><td>训 Zero 对话模型</td></tr>
+<tr><td>sft_t2t</td><td>14 GB</td><td>主线完整 SFT</td></tr>
+<tr><td>agent_rl / agent_rl_math</td><td>86 / 18 MB</td><td>Agentic RL</td></tr>
+<tr><td>dpo / rlaif</td><td>53 / 24 MB</td><td>偏好与 RLAIF</td></tr>
+</tbody>
+</table>
+<p>评估这一节意外地诚实。README 把 minimind-3、minimind-3-moe、baby-llama2-chinese、chatlm-mini-chinese 的回答原样贴出，交给 GPT-5.4 Thinking 按准确性 30、完整性 30、逻辑性 20、代码 20 打分。</p>
+<p>结果：MoE 68、chatlm 62、minimind-3 61、baby-llama2 21。minimind-3 的准确性只拿到 10/30，它把长江说成「中国的官方名称」，把万有引力归给爱因斯坦。<span class="hl">这些错误是作者自己贴出来的</span>，没有藏。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>三条路，成本差两个数量级，别一上来就下 27GB。</strong></p>
+<p>最省的一条是 mini 组合：pretrain_t2t_mini 1.2GB 加 sft_t2t_mini 1.6GB，放进 dataset/ 目录，两行命令，出的是 Zero 模型 full_sft_zero_768.pth。</p>
+<table>
+<thead><tr><th>路径</th><th>数据</th><th>单卡 3090 耗时</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td>Zero 复现</td><td>1.2 + 1.6 GB</td><td>约 2.31 小时</td><td>先跑通链路</td></tr>
+<tr><td>主线复现</td><td>10 + 14 GB</td><td>未给估算</td><td>对齐 Qwen3 结构</td></tr>
+<tr><td>只用权重</td><td>不下数据</td><td>0</td><td>直接推理或评测</td></tr>
+</tbody>
+</table>
+<p>第二条是完整复现，要 10GB 加 14GB 的主线数据。README 建议主线用 max_seq_len 380 而不是 mini 的 768——序列越长越吃显存，8GB 卡上就是前面那个 148 小时。</p>
+<p>第三条只用权重。ModelScope 与 HuggingFace 上有 PyTorch 与 Transformers 两套，8 个模型从 26M 到 198M-A64M。<span class="hl">GitHub 的 Release 页里没有权重</span>，只有两条外链文档。</p>
+<p>推理侧给了 5 个脚本：chat_api.py 命令行、web_demo.py 的 Streamlit 界面、serve_openai_api.py 兼容 OpenAI 协议、eval_toolcall.py 与 eval_llm.py 做评测。</p>
+<p>依赖是 requirements.txt 里 33 个有效条目，612 字节。torch 那行被注释掉了，要自己按显卡装。作者自用配置是 8 张 3090、128GB 内存，但单卡也能跑完 mini 那一路。</p>
+<p>兼容性也铺开了：llama.cpp、vllm、ollama 都能加载转换后的权重，Llama-Factory 也能拿它当训练对象。serve_openai_api.py 起的是兼容 OpenAI 协议的服务端，可以接 FastGPT、Open-WebUI 这类现成界面。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>真正的门槛不在钱，在默认值和你以为的不一样。</strong></p>
+<p>46 个未结 PR 对 33 个未结 issue，PR 比 issue 还多。12-03 到 12-04 两天开了 5 个 [fix] 开头的 PR，全是训练链路里的静默错误。</p>
+<table>
+<thead><tr><th>PR</th><th>修什么</th><th>提交</th></tr></thead>
+<tbody>
+<tr><td>#982</td><td>保留缩进开头的助手答案训练信号</td><td>12-04</td></tr>
+<tr><td>#981</td><td>聊天 API 对齐并行工具回执</td><td>12-04</td></tr>
+<tr><td>#980</td><td>迁移断点后接续样本顺序</td><td>12-04</td></tr>
+<tr><td>#979</td><td>蒸馏在 alpha 1 时跳过教师</td><td>12-04</td></tr>
+<tr><td>#978</td><td>加载检查点时恢复 YaRN 配置</td><td>12-03</td></tr>
+</tbody>
+</table>
+<p>这批 PR 的密度说明社区在替它做代码审查，也说明主分支的细节还没收敛。#887 报告 SFTDataset 截断让长前缀样本的 labels 全变成 -100，监督信号被静默丢掉，且集中在 tool 样本上。</p>
+<p>模型那一侧停得更早。已发布模型列表里最新的 minimind-3 是 2026-04-01，而代码推到 11-26，中间 8 个月只动代码不动权重。</p>
+<p>对齐税它也自己承认了。agent 权重在 20 道数学 toolcall 题上 17/20，full_sft 只有 12/20；README 紧接着写这类权重「在事实性问题上的稳定性通常会下降一些，知识幻觉也会更明显」。</p>
+<p>10,046 个 fork 对 75,899 个星，接近 13%。这个比例在教学项目里很典型——fork 是拿来当作业模板的，不是拿来贡献的。22 个 Python 文件、没有 .github 目录、没有测试目录，也印证它不打算做成产品。</p>
+<p>所以别拿「3 块钱」当它的卖点。它真正稀缺的是那 22 个文件：分词器怎么训、RMSNorm 写在哪、GRPO 的 clip 加在哪一行，都翻得到。</p>
+<p>想要一个能用的 64M 模型，去下现成权重；想搞明白一个 LLM 是怎么被训出来的，这条链路目前是开源里最短的一条。判断就一句：它是教材，不是产品。</p>
+<div class="info-box">
+<p>数据核对（2026-12-07）：</p>
+<ul>
+<li>身份：75,899 星 / 10,046 fork / 332 watcher，建库 2024-07-27，推送 11-26，Apache-2.0。</li>
+<li>体量：树 54 条未截断，22 个 Python 文件；README 139,169 字节。</li>
+<li>开销：预训练 1.21h / 1.57 元 + SFT 1.10h / 1.43 元 = 2.31h / 3.0 元（1.3 元/时）；MoE 3.23h / 4.2 元。</li>
+<li>默认值：train_pretrain 与 train_full_sft 的 epochs 均为 2，pretrain 的 max_seq_len 为 340。</li>
+<li>未结：79 = 33 issue + 46 PR；Release 2 条，均 0 资产。</li>
+<li>自评：minimind-3 61/100，准确性 10/30（作者贴出的 GPT-5.4 评分）。</li>
+</ul>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>22 个 Python 文件，从分词器写到 GRPO，附全阶段开源数据。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/jingyaogong/minimind" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 75,899 星 / 64M 参数 / 9 个训练脚本</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E5%A4%A7%E6%A8%A1%E5%9E%8B">#大模型</a>
+      <a href="../../home/home.html?q=%E8%AE%AD%E7%BB%83">#训练</a>
+      <a href="../../home/home.html?q=%E6%95%99%E7%A8%8B">#教程</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：jingyaogong/minimind · GitHub · 代码 Apache-2.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

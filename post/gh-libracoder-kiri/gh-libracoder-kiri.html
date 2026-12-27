@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.6 万星、80 倍：Kiri 的快只写在 macOS 一格 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Kiri 用 36 天拿到 16,756 星：Rust 写的容器运行时，走 Docker Engine API，macOS 上起容器 2.55 ms 对 213 ms。但 80 倍是 10-24 单跑的一格，等资源重测是 53 倍，CLI 只有 8 倍；公开链接要 GitHub 登录，Windows 安装包还没签名。" />
+    <meta name="keywords" content="GitHub, 开源, 容器, Docker" />
+    <meta property="og:title" content="1.6 万星、80 倍：Kiri 的快只写在 macOS 一格" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Kiri 用 36 天拿到 16,756 星：Rust 写的容器运行时，走 Docker Engine API，macOS 上起容器 2.55 ms 对 213 ms。但 80 倍是 10-24 单跑的一格，等资源重测是 53 倍，CLI 只有 8 倍；公开链接要 GitHub 登录，Windows 安装包还没签名。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-libracoder-kiri/gh-libracoder-kiri.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-libracoder-kiri/gh-libracoder-kiri.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-libracoder-kiri/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.6 万星、80 倍：Kiri 的快只写在 macOS 一格","description":"Kiri 用 36 天拿到 16,756 星：Rust 写的容器运行时，走 Docker Engine API，macOS 上起容器 2.55 ms 对 213 ms。但 80 倍是 10-24 单跑的一格，等资源重测是 53 倍，CLI 只有 8 倍；公开链接要 GitHub 登录，Windows 安装包还没签名。","image":"https://expectopatronus00.github.io/post/gh-libracoder-kiri/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-libracoder-kiri/gh-libracoder-kiri.html"},"datePublished":"2026-12-08","dateModified":"2026-12-08"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 容器运行时</div>
+      <h1>1.6 万星、80 倍：Kiri 的快只写在 macOS 一格</h1>
+      <p>16,756 星、36 天、105 个未结。Kiri 把 Docker Desktop 换成 10 MB 内核加 900 KB 的 PID 1，macOS 上起容器 2.55 ms 对 213 ms。这个 80 倍只在表里的一格成立。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-08</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.6 万星、80 倍：Kiri 的快只写在 macOS 一格 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>36 天 16,756 星，Kiri 换掉的不是界面，是容器跑在哪一层。</strong></p>
+<p>libracoder/kiri 建库于 2026-11-02，Rust 写，Apache-2.0。12-08 复核：16,756 星、826 fork、45 个 watcher、105 个未结，最近一次推送 12-07。</p>
+<p>未结拆开是 69 个 issue 加 36 个 PR。对建库 36 天的项目，这个比例说明两件事：来提问题的人不少，能合进去的人不多。</p>
+<p>仓库说明只有一句：macOS、Windows、Linux 上小而快的容器，外加免费的公开链接。名字来自伊博语 ntakịrị，意思是小。</p>
+<p>它不改你的工作方式。装上之后多一个 kiri 的 Docker context，其余照旧：</p>
+<ul>
+<li><code>docker --context kiri run --rm alpine echo hello</code>，第一个容器</li>
+<li><code>kiri k8s start</code>，起单节点 k3s，约 20 秒</li>
+<li><code>kiri import</code>，从 OrbStack 或 Docker Desktop 搬镜像、卷与容器</li>
+<li><code>kiri share 3000</code>，给本机端口一个公网地址</li>
+</ul>
+<p>仓库根目录 32 项，18 个文件、14 个目录，代码分在 8 个 crate 里。第一版 v0.1.14 与建库同一天发布，等于公开当天就能装。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>16,756 / 826</td><td>仓库接口，12-08</td></tr>
+<tr><td>创建 / 推送</td><td>2026-11-02 / 2026-12-07</td><td>仓库接口</td></tr>
+<tr><td>许可 / 语言</td><td>Apache-2.0 / Rust</td><td>接口与 Cargo.toml</td></tr>
+<tr><td>未结</td><td>105（69 issue + 36 PR）</td><td>search/issues 拆分</td></tr>
+<tr><td>Releases</td><td>10 条，最新 v0.3.2（16 资产）</td><td>releases 列表</td></tr>
+<tr><td>仓库体积</td><td>23,867 KB</td><td>接口 size 字段</td></tr>
+<tr><td>语言包</td><td>41 份 JSON</td><td>语言目录</td></tr>
+</tbody>
+</table>
+<p>36 天 16,756 星，平均每天 465 星。这个速度放在 2026 年的容器赛道里不正常，得看它到底换掉了什么。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 它换掉了什么</h2>
+<p><strong>快不是优化出来的，是整条链路被<span class="hl">砍到只剩内核</span>。</strong></p>
+<p>Docker Desktop 的路径是 CLI、dockerd、containerd、runc、容器。Kiri 把中间三层换成自己的：daemon 收 API，经 vsock 交给 VM 里的 agent，agent 直接 <code>clone3</code> 进 namespace 和 cgroup。</p>
+<p>README 的架构图只有一行：CLI、Compose、buildx、窗口都走 Docker Engine API，下面是 kiri daemon，再下面是作为 PID 1 的 guest agent。没有 runc，没有 shim，也没有 dockerd。</p>
+<table>
+<thead><tr><th>项目</th><th>Kiri</th><th>参照</th></tr></thead>
+<tbody>
+<tr><td>VM 内核镜像</td><td>10 MB（自剪）</td><td>stock defconfig 32 MB</td></tr>
+<tr><td>PID 1</td><td>约 900 KB 的 Rust agent</td><td>dockerd + containerd</td></tr>
+<tr><td>每容器 shim</td><td>0 MB（不存在）</td><td>OrbStack 7.9 MB</td></tr>
+<tr><td>引擎常驻内存</td><td>9.7 MB</td><td>OrbStack 216 MB</td></tr>
+<tr><td>空闲 CPU</td><td>0.0 %</td><td>未给对照</td></tr>
+<tr><td>冷启动到 agent 就绪</td><td>112 ms</td><td>—</td></tr>
+</tbody>
+</table>
+<p>内核是自己剪的。stock defconfig 冷启动 810 ms，allnoconfig 175 ms，加 expedited RCU 140 ms，再加 virtio 复位补丁 112 ms；镜像从 32 MB 掉到 10 MB，cgroup2 挂载从 23 ms 变 0.1 ms。</p>
+<p>Linux 上干脆不进 VM。agent 跑宿主内核，装成 systemd 服务，deb 与 rpm 都带；kiri 组成员等同 root，文档直说，和 docker 组一个道理。</p>
+<p>Windows 更绕。x86-64 的 Linux 构建塞进 WSL2 发行版，kiri-win.exe 在 npipe 上开 API，再用一条 <code>wsl.exe kiri bridge</code> 带进去——WSL 的 localhost 转发会丢 half-close，<code>docker run</code> 会丢输出。</p>
+<p>兼容层做得比宣传细，几类命令都能直接用：</p>
+<ul>
+<li>容器 24 个子命令，含 run、exec、logs、commit、cp</li>
+<li>镜像 11 个，含 pull、push、save、load、search</li>
+<li>网络 6 个、卷 5 个，IPAM 与 IPv6 都认</li>
+<li>Compose 5 个：up、down、ps、logs、exec</li>
+</ul>
+<p>amd64 镜像在 Apple silicon 上走 Rosetta，<code>--platform</code> 也认。自研构建引擎 Forge 的上限写在文档里：10,000 个 stage、100,000 条指令、512 次镜像查找，一次最多 8 个 stage 并行。</p>
+<p>扫描也做在本地。<code>kiri scan</code> 用 Grype 找镜像里的 CVE，镜像不出本机；第一次扫要下约 230 MB 的库，解包 3 GB，之后复用，每个镜像保留最近 20 次结果。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键数据</h2>
+<p><strong>80 倍是 10-24 一次单跑里的一格，不是四个平台的平均值。</strong></p>
+<p>README 把 2.55 ms 对 213 ms 写成「比 Docker Desktop 快约 80 倍」。同一份 bench/results.json 里还存着 11-02 的重跑：所有引擎都限成 2 CPU 8 GB，Kiri 3.1 ms 对 163 ms。<span class="hl">80 倍只在 macOS 那一格成立</span>。</p>
+<table>
+<thead><tr><th>场景</th><th>Kiri</th><th>对手</th><th>倍数</th></tr></thead>
+<tbody>
+<tr><td>macOS，Engine API，10-24 单跑</td><td>2.55 ms</td><td>213 ms</td><td>84×</td></tr>
+<tr><td>macOS，Engine API，11-02 等资源</td><td>3.1 ms</td><td>163 ms</td><td>53×</td></tr>
+<tr><td>macOS，docker CLI</td><td>22 ms</td><td>178 ms</td><td>8×</td></tr>
+<tr><td>Linux，run --rm alpine true</td><td>188 ms</td><td>697 ms</td><td>3.7×</td></tr>
+<tr><td>Windows 11，WSL2</td><td>78 ms</td><td>491 ms</td><td>6.3×</td></tr>
+</tbody>
+</table>
+<p>表里还有一行是反的：发布端口吞吐 10.3 Gbit/s，Docker Engine 是 100.7。README 自己承认 Kiri 在用户态转发，网页够用，大流量看得出来。</p>
+<p>同一次重跑里它赢得更明显的是另外两项：拉一个已有镜像 321 ms 对 2,798 ms，并行启动每秒 88.9 个对 11.4 个。</p>
+<p>results.json 每条都带 status 字段，measured 是量过的，target 是设计预算。<code>kiri run -d</code> 6 ms、start 4 ms、resume 1 ms 三条都是 target，README 没引用，转述的人容易当成实测。</p>
+<p>真正撑住「小」的不是毫秒，是内存和睡眠：引擎常驻 9.7 MB，VM 空闲 60 秒后睡，唤醒约 150 ms，睡着的 daemon 只有 15 MB。OrbStack 那 216 MB 里，143 个 shim 就占了 1,133 MB。</p>
+<p>内核里最贵的一步也不在 Kiri：veth 删除一次 18.9 ms，Docker 在 <code>--rm</code> 返回前必须做完，这一步它没法省。</p>
+<div class="info-box">
+<p>数据核对（2026-12-08）</p>
+<ul>
+<li>仓库：libracoder/kiri，16,756 星 / 826 fork / 45 watcher，建库 11-02，推送 12-07</li>
+<li>许可：Apache-2.0；guest 内核为 Linux GPL-2.0，源码与配置在 guest/kernel</li>
+<li>版本：v0.3.2 发布于 12-07，16 个资产；GitHub Releases 共 10 条</li>
+<li>结构：根目录 32 项（18 文件 / 14 目录），8 个 crate，41 份语言包</li>
+<li>基准：2.55 / 213 ms 来自 10-24 单跑，3.1 / 163 ms 来自 11-02 等资源重跑</li>
+<li>未结：105 项，拆为 69 个 issue 与 36 个 PR</li>
+</ul>
+<p>核对时间 2026-12-08，数字取自 api.github.com 与 docs.runkiri.com。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>引擎免费，公开链接不免费：它要一个 GitHub 账号和一份套餐。</strong></p>
+<p><code>kiri share 3000</code> 给你一个 https://xxx.runkiri.cloud 地址，隧道从本机连到 edge.runkiri.com 的 443，不开路由器端口，也不在本机监听公网。</p>
+<p>分享前要登录 Kiri Cloud，账号用 GitHub 授权建。套餐决定三件事：同时几条链接、限速、每月流量；额度用完链接停到下月，部分套餐访客还会先看到一张提示页。<span class="hl">免费分享要先登录</span>。</p>
+<p>官网没有价格页，<code>/pricing</code> 直接 404，额度只能在应用里用 <code>kiri share status</code> 看。所以「免费公开链接」这句在仓库简介里成立，在预算表里不成立。</p>
+<p>三个平台的状态也不一样：</p>
+<ul>
+<li>macOS：Developer ID 签名加公证，自更新先校验 SHA-256 与签名</li>
+<li>Windows：Authenticode 还在配置，安装包目前未签名，SmartScreen 会拦</li>
+<li>Linux：deb 与 rpm，kiri-lite 只带引擎，不带 docker CLI</li>
+</ul>
+<p>Windows 那行的代价最实在。0.3.0 加了「更新必须同签名」的检查，而 Windows 包没签名，于是 0.3.0 和 0.3.1 的自动更新全部拒绝执行，用户只能手动装 0.3.2。</p>
+<p>macOS 上的自更新倒是省心：14 天没开窗，它自己下载新版本，用整窗的「先更新」界面挡住，重启前再问一次。</p>
+<p>文档首页把 Windows 标成 beta，README 的对比表却给 Windows 打了勾，只在 USB 那行写 beta。features.md 的已知问题还有一长串：</p><ul>
+<li>多架构 build 失败，一次只能装一个平台进 Kiri</li>
+<li>SMB（type=cifs）卷不支持，guest 内核里没有 CIFS 客户端</li>
+<li><code>--add-host host-gateway</code> 与 BuildKit 冲突，得手写网关地址</li>
+<li>Mac 睡眠时 USB 设备会从容器里消失，醒来再挂回去</li>
+<li>Linux 上陈旧的 fontconfig 缓存可能卡住首次开窗</li>
+</ul>
+<p>还有一条容易忽略：私有仓库配置比 Docker 严。纯 HTTP 的镜像必须同时列进 insecure，daemon.json 超过 256 KiB 直接忽略，最多读 256 个 host 与 16 个 mirror。</p>
+<p>分享本身可以加一道锁。<code>--auth</code> 在本地代理里校验 Basic Auth，转发前把 Authorization 头剥掉，密码既不发给云端也不写进日志。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>要留意的不是它现在快多少，是它以后还能不能这样。</strong></p>
+<p>CLA 第 1 条把贡献的版权许可授给 Canestack Labs，可以按 Apache-2.0「或其他许可条款」分发。今天是 Apache-2.0，明天换别的，贡献者已经授权过了。</p>
+<p>名字和 logo 明确不在许可内，fork 要改名换标。这不是刁难，但意味着<span class="hl">开源指代码，不指品牌</span>。</p>
+<p>发布也不在公开 CI。源码全在，打包由一个只放 workflow 的私有仓库跑，因为它握着 Apple 与 Windows 的签名密钥。RELEASES.md 直说构建还不能逐字节复现。</p>
+<p>文档和版本各有一次对不上：</p>
+<table>
+<thead><tr><th>说法</th><th>一处</th><th>另一处</th></tr></thead>
+<tbody>
+<tr><td>语言数</td><td>0.3.0 说明写 42</td><td>0.3.2 说明写 41，目录里 41 份</td></tr>
+<tr><td>Forge 默认</td><td>0.3.0 说明：默认接管 kiri build</td><td>features.md：off by default</td></tr>
+<tr><td>PID 1 体积</td><td>README 约 900 KB</td><td>基准页 650 KB</td></tr>
+<tr><td>版本进度</td><td>ROADMAP 写 Now: 0.3.0</td><td>已发 0.3.1、0.3.2 两个 hotfix</td></tr>
+</tbody>
+</table>
+<p>ROADMAP 说 0.3.0 会加 Tailscale 与 Cloudflare Tunnel，0.3.0 的发布说明里一个都没提。这不是大事，但说明文档是按计划写的，不是按发布写的。</p>
+<p>热度里有多少是产品力，有多少是对订阅制的不满，很难拆。对比表里 Kiri 的「商用免费」正好对着 Docker Desktop 的「大公司要付费」，这是它 36 天涨到 1.6 万星的情绪底座。</p>
+<p>判断：在 macOS 上每天起停几十次容器、又不想为大客户授权付费，它现在就是最省事的一个；要 Windows 上的稳定自更新、要多架构构建、要不登录就能分享，它还没到。</p>
+<p>105 个未结里 36 个是 PR，贡献在来，合并没跟上。这类项目通常不是死在没人用，是死在文档先于代码给出承诺。</p>
+<p>还有一个版本号上的事实：10 条 Release 全在 0.x，没有 1.0，也没有 LTS。它承诺的是每周一版，不是接口稳定。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>Rust 写的容器运行时，复用现有 docker CLI、Compose 与 buildx。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/libracoder/kiri" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/libracoder/kiri" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">Kiri</span>
+        <span class="pd">repo · 容器运行时 / 16,756 星</span>
+      </a>
+      <a class="plat-card" href="https://docs.runkiri.com/benchmarks/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">基准页</span>
+        <span class="pd">docs.runkiri.com · 四平台实测与口径</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E5%AE%B9%E5%99%A8">#容器</a>
+      <a href="../../home/home.html?q=Docker">#Docker</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：libracoder/kiri · GitHub · Apache-2.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

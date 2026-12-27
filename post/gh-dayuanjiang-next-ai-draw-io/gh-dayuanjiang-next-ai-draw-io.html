@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.7万星 next-ai-draw-io：三件套都绑在同源 · EXPECTOPATRONUS</title>
+    <meta name="description" content="DayuanJiang/next-ai-draw-io 有 37,667 星、16 个 MCP 工具，让人和 agent 共用一块 draw.io 画布。描边、Ctrl+Z 与 get_selection 都依赖同源内嵌编辑器；换外部 draw.io 或开远程反代，能力与边界一并改变。" />
+    <meta name="keywords" content="MCP, draw.io, 开源" />
+    <meta property="og:title" content="3.7万星 next-ai-draw-io：三件套都绑在同源" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="DayuanJiang/next-ai-draw-io 有 37,667 星、16 个 MCP 工具，让人和 agent 共用一块 draw.io 画布。描边、Ctrl+Z 与 get_selection 都依赖同源内嵌编辑器；换外部 draw.io 或开远程反代，能力与边界一并改变。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-dayuanjiang-next-ai-draw-io/gh-dayuanjiang-next-ai-draw-io.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-dayuanjiang-next-ai-draw-io/gh-dayuanjiang-next-ai-draw-io.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-dayuanjiang-next-ai-draw-io/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"3.7万星 next-ai-draw-io：三件套都绑在同源","description":"DayuanJiang/next-ai-draw-io 有 37,667 星、16 个 MCP 工具，让人和 agent 共用一块 draw.io 画布。描边、Ctrl+Z 与 get_selection 都依赖同源内嵌编辑器；换外部 draw.io 或开远程反代，能力与边界一并改变。","image":"https://expectopatronus00.github.io/post/gh-dayuanjiang-next-ai-draw-io/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-dayuanjiang-next-ai-draw-io/gh-dayuanjiang-next-ai-draw-io.html"},"datePublished":"2026-12-22","dateModified":"2026-12-22"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>3.7万星 next-ai-draw-io：三件套都绑在同源</h1>
+      <p>DayuanJiang/next-ai-draw-io 有 37,667 星、3,821 fork，12 月 22 日仍在推送。它用 stdio 接 agent、在 127.0.0.1 起预览页，让人和 AI 共编同一块 draw.io 画布；但描边、一步撤销与选中感知都绑在「同源」这一处。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-22</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="3.7万星 next-ai-draw-io：三件套都绑在同源 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：3.7 万星的绘图项目，把画布同时交给人和 agent</h2>
+<p><strong>12 月 22 日复核：DayuanJiang/next-ai-draw-io 有 37,667 星、3,821 fork，当天仍有推送，它把「对话画图」做成了一块人和 AI 共用的 draw.io 画布。</strong></p>
+<p>它同时提供 Web 应用、Windows/macOS/Linux 桌面端，以及一个 MCP server。README 的承诺是：一句话出图，手改照常，AI 每次改动都留一个可以对比、恢复或撤销的版本。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标</td><td>37,667</td><td>fork</td><td>3,821</td></tr>
+<tr><td>订阅</td><td>123</td><td>未结</td><td>41（24 issue + 17 PR）</td></tr>
+<tr><td>许可证</td><td>Apache-2.0</td><td>语言</td><td>TypeScript</td></tr>
+<tr><td>建仓</td><td>2025-03-23</td><td>推送</td><td>2026-12-22</td></tr>
+<tr><td>主应用</td><td>0.5.2（11-28）</td><td>MCP 包</td><td>0.4.15</td></tr>
+</tbody>
+</table>
+<p>这条 11 月 26 日进池，当时打 88 分。积压到第 26 天，实时复核星标还在 3.7 万量级、推送就是当天，热度没有衰减，按原分照写，不标 stale。</p>
+<p>真正让它区别于普通「文生图」工具的是那个 MCP server：一条命令挂进 Claude Code、Cursor、Codex、VS Code，agent 直接读仓库里的 Terraform、CDK 或 CloudFormation 文件，把架构画进浏览器里那块真实画布。</p>
+<p>画图素材也不靠模型凭空猜：内置 AWS、Azure、GCP、Kubernetes、Cisco 图标库。11 月 28 日的 v0.5.2 补上时序图、泳道图与用例图布局，并修了连线穿过图形的问题，还把 Electron 升到 45。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：stdio 接 agent，本机 HTTP 撑一块同源画布</h2>
+<p><strong><span class="hl">它卖的不是「让 AI 吐 XML」，而是让人和 AI 共用同一块画布</span>：agent 走 stdio，预览走本机 HTTP，页面轮询拿变更。</strong></p>
+<p>MCP server 启动后做两件事：通过 stdio 接 agent 的工具调用，同时在 127.0.0.1 起一个 HTTP 服务，托管预览页和随包附带的 draw.io 编辑器。浏览器打开预览，页面轮询服务端取变化。</p>
+<table>
+<thead><tr><th>组件</th><th>实现</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>传输</td><td>stdio</td><td>agent 调用 16 个 MCP 工具</td></tr>
+<tr><td>预览</td><td>127.0.0.1 · PORT 6002（占用顺延至 6020）</td><td>浏览器里的实时画布</td></tr>
+<tr><td>鉴权</td><td>进程启动生成 16 字节随机 token，走 X-Drawio-Token 头</td><td>每个 /api 请求校验</td></tr>
+<tr><td>同步</td><td>页面轮询 + postMessage</td><td>把选中、手改、撤销传回服务端</td></tr>
+<tr><td>同源</td><td>随包附带 draw.io 编辑器</td><td>描边、Ctrl+Z、get_selection 的前提</td></tr>
+</tbody>
+</table>
+<p>这套结构解释了 README 对比 draw.io 官方 MCP 时列的五条差异：选中两个图形说「把这两个变红」，AI 知道是哪两个；你手改完，AI 下次动笔前先读画布；改动有描边、可一步撤销，而且是边画边看。</p>
+<p>换句话说，能力不来自模型突然更聪明，来自画布状态被显式回传。服务端握着当前 XML，浏览器把选中项和手工编辑通过同源通道送回去，双方才谈得上「共编」。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键数据：16 个工具分六组，版本与存档都写在文档里</h2>
+<p><strong>源码里 registerTool 恰好调用 16 次，与 README 工具表逐一对上；本地留 20 个版本、50 份图，配置面比工具面更值得先读。</strong></p>
+<table>
+<thead><tr><th>分组</th><th>工具名</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>会话</td><td>start_session</td><td>开预览并返回画图指南</td></tr>
+<tr><td>作图</td><td>create_new_diagram、edit_diagram</td><td>从 mxCell XML 新建或按 id 增删改</td></tr>
+<tr><td>读取</td><td>get_diagram、get_selection、screenshot_diagram</td><td>读当前 XML、选中图形、截图自检</td></tr>
+<tr><td>文件</td><td>load_diagram、export_diagram</td><td>打开 .drawio，导出四种格式</td></tr>
+<tr><td>回溯</td><td>restore_version、list_saved_diagrams</td><td>恢复版本、列出历史存档</td></tr>
+<tr><td>页面与规则</td><td>get_drawing_guide、get_shape_library、list_pages、add_page、rename_page、delete_page</td><td>规则、图标库、多页管理</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>存档</strong>：每次改动写 ~/.next-ai-drawio/&lt;session-id&gt;.drawio，保留最近 20 个版本，最多留最新 50 份图。</li>
+<li><strong>自定义规则</strong>：~/.next-ai-drawio/instructions.md 追加到每次画图指南，只取前 5000 字符，改完不用重启。</li>
+<li><strong>截图自检</strong>：DRAWIO_AUTO_SCREENSHOT 设为 true 时每次创建或编辑附一张图，单次增加 2 至 10 秒。</li>
+<li><strong>导出</strong>：支持 .drawio、.png、.svg、.drawio.svg，图片留 20 px 白边，可设透明。</li>
+</ul>
+<p>代码分布也印证这是「本机图形工具」而非纯提示词包：packages/mcp-server/src 下 44 个源文件共 646,680 字节，<code>index.ts</code> 约 101.8 KB 管工具注册，<code>http-server.ts</code> 约 57.5 KB 管预览与鉴权。</p>
+<table>
+<thead><tr><th>环境变量</th><th>默认</th><th>关键影响</th></tr></thead>
+<tbody>
+<tr><td>PORT</td><td>6002</td><td>被占顺延至 6020</td></tr>
+<tr><td>DRAWIO_DATA_DIR</td><td>~/.next-ai-drawio</td><td>设为 off 关闭保存</td></tr>
+<tr><td>DRAWIO_BASE_URL</td><td>随包 draw.io</td><td>指向外部会断掉同源三件套</td></tr>
+<tr><td>DRAWIO_PREVIEW_UI</td><td>shell</td><td>设为 classic 退回旧预览页</td></tr>
+<tr><td>BROWSER</td><td>未设</td><td>设为 none 不自动开预览</td></tr>
+</tbody>
+</table>
+<div class="info-box">
+<p><strong>数据核对：DayuanJiang/next-ai-draw-io（核对时间 2026-12-22）</strong></p>
+<ul>
+<li>仓库身份：37,667 星 / 3,821 fork / 123 订阅 / 41 未结（24 issue + 17 PR）。</li>
+<li>时间与许可：2025-03-23 建仓 / 2026-12-22 推送 / Apache-2.0 / TypeScript。</li>
+<li>版本：主应用 0.5.2（11-28 release）/ MCP 包 0.4.15 / 21 release、21 tag。</li>
+<li>代码规模：完整树 773 项 / 686 blob / 13.57 MB，329 个 .ts、123 个 .tsx。</li>
+<li>工具与模型：16 个 MCP 工具 / 25 家模型供应商 / 76 位贡献者。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：一条命令接入，三道门槛在模型侧</h2>
+<p><strong>接入只要一条命令，但能不能画出图，取决于模型有没有开工具调用，以及预览是否与编辑器同源。</strong></p>
+<table>
+<thead><tr><th>客户端</th><th>接入方式</th></tr></thead>
+<tbody>
+<tr><td>Claude Code</td><td>claude mcp add --scope user drawio -- npx @next-ai-drawio/mcp-server@latest</td></tr>
+<tr><td>Codex CLI</td><td>codex mcp add drawio -- npx @next-ai-drawio/mcp-server@latest，默认每次改图问一次</td></tr>
+<tr><td>VS Code / Cursor</td><td>在 .vscode/mcp.json 或 ~/.cursor/mcp.json 里配 stdio 与 npx 命令</td></tr>
+<tr><td>DeepSeek Harness</td><td>dsh plugin --profile web add @next-ai-drawio/dsh</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>工具调用</strong>：画图靠工具调用完成，README 提醒小模型容易产出坏图，因为任务是严格格式的长 XML。</li>
+<li><strong>参数底线</strong>：FAQ 给本地模型的门槛是 32B 参数以上，并在推理服务里开启 tool calling，否则只会思考不出图。</li>
+<li><strong>视觉能力</strong>：读截图、识手写草图需要视觉模型；FAQ 点名 Kimi K2、DeepSeek 与 Qwen 文本模型读不了图。</li>
+</ul>
+<p>Codex 的审批要额外留意：它默认每次改图都问一次，<code>codex exec</code> 没有完整访问时会报「MCP tool call requires approval」。</p>
+<p>在 <code>~/.codex/config.toml</code> 的服务器段加 <code>default_tools_approval_mode = "approve"</code> 才能免确认，也可以只给单个工具放行。</p>
+<p>选型上，只想临摹一张截图或把 PDF、代码文件转成图，用在线 Demo 或桌面端就够，设置里填自己的 API key，key 只留在浏览器。想让 agent 读仓库本身再出架构图，才需要走 MCP；Demo 自带模型有每日限额。</p>
+<p>内网部署还有个容易踩的坑：FAQ 写明 NEXT_PUBLIC_* 是构建期变量，运行时改不生效。自 v0.5.0 起 Dockerfile 默认留空 draw.io 基址，用随包副本从 /drawio/ 提供，断网也能开编辑器。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：同源给了全部优势，也划出能力与安全边界</h2>
+<p><strong><span class="hl">同源既给了它全部交互优势，也同时划出了能力边界与安全边界</span>——换掉 draw.io 来源，那三件套会一起失效。</strong></p>
+<table>
+<thead><tr><th>部署方式</th><th>描边高亮</th><th>Ctrl+Z</th><th>get_selection</th><th>代价</th></tr></thead>
+<tbody>
+<tr><td>默认同源（随包）</td><td>有</td><td>有</td><td>有</td><td>只监听 127.0.0.1</td></tr>
+<tr><td>DRAWIO_BASE_URL 指向外部</td><td>无</td><td>无，改用版本卡</td><td>无</td><td>自带副本少了组织图布局与图片代理</td></tr>
+<tr><td>DRAWIO_PREVIEW_UI=classic</td><td>无</td><td>无</td><td>无</td><td>回退到旧预览页</td></tr>
+</tbody>
+</table>
+<p>远程反代的安全口径要单独拎出来。README 在讲 <code>DRAWIO_PREVIEW_URL</code> 时直说「The hostname is not authentication」：能打开预览页的人就能取到页面内嵌的 API token 并改图，得靠网络策略或登录挡住访问。</p>
+<p>源码里 <code>API_TOKEN</code> 是进程启动时随机生成的 16 字节十六进制串，每个 /api 请求验 <code>X-Drawio-Token</code>，Host 与 Origin 白名单挡 DNS rebinding。这套闸门护的是「别的网站」，不是「拿到预览链接的人」。</p>
+<p>反代地址写得不对会直接启动失败，而不是悄悄退回本机预览；但地址本身不是认证，这一层仍要自己兜。</p>
+<p>版本分裂也是个信号：主应用 0.5.2 在 11 月 28 日发布，MCP 包还停在 0.4.15；25 家供应商看着热闹，FAQ 却专门分三节讲小模型、没开工具调用、没视觉，说明出图失败多半不在画图逻辑，而在调用方配置。</p>
+<p>把它当「人和 agent 共编一块画布」的协作工具来用，而不是「一句话生成架构图」的生成器，才算用对了地方。前提是接受默认同源部署——别为了接自管 draw.io，把描边、选中和一步撤销一起换掉。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>对话画 draw.io 的 Web/桌面应用，附 16 工具 MCP server，Apache-2.0 许可。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/DayuanJiang/next-ai-draw-io" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/DayuanJiang/next-ai-draw-io" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 37,667 星，同源画布 + 16 个 MCP 工具</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=draw.io">#draw.io</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases / tags / contributors / search 接口，及 README、packages/mcp-server/README.md、src/index.ts、src/http-server.ts、docs/en/FAQ.md、docs/en/settings.md、docs/en/claude-code.md 原文；核对时间 2026-12-22。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

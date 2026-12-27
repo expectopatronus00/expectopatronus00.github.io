@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.7万星对1.1万星：一个锁在数据库，一个密钥落在本地 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Toolbox 开箱就给 execute_sql、只读默认关；Inspector 写着确定性测试，文档却要你只运行愿意交出密钥的 server。两个官方仓库把安全边界都放在下一层文档里。" />
+    <meta name="keywords" content="MCP, 开源, 数据库" />
+    <meta property="og:title" content="1.7万星对1.1万星：一个锁在数据库，一个密钥落在本地" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Toolbox 开箱就给 execute_sql、只读默认关；Inspector 写着确定性测试，文档却要你只运行愿意交出密钥的 server。两个官方仓库把安全边界都放在下一层文档里。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-mcp-toolbox-vs-inspector/gh-mcp-toolbox-vs-inspector.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-mcp-toolbox-vs-inspector/gh-mcp-toolbox-vs-inspector.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-mcp-toolbox-vs-inspector/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.7万星对1.1万星：一个锁在数据库，一个密钥落在本地","description":"Toolbox 开箱就给 execute_sql、只读默认关；Inspector 写着确定性测试，文档却要你只运行愿意交出密钥的 server。两个官方仓库把安全边界都放在下一层文档里。","image":"https://expectopatronus00.github.io/post/gh-mcp-toolbox-vs-inspector/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-mcp-toolbox-vs-inspector/gh-mcp-toolbox-vs-inspector.html"},"datePublished":"2026-12-19","dateModified":"2026-12-19"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · MCP INFRA</div>
+      <h1>1.7万星对1.1万星：一个锁在数据库，一个密钥落在本地</h1>
+      <p>MCP Toolbox 17,302 星，MCP Inspector 11,523 星，都是官方阵营的 MCP 基础设施。前者的预置清单第一个就是 execute_sql，只读开关默认关；后者仓库描述写着「确定性测试」，安全文档却说只运行你愿意交出密钥的 server。两家的边界，都不在标题里。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-19</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 4 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.7万星对1.1万星：一个锁在数据库，一个密钥落在本地 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：1.7 万星和 1.1 万星，两块官方 MCP 基础设施</h2>
+<p><strong>12 月 19 日复核：两仓都还在涨、还在推，同批入池的 mcp-infra 族这次一起看。</strong></p>
+<p>googleapis/mcp-toolbox 有 17,302 星、1,864 fork，2024 年 6 月 7 日建仓，12 月 19 日仍有推送，许可证 Apache-2.0。modelcontextprotocol/inspector 有 11,523 星、1,619 fork，2024 年 10 月 3 日建仓，12 月 18 日推送。</p>
+<p>Toolbox 把用户直接接到企业数据库：Gemini CLI、Claude Code、Codex 配一行 MCP 就能查。Inspector 是检查 MCP server 的开发工具，一个包里给 Web、CLI、TUI 和实验性的 mcpdo 四种入口。</p>
+<p>两者都出自官方组织，都用 <code>npx</code> 一行启动，README 也都先讲「跑起来」。但真正决定风险的开关，写在下一层文档里。</p>
+<ul>
+<li><strong>Toolbox</strong>：建仓早 4 个月，Go 写成，仓库 size 字段 1,509,310 KB。</li>
+<li><strong>Inspector</strong>：TypeScript 写成，size 字段 43,807 KB，许可证字段返回 NOASSERTION。</li>
+<li><strong>热度</strong>：11 月 26 日入池时的 91 / 90 分今天仍成立，没有掉进 stale。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：一个锁到数据库内核，一个把结论压成退出码</h2>
+<p><strong>Toolbox 的只读是三层锁，Inspector 的确定性是自己的门禁，不是对被测 server 的判决。</strong></p>
+<p>Toolbox 把用途劈成两半：build-time 用预置通用工具探索数据，run-time 用自定义工具给生产 agent。前者讲开箱，后者才讲「highly secure」。</p>
+<p>只读文档先否掉两种常见做法。提示词说「只跑 SELECT」挡不住注入；判断语句是否以 SELECT 开头也挡不住 CTE，文档举的例子是 <code>WITH d AS (DELETE … RETURNING *) SELECT * FROM d;</code>。</p>
+<p>它改用三层：<span class="hl">连接建立时锁在数据库引擎</span>，写工具从目录里裁掉，余下工具统一带 <code>readOnlyHint: true</code>。写操作在 PostgreSQL 侧以 SQLSTATE 25006 失败，<code>COMMIT;</code> 也逃不出去。</p>
+<ul>
+<li><strong>第一层</strong>：DSN 启动参数 <code>cloudsql_session_read_only=locked</code> 或 <code>alloydb_session_read_only=locked</code>。</li>
+<li><strong>第二层</strong>：预置与自定义目录里的写工具被剪掉，模型根本看不到。</li>
+<li><strong>第三层</strong>：MCP 清单标注只读，客户端可以跳过人工确认。</li>
+<li><strong>自检门禁</strong>：Inspector 逐文件 ≥90% 覆盖（行、语句、函数、分支），推送前必跑 <code>npm run local:gate</code>。</li>
+</ul>
+<p>Inspector 让 CLI 每次进程只做一个请求，stdout 放结果、stderr 放诊断，结论落在退出码上；connect、list、call、assert 四步直接进 CI。仓库描述写的是「Deterministic testing tools」，确定性却先用在它自己身上。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：29 个预置工具里的第一个，是 execute_sql</h2>
+<p><strong>同一份 README 里，便利的默认路径和安全的可配置路径是并排摆着的。</strong></p>
+<p>Cloud SQL PostgreSQL 的预置清单列了 29 个工具，第一个就是 <code>execute_sql</code>；权限说明写的是 SELECT、INSERT 都由数据库账号给。只读开关<span class="hl">默认是 false</span>。</p>
+<table>
+<thead><tr><th>字段</th><th>Toolbox</th><th>Inspector</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>17,302 / 1,864</td><td>11,523 / 1,619</td></tr>
+<tr><td>未结 issue / PR</td><td>201 / 272</td><td>25 / 0</td></tr>
+<tr><td>订阅者</td><td>91</td><td>70</td></tr>
+<tr><td>建仓 / 推送</td><td>2024-06-07 / 12-19</td><td>2024-10-03 / 12-18</td></tr>
+<tr><td>release / tag</td><td>61 / 61</td><td>86 / 108</td></tr>
+<tr><td>贡献者 / 提交</td><td>186 / 2,617</td><td>134 / 5,586</td></tr>
+<tr><td>完整树</td><td>3,023 项 / 2,183 blob / 33.4 MB</td><td>2,381 项 / 2,098 blob / 26.2 MB</td></tr>
+<tr><td>最新 release</td><td>v1.21.0（12-18）</td><td>2.20.0（12-18）</td></tr>
+</tbody>
+</table>
+<p>打开只读靠环境变量，四个引擎各有一个开关。BigQuery 没有长连接，改用 REST 的 <code>dryRun: true</code> 在执行前拦掉非 SELECT 语句。</p>
+<table>
+<thead><tr><th>引擎</th><th>只读开关</th><th>执行层机制</th></tr></thead>
+<tbody>
+<tr><td>Cloud SQL PostgreSQL</td><td><code>CLOUD_SQL_POSTGRES_READONLY=true</code></td><td>DSN 锁定，引擎报 25006</td></tr>
+<tr><td>Cloud SQL MySQL</td><td><code>CLOUD_SQL_MYSQL_READONLY=true</code></td><td>驱动级只读连接属性</td></tr>
+<tr><td>AlloyDB PostgreSQL</td><td><code>ALLOYDB_POSTGRES_READONLY=true</code></td><td>DSN 锁定，引擎报 25006</td></tr>
+<tr><td>BigQuery</td><td><code>BIGQUERY_READONLY=true</code></td><td>REST 编译期 dryRun</td></tr>
+</tbody>
+</table>
+<p>Inspector 的退出码把失败分成稳定类别，这是它能进 CI 的原因。文档同时提醒：脚本里直接接 <code>jq</code>，会把 CLI 的 5 变成管道的 1，失败类别就丢了。</p>
+<ul>
+<li><strong>0</strong>：成功；<strong>3</strong>：认证失败或需要认证。</li>
+<li><strong>4</strong>：server 不可达；<strong>5</strong>：server 返回工具错误或 JSON-RPC 错误。</li>
+<li><strong>11</strong>：HTTP 429；<strong>14</strong>：stdio server 没能启动。</li>
+</ul>
+<div class="info-box">
+<p>数据核对（2026-12-19）：</p>
+<ul>
+<li>仓库：Toolbox 17,302★ / 1,864 fork / 474 未结 / 91 订阅；Inspector 11,523★ / 1,619 fork / 25 未结 / 70 订阅。</li>
+<li>体量：Toolbox 3,023 项 / 2,183 blob / 33,439,357 字节，1,124 个 .go、721 个 .md；Inspector 2,381 项 / 2,098 blob / 26,175,371 字节。</li>
+<li>文档：Toolbox 41 份预置配置说明、775 个 docs blob；预置 PostgreSQL 29 个工具，只读默认 false。</li>
+<li>机制：三层只读；SQLSTATE 25006；Inspector 逐文件 ≥90% 覆盖、退出码 0/3/4/5/11/14。</li>
+<li>密钥：无钥匙串时落到 <code>~/.mcp-inspector/secrets.json</code>，不设密钥则明文，权限 0600。</li>
+</ul>
+<p>核对时间：2026-12-19。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：防写库选 Toolbox，验升级选 Inspector</h2>
+<p><strong>怕 agent 写坏数据就先关写权限，怕 server 升级后坏掉就把探针钉死版本。</strong></p>
+<p>Toolbox 最快一行是 <code>npx -y @toolbox-sdk/server --prebuilt=postgres --stdio</code>；README 自己说这条路径「optimized for convenience rather than performance」，生产请用二进制或容器。</p>
+<p>要走安全那条路，就得写 tools.yaml：source 上加 <code>readOnly: true</code>，工具里写带 <code>$1</code> 占位符的固定语句。它还有 <code>skills-generate</code>，能把一个 toolset 转成 Agent Skill 发出去。</p>
+<p>Inspector 进 CI 要用 <code>npx --yes @modelcontextprotocol/inspector@2.5.0 --cli</code> 钉版本，并把 <code>MCP_STORAGE_DIR</code> 指到临时目录；不加 <code>--stored-auth-only</code>，交互式 OAuth 会等最多 15 分钟。</p>
+<p>密钥默认进系统钥匙串；Linux 无 Secret Service、无 D-Bus 的 SSH、Termux 与挂卷容器会退回文件，加密得设 <code>MCP_INSPECTOR_SECRET_KEY_FILE</code>，文档建议用随机口令。</p>
+<table>
+<thead><tr><th>场景</th><th>选谁</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>让 agent 查生产库</td><td>Toolbox + 自定义 tools.yaml</td><td>固定语句、参数化、只读锁在引擎</td></tr>
+<tr><td>只做临时数据探索</td><td>Toolbox 预置工具</td><td>一行 npx，但默认可写，别接生产账号</td></tr>
+<tr><td>每次提交验 server</td><td>Inspector CLI</td><td>钉版本 + 隔离存储，退出码分类型</td></tr>
+<tr><td>要看 MCP App 渲染</td><td>Inspector Web</td><td>CLI 的 smoke 不覆盖渲染与流式</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：官方背书换不来默认安全</h2>
+<p><strong>两家的标题都给了承诺，前提却写在文档深处。</strong> Toolbox 说自定义工具 highly secure，多数人先碰到的是 execute_sql 开箱、READONLY 关着；安装示例写 1.21.0，容器示例还留着 0.24.0。仓库 2,183 个 blob 里 775 个在 docs 下。</p>
+<p>Inspector 的反证更直接。smoke 文档开头就写 <span class="hl">「deliberately not a conformance suite」</span>：UI 渲染、流式与会话方法不覆盖；<code>--stored-auth-only</code> 对不挑战的 server 是空操作，绿灯不代表凭据配好了。</p>
+<p>文档还写「Only run servers you would trust with these secrets」——被测 server 与你同用户运行，能直接读那个 secrets 文件；示例钉的 2.5.0 也落后于 12 月 18 日发布的 2.20.0。</p>
+<p>判断落在这里：把它们当零件，别当保证。Toolbox 卖的是接入与连接池，边界要自己写进 tools.yaml 并打开只读；Inspector 卖的是可编程探针，不是被测 server 的安全背书。先问清谁持有密钥、谁拥有数据库账号。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>一个负责把 agent 接进数据库，一个负责把 MCP server 的检查变成可断言的命令</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/googleapis/mcp-toolbox" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/googleapis/mcp-toolbox" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">googleapis/mcp-toolbox · 数据库 MCP server</span>
+      </a>
+      <a class="plat-card" href="https://github.com/modelcontextprotocol/inspector" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">modelcontextprotocol/inspector · MCP server 检查工具</span>
+      </a>
+      <a class="plat-card" href="https://mcp-toolbox.dev/documentation/introduction/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官网</span>
+        <span class="pd">MCP Toolbox 文档 · 预置工具与只读配置</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E6%95%B0%E6%8D%AE%E5%BA%93">#数据库</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">© 2025 · 本文为转载整理，原视频来自抖音 @小龙（约 2026-10-21 发布，2459 赞）。原榜星标数据无法逐一与 GitHub 对账，本文已按「干什么、用在哪」重组并标注以仓库实时数据为准。本站仅做学习归档，不做商用。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

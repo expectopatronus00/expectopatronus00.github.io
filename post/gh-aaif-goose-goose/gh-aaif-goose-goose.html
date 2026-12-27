@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5.8万星 Goose 交给 AAIF：换模型自由，权限不外包 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Goose 由 Block 创立、现由 Linux 基金会旗下 AAIF 托管，58,241 星、Apache-2.0。一仓交付 alpha 组件库 oi-kit 与成品 agent，85+ 服务商有不同分母，57 条 MCP 目录正在退役，本机权限仍得自己划边界。" />
+    <meta name="keywords" content="Agent, Rust, MCP, 开源" />
+    <meta property="og:title" content="5.8万星 Goose 交给 AAIF：换模型自由，权限不外包" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Goose 由 Block 创立、现由 Linux 基金会旗下 AAIF 托管，58,241 星、Apache-2.0。一仓交付 alpha 组件库 oi-kit 与成品 agent，85+ 服务商有不同分母，57 条 MCP 目录正在退役，本机权限仍得自己划边界。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-aaif-goose-goose/gh-aaif-goose-goose.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-aaif-goose-goose/gh-aaif-goose-goose.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-aaif-goose-goose/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"5.8万星 Goose 交给 AAIF：换模型自由，权限不外包","description":"Goose 由 Block 创立、现由 Linux 基金会旗下 AAIF 托管，58,241 星、Apache-2.0。一仓交付 alpha 组件库 oi-kit 与成品 agent，85+ 服务商有不同分母，57 条 MCP 目录正在退役，本机权限仍得自己划边界。","image":"https://expectopatronus00.github.io/post/gh-aaif-goose-goose/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-aaif-goose-goose/gh-aaif-goose-goose.html"},"datePublished":"2026-12-26","dateModified":"2026-12-26"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · AGENT RUNTIME</div>
+      <h1>5.8万星 Goose 交给 AAIF：换模型自由，权限不外包</h1>
+      <p>12 月 26 日复核，aaif-goose/goose 有 58,241 星、6,842 fork、683 个未结。它已从 Block 交到 Linux 基金会旗下 AAIF，SECURITY.md 却仍把本机执行与提示注入列为固有风险。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-26</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="5.8万星 Goose 交给 AAIF：换模型自由，权限不外包 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：5.8 万星 Goose 已从 Block 交到 AAIF</h2>
+<p><strong>12 月 26 日复核：aaif-goose/goose 有 58,241 星、6,842 fork、683 个未结，v1.64.0 停在 12 月 17 日，积压 29 天后热度没有衰减。</strong></p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>58,241 / 6,842</td><td>订阅 / 未结</td><td>277 / 683（477 issue + 206 PR）</td></tr>
+<tr><td>建仓 / 推送</td><td>2024-08-23 / 2026-12-25</td><td>许可 / 主语言</td><td>Apache-2.0 / Rust</td></tr>
+<tr><td>最新 release</td><td>v1.64.0（12-17、44 资产）</td><td>工作区版本</td><td>Cargo.toml 1.65.0，Rust 1.95.0</td></tr>
+<tr><td>完整 git 树</td><td>3,205 项、truncated=false</td><td>根目录</td><td>50 项（16 目录 + 34 文件）</td></tr>
+</tbody>
+</table>
+<p>README 现在的标题是「Open Intelligence Kit (oi-kit) and goose」，第二行就写明 goose 属于 Linux 基金会旗下的 Agentic AI Foundation（AAIF）。</p>
+<p>GOVERNANCE.md 把这段交接说得更具体：项目由 Block 创立，如今由 AAIF 托管，并设立为 Series of LF Projects, LLC，适用 LF Projects 的通用政策与商标规范。</p>
+<p>治理文本因此带上了基金会味道：代码与规格贡献统一走 <code>Apache-2.0</code>，文档（不含规格）走 <code>CC BY 4.0</code>。治理变更除核心维护者多数通过外，还须经 LF Projects, LLC 批准。</p>
+<p>MAINTAINERS.md 列出 6 位核心维护者、5 位维护者和 1 位荣誉退休。GOVERNANCE.md 规定核心维护者保持 3 至 7 人，僵局由创始人 Bradley Axen 裁决。</p>
+<p>但交接还没抹平所有痕迹。SECURITY.md 的安全升级邮箱仍是 open-source-governance@block.xyz，Cargo.toml 的 authors 署名 AAIF、邮箱域名同样指向 block.xyz。管的是基金会的规矩，留的是 Block 的门牌。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 它规定了什么：一仓两套交付，oi-kit 才是可复用底座</h2>
+<p><strong><span class="hl">README 把仓库拆成两层：oi-kit 是 alpha 的组件库，goose 是用它拼成的成品 agent；对外承诺可复用的，主要是前者的发布集。</span></strong></p>
+<table>
+<thead><tr><th>层次</th><th>内容</th><th>对外口径</th></tr></thead>
+<tbody>
+<tr><td>oi-kit 组件层</td><td>8 个 oi-kit-* crate + goose-acp-types，共 9 个 release=true 包</td><td>alpha，发布到 crates.io</td></tr>
+<tr><td>goose 成品层</td><td>goose、goose-cli、goose-mcp 等 8 个 crate</td><td>无稳定公共 API</td></tr>
+<tr><td>使用入口</td><td>桌面 Electron、CLI、goose acp 子进程、goose serve（3284）</td><td>桌面也经 ACP 连后端</td></tr>
+</tbody>
+</table>
+<p>release-plz.toml 是这套划分的权威清单：9 个包标了 <code>release = true</code> 且属于 <code>version_group = "oi-kit"</code>。</p>
+<p>其中 oi-kit-local-inference 与 oi-kit-providers 的 <code>semver_check = false</code>，注释写明全特性构建会拉起 CUDA/Vulkan，发布机没有 CUDA Toolkit。</p>
+<p>AGENTS.md 说得更直接：goose 与 goose-cli 不提供稳定公共 API，pub 项属内部实现细节，可无预警变更；Python 与 Kotlin 绑定目前只覆盖模型服务商、流式输出与会话压缩，完整运行时仍只有 Rust 暴露。</p>
+<p>模型侧留了两条路：进程内直接加载受支持本地模型，不必另起 Ollama 之类的推理服务；或接远端服务。</p>
+<p>Cargo.toml 里 candle-core 为 <code>0.11</code>，llama-cpp-2 与 llama-cpp-sys-2 用 <code>=0.1.146</code> 精确钉死，注释注明其 sys crate 在补丁版本里也有破坏性改动。</p>
+<p>桌面端开箱带 5 个内置扩展：developer、computercontroller、autovisualiser、memory、tutorial。</p>
+<p>built-in-extensions.json 与 bundled-extensions.json 两份清单一致，开发者与计算机控制类默认 enabled，超时设为 300 秒。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据：85+ 服务商有几种分母，57 条目录正在退役</h2>
+<p><strong><span class="hl">同一个「扩展性」下面压着几套不同分母：README 说超过 85 家服务商，文档表列 52 行，源码 providers 目录有 65 个 .rs；MCP 服务器目录则从收贡献改成只许迁移。</span></strong></p>
+<table>
+<thead><tr><th>口径</th><th>数量</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>README 宣传</td><td>over 85 providers</td><td>README.md；v1.64.0 说明改用 models.dev 目录作单一列表</td></tr>
+<tr><td>文档表格</td><td>52 行（49 + 1 CLI + 2 ACP）</td><td>documentation/docs/getting-started/providers.md</td></tr>
+<tr><td>源码实现</td><td>65 个 .rs，含 10 个 *_def.rs</td><td>crates/goose/src/providers/</td></tr>
+<tr><td>旧 MCP 目录</td><td>57 条 legacy 数据</td><td>documentation/static/servers.json</td></tr>
+</tbody>
+</table>
+<p>这四行不该混着读。README 的 85+ 对应 v1.64.0 引入的 models.dev 目录口径（PR #14122）；文档表按「有链接的提供商行」数；源码目录则把鉴权、成本估算、工具转换等辅助模块一并算进来。真要接一家服务商，先看文档表与自定义 provider 格式，而不是拿 85 当承诺。</p>
+<p>更值得留意的是 MCP 目录的转向。AGENTS.md 明确写着：goose 正退役自家 MCP 服务器目录，改推官方 MCP Registry 与 <code>server.json</code> 格式。</p>
+<p>不再接受向 <code>documentation/static/servers.json</code> 新增第三方服务器，既有 57 条按遗留数据处理，决策见 Discussion #10830。</p>
+<p>版本也在两条线上。Cargo.toml 工作区版本已是 <code>1.65.0</code>，最新正式 Release 还是 12 月 17 日的 <code>v1.64.0</code>（44 个资产）。</p>
+<p>RELEASE.md 解释了节奏：每周二自动开版本升级 PR，合并后建 release 分支与 QA PR，打 tag 才触发发布，随后自动建下一补丁分支。</p>
+<p>完整树 3,205 项中有 2,680 个 blob，crates 占 1,070 项、documentation 占 1,067 项、ui 占 781 项；crates 下 680 个 .rs 文件，工作区声明 83 行依赖。GitHub 的 size 字段为 1,010,433 KB，大半不在那 5,753 字节的 README 里。</p>
+<div class="info-box">
+<p><strong>数据核对：aaif-goose/goose（核对时间 2026-12-26）</strong></p>
+<ul>
+<li>仓库身份：58,241 星 / 6,842 fork / 277 订阅 / 683 未结（477 issue + 206 PR）。</li>
+<li>时间与许可：2024-08-23 建仓 / 2026-12-25 推送 / Apache-2.0 / Rust；文档 CC BY 4.0。</li>
+<li>发版：v1.64.0（12-17、44 资产）；Cargo.toml 1.65.0、rust-version 1.95.0。</li>
+<li>体量：完整树 3,205 项、2,680 blob、truncated=false；16 个 workspace crate。</li>
+<li>目录：9 个 oi-kit 发布包、2 个关闭 semver_check、5 个内置扩展、57 条 legacy MCP。</li>
+<li>边界：未在本机编译或运行 goose，行为判断来自仓库文档与源码清单。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先过 Ready 看板，再决定要不要自己发行</h2>
+<p><strong><span class="hl">装起来只要一条命令，贡献代码却先要过看板：外部 PR 必须指向一个 Ready 状态的 issue，AI 审查意见也要逐条回应。</span></strong></p>
+<table>
+<thead><tr><th>场景</th><th>命令或动作</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td>装 CLI</td><td>curl -fsSL …/download_cli.sh | bash</td><td>README.md</td></tr>
+<tr><td>本地构建</td><td>source bin/activate-hermit && cargo build</td><td>AGENTS.md</td></tr>
+<tr><td>无钥匙串测试</td><td>GOOSE_DISABLE_KEYRING=1 cargo test -p goose</td><td>AGENTS.md</td></tr>
+<tr><td>接入自有应用</td><td>goose acp / goose serve（:3284/acp）</td><td>README / CUSTOM_DISTROS</td></tr>
+<tr><td>关遥测</td><td>GOOSE_DISABLE_TELEMETRY=1</td><td>CUSTOM_DISTROS.md</td></tr>
+</tbody>
+</table>
+<p>CONTRIBUTING.md 把 issue 看板分成七档：Inbox、Needs info、Accepted / design、Ready、In progress、Verification、Done。</p>
+<p>新特性或架构改动要先讨论出设计与验证方案；未对应 Ready issue 的外部 PR 会被直接关闭，自动化依赖与发版 PR、紧急安全修复和核心团队指派的工作除外。</p>
+<p>审查环节也写得很实：仓库用 codex 做 AI 代码审查，贡献者要么改代码，要么用一行说明为什么不改，否则 PR 可能被关闭；还劝人不要连续开一堆 PR，以及别拿扫描器全仓捞「生产里不会出现」的 bug。</p>
+<p>贡献者要自己写 issue，agent 可以帮忙查资料，但不能替你理解问题。</p>
+<ul>
+<li>预配置模型：改 <code>config.yaml</code>、<code>init-config.yaml</code> 或环境变量，复杂度低。</li>
+<li>接入内部工具：通过 <code>config.yaml</code> 的扩展段接 bundled MCP，或写自定义 provider JSON。</li>
+<li>白标发行：CUSTOM_DISTROS.md 允许改品牌、界面与默认行为，但须保留原许可与版权、标明修改，且不得用 Goose 商标暗示官方背书。</li>
+</ul>
+<p>自定义服务商也别急着提 PR：CONTRIBUTING.md 写明，兼容 OpenAI、Anthropic 或 Ollama 的服务，直接发一份 goose custom-provider JSON 到用户本地 <code>custom_providers</code> 目录即可，为其单独开 issue 只偶尔破例。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：换模型自由，换不掉本机权限</h2>
+<p><strong><span class="hl">5.8 万星买不到「托管即安全」：SECURITY.md 自己写明，goose 会在本机执行代码，内容里的命令甚至可能盖过你的任务。</span></strong></p>
+<p>这份警示不是套话。SECURITY.md 开头就把 developer agent 与聊天式 LLM 区分开：它能运行代码、替你操作系统；并承认「某些情况下，goose 可能跟随嵌入在内容里的命令，即使这些命令与给它的任务冲突」。提示注入被明确列为固有风险，而不是已解决的问题。</p>
+<table>
+<thead><tr><th>风险或摩擦</th><th>仓库给出的边界</th></tr></thead>
+<tbody>
+<tr><td>本机执行与提示注入</td><td>建议专用虚拟机或容器、人工确认重大动作、不给敏感信息</td></tr>
+<tr><td>扩展来源</td><td>只连审查过的 MCP；旧目录 57 条冻结，改等官方 Registry</td></tr>
+<tr><td>版本与 API 稳定</td><td>每周二升级版本；oi-kit alpha，goose 与 CLI 无稳定 API</td></tr>
+<tr><td>审核负载</td><td>683 未结里 206 个 PR；AI 审查意见需逐条回应</td></tr>
+</tbody>
+</table>
+<p>SECURITY.md 的建议一共六条：用受限权限的虚拟机或容器、逐项复核生成的代码与测试、避免喂入机密、重大变更必须人工确认、把复杂指令拆成互不牵连的小操作、只连审过的 MCP 扩展。把这几条摊开看，才知道「装好即用」背后需要多少自己的运维。</p>
+<p>基金会的接管提升了治理透明度：核心维护者 3 至 7 人、多数表决、公开公告、3 个月不活跃可退为荣誉，重大改动至少一周社区评议。但治理管的是仓库怎么改，管不了二进制在你电脑上拿到什么权限；安全升级邮箱与作者地址仍指向 block.xyz，也提醒交接尚在进行中。</p>
+<p>所以判断很清楚：如果你是愿意自己划边界的开发者，或打算用 oi-kit 拼一个预配本地模型、内部工具与自有界面的定制发行，这套架构确实给了少见的组合自由；如果想找一个「装上就替你安全干活」的办公助手，它自己的 SECURITY.md 就已经在劝退。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>可换模型的开源 extensible agent，同一仓库交付 oi-kit 组件库与 goose 桌面端、CLI 和 ACP 后端。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/aaif-goose/goose" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/aaif-goose/goose" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 58,241 星，Apache-2.0，Rust 编写的可扩展 AI agent</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=Rust">#Rust</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases/latest / contents / git tree / search/issues 接口，及 README.md、GOVERNANCE.md、SECURITY.md、AGENTS.md、MAINTAINERS.md、CONTRIBUTING.md、CUSTOM_DISTROS.md、RELEASE.md、Cargo.toml、release-plz.toml、providers.md、servers.json、built-in-extensions.json、bundled-extensions.json 原文；核对时间 2026-12-26。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

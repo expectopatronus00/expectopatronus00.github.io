@@ -97,6 +97,14 @@
   border-radius: 50%;
   background: var(--accent-rust);
 }
+/* design-tokens 给 .section-marker 设了 text-transform: uppercase（它原本只是
+   一个章节标签）。新格式里 marker 包住整节正文，大写会一路继承下去，把正文
+   的 Latin 全转成大写：browserWSEndpoint 显示成 BROWSERWSENDPOINT，MCP 工具
+   名 GOTO / LOGIN 也跟着变形。老格式的标签是中文，大写对它没有影响，所以
+   只给子元素复位，marker 自身的字距与颜色保持不变。 */
+.article-body > .section-marker > * {
+  text-transform: none;
+}
 .article-body > .section-marker:not(:first-child) {
   margin-top: 3.1rem;
   padding-top: 2.2rem;

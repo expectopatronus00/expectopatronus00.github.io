@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>968星、8版：Pi Bot沙箱不覆盖Windows · EXPECTOPATRONUS</title>
+    <meta name="description" content="Pi Bot 把编码 agent 做成可群聊的桌面团队，968 星、21 天 8 版。README 说命令在沙箱里跑、没有遥测；权限指南却写明 Windows 无命令沙箱，更新检查没有开关。" />
+    <meta name="keywords" content="GitHub, 开源, 多 Agent, 本地优先, 审批" />
+    <meta property="og:title" content="968星、8版：Pi Bot沙箱不覆盖Windows" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Pi Bot 把编码 agent 做成可群聊的桌面团队，968 星、21 天 8 版。README 说命令在沙箱里跑、没有遥测；权限指南却写明 Windows 无命令沙箱，更新检查没有开关。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-w01fb0ss-pibot/gh-w01fb0ss-pibot.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-w01fb0ss-pibot/gh-w01fb0ss-pibot.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-w01fb0ss-pibot/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"968星、8版：Pi Bot沙箱不覆盖Windows","description":"Pi Bot 把编码 agent 做成可群聊的桌面团队，968 星、21 天 8 版。README 说命令在沙箱里跑、没有遥测；权限指南却写明 Windows 无命令沙箱，更新检查没有开关。","image":"https://expectopatronus00.github.io/post/gh-w01fb0ss-pibot/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-w01fb0ss-pibot/gh-w01fb0ss-pibot.html"},"datePublished":"2026-12-13","dateModified":"2026-12-13"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>968星、8版：Pi Bot沙箱不覆盖Windows</h1>
+      <p>w01fb0ss/PiBot 建仓 21 天发出 8 个版本，12-13 有 968 星。README 说危险步骤都等你同意、命令跑在沙箱里；权限指南却写明：Windows 没有命令沙箱。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-13</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="968星、8版：Pi Bot沙箱不覆盖Windows 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：21 天 8 个版本，Pi Bot 把 agent 做成群聊团队</h2>
+<p><strong>11-24 入池的 w01fb0ss/PiBot 今天复核有 968 星、139 fork，<span class="hl">它交付的不是又一个终端助手，而是一支能在你电脑上群聊、分工并等你批准的工作团队</span>。</strong></p>
+<p>仓库 11-21 建仓，12-13 仍有推送。1,060 次提交里作者占 1,012 次；10 个未结项拆成 7 个 issue 和 3 个 PR。Apache-2.0 许可，8 个 release 从 v0.0.3 排到 v0.2.2，共 96 个资产。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork / 订阅</td><td>968 / 139 / 4</td><td>GitHub 仓库接口</td></tr>
+<tr><td>未结项</td><td>10 = 7 issue + 3 PR</td><td>检索接口拆分</td></tr>
+<tr><td>提交 / 贡献者</td><td>1,060 / 11 人</td><td>提交 Link 尾页与贡献者接口</td></tr>
+<tr><td>建仓 / 推送</td><td>2026-11-21 / 12-13</td><td>GitHub 仓库接口</td></tr>
+<tr><td>版本 / 资产</td><td>8 版 / 96 项</td><td>release 接口逐项累加</td></tr>
+<tr><td>许可证</td><td>Apache-2.0</td><td>GitHub 仓库接口</td></tr>
+<tr><td>内核 / 角色库</td><td>pi 钉在 npm；角色包验签名与 SHA-256</td><td>README / 外发连接页</td></tr>
+</tbody>
+</table>
+<p>桌面端是 Electron 应用，Android 端用 React Native 与 Expo，手机和 runner 的中继是一个 Cloudflare Worker。真正的“大脑”放在 packages/*，按 README 的说法不依赖 Electron，同一套代码可以无头运行。</p>
+<p>底层 agent 内核是 earendil-works/pi，钉在 npm 依赖上，只在 packages/agent 里使用。Pi Bot 自己负责角色、群聊、审批卡、记忆和外发策略——这才是它和终端编码 agent 的分界线。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：所有工具调用先过一张审批卡</h2>
+<p><strong>Pi Bot 的安全模型可以压成一句话：<span class="hl">每次工具调用都过 packages/policy，风险动作先出卡，审批、命令和外发都写进本地活动记录</span>。</strong></p>
+<p>权限只有 Never、Ask、Always 三档。工作目录外的读写要先问；访问网页默认允许，但首次自动登录或提交表单仍会问；以你的名义往外发东西，每次都问。每个 Bot 可以单独改。</p>
+<table>
+<thead><tr><th>权限项</th><th>默认</th><th>边界</th></tr></thead>
+<tbody>
+<tr><td>运行命令</td><td>按档位出卡</td><td>Windows 规则另算</td></tr>
+<tr><td>读写文件</td><td>工作目录外先问</td><td>写入每次确认</td></tr>
+<tr><td>访问网站</td><td>公开页面允许</td><td>首次登录 / 表单仍问</td></tr>
+<tr><td>操作电脑</td><td>每个任务先出卡</td><td>可指定应用和时长</td></tr>
+<tr><td>外部发送</td><td>每次确认</td><td>自动批准也不豁免</td></tr>
+<tr><td>自动批准模式</td><td>单话题开启</td><td>新话题默认关闭</td></tr>
+<tr><td>角色库</td><td>不主动联网</td><td>清单与包先验签名和摘要</td></tr>
+</tbody>
+</table>
+<p>审批卡先写为什么问，再列出命令、工作目录和程序。脚本按内容判定：只读脚本可以直接跑，内容变过的脚本要重新判定。聊天里的卡 10 分钟无人答就暂停任务，例行任务的卡 24 小时后自动拒绝。</p>
+<p>v0.2.2 又收紧了一处：发帖、评论、私信即使开了自动批准，也会先给你看最终稿（外文附中文），点一次“发”才发出，不会重复确认。这是它对“外发先确认”最具体的一条实现。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键数据：沙箱分层，遥测按定义划界</h2>
+<p><strong>需要打折读的不是功能，而是两个形容词：<span class="hl">“命令在沙箱里跑”和“没有遥测”在文档里都带着限定条件</span>。</strong></p>
+<p>README 顶部写“Commands run in a sandbox”。权限指南随后把平台拆开：macOS 用系统沙箱，Linux 要装 bubblewrap 与 socat，Windows 的命令直接以你的用户身份运行，没有命令沙箱。</p>
+<table>
+<thead><tr><th>平台</th><th>命令隔离</th><th>开启自动批准时</th></tr></thead>
+<tbody>
+<tr><td>macOS</td><td>系统内置沙箱</td><td>命令仍在沙箱内</td></tr>
+<tr><td>Linux</td><td>bubblewrap + socat</td><td>需先装两个依赖</td></tr>
+<tr><td>Windows</td><td>无命令沙箱</td><td>首次开启需单独同意</td></tr>
+</tbody>
+</table>
+<p>Windows 上第一次给某个话题打开自动批准，Pi Bot 会明确说明没有沙箱并征求同意；之后能在设置里 Withdraw 收回。README 首屏没有写这层区别。</p>
+<p>“No telemetry”也不是零网络。更新检查默认开启且没有开关；从 0.1.3 起，每天 UTC 首次检查会带一个固定的 <code>x-pibot-daily: 1</code> 头，服务端按版本与平台计日活。文档特意说明这不叫遥测：无账号、无随机安装标识。</p>
+<p>另一处口子写在抖音连接里：官方 CLI 默认关闭，首次使用下载固定版本并校验 SHA-256；Pi Bot 用环境变量关事件上报，但文档承认闭源二进制仍可能去连指标端点。</p>
+<div class="info-box">
+<p><strong>数据核对</strong>：GitHub API、完整 git tree、README、外发连接与权限指南、v0.2.2 发布说明，2026-12-13。</p>
+<ul>
+<li>身份：968★ / 139 fork；7 issue + 3 PR；Apache-2.0；11-21 建仓、12-13 推送。</li>
+<li>提交：1,060 次 / 11 人；作者 1,012 次，占 95.5%。</li>
+<li>发布：8 版（11-22 至 12-13）、96 资产；README「What's new」止于 v0.2.1。</li>
+<li>体量：6,640 blob / 91,893,556 字节，truncated=false；docs 占 57.6%。</li>
+<li>边界：Windows 无命令沙箱；更新检查无开关；中继与抖音连接默认关闭。</li>
+<li>口径：仓库 size 字段与 blob 累加不是同一算法，本文未混用。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先把平台差异设清楚，再谈群聊</h2>
+<p><strong>上手的关键不是建几个 Bot，而是<span class="hl">先按平台把命令隔离与外发权限分开设，再把模型换成本地或自建端点</span>。</strong></p>
+<p>安装包从 pibot.space 下载，每一个都由仓库里的 GitHub Actions 构建并附 SHA256SUMS。macOS 从 0.2.1 起 DMG 带 Developer ID 签名和公证；Windows 安装包未做代码签名，SmartScreen 会提示。</p>
+<ul>
+<li><strong>源码运行：</strong>按 <code>.nvmrc</code> 装 Node 与 pnpm 12，用 <code>PIBOT_DATA_DIR</code> 隔开数据。</li>
+<li><strong>本地验收：</strong><code>pnpm check</code> 跑类型、lint、策略矩阵与测试；<code>pnpm verify</code> 再加构建和端到端。</li>
+<li><strong>工作目录：</strong>给 Bot 指定文件夹，工作目录外的写入保持每次确认。</li>
+<li><strong>Windows：</strong>确认自动批准是否允许直接跑命令，不需要就在设置里撤回同意。</li>
+<li><strong>本地模型：</strong>Ollama 监听 <code>127.0.0.1:11434</code>；OpenRouter 可一键连接，免费账号先给免费模型。</li>
+<li><strong>远程设备：</strong>官方中继默认关闭且可自托管；断线时只留最多 60 秒、512 KB 的密文短邮箱。</li>
+</ul>
+<p>审计记录只在本机、保留 90 天；电脑操作截图可选保留 3、7 或 30 天。全局快捷键 ⌃⌥⌘. 能立刻停掉所有 Bot 的操作电脑动作并撤销当前授权。</p>
+<p>群聊的入口是先给 Bot 命名、定角色，再建一个带协调者的组：协调者出计划，成员领步骤，计划确认后才执行。v0.2.2 起互不依赖的步骤在 Windows 与 Linux 上也能并行。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：快迭代不等于安全边界收口</h2>
+<p><strong>21 天 8 版是正面信号，但<span class="hl">贡献集中度、文档时点和平台差异说明它仍在追赶自己写下的承诺</span>。</strong></p>
+<p>1,060 次提交里作者占 95.5%（1,012 次），11 位贡献者中还包含 github-actions[bot]。8 个版本和 96 个资产说明打包流水线很勤快，不能外推成独立审查充分。</p>
+<p>文档也有时点差：外发连接页开头写清单取自源码 0.0.3，而仓库已经发到 v0.2.2；README 的“What's new”同样停在 v0.2.1。今天核对到的承诺，明天可能已被版本追上。</p>
+<table>
+<thead><tr><th>质疑</th><th>仓库里的证据</th><th>该怎么读</th></tr></thead>
+<tbody>
+<tr><td>沙箱是否全覆盖</td><td>Windows 明文写“无命令沙箱”</td><td>按平台分别判断</td></tr>
+<tr><td>零遥测是否绝对</td><td>更新检查常开、每日固定请求头</td><td>是数据最小化，不是零外发</td></tr>
+<tr><td>闭源组件是否同样安静</td><td>抖音 CLI 二进制可能连指标端点</td><td>默认关闭时最稳</td></tr>
+<tr><td>文档是否跟上版本</td><td>连接清单基于 0.0.3，README 停在 v0.2.1</td><td>以当前版本发布说明为准</td></tr>
+<tr><td>日志边界</td><td>记录仅本机保存 90 天</td><td>导出不含聊天与密钥</td></tr>
+</tbody>
+</table>
+<p>最实际的限制还是 Windows：没有命令沙箱时，把 Never / Ask / Always 配好、把自动批准收回，比读 README 首屏重要。所谓“本地优先”保证数据不主动上云，不保证一次误批没有后果。</p>
+<p>所以我的判断是：把它当成一台把审批做细的本地 agent 工作台可以，尤其是 macOS 与 Linux；把它当成“无外发、全沙箱”的隔离环境不行。真正拦住 agent 的，最后还是你点过的那张卡。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把 agent 做成可群聊、可手机审批的本地桌面团队。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/w01fb0ss/PiBot" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/w01fb0ss/PiBot" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">w01fb0ss/PiBot</span>
+        <span class="pd">repo · 桌面多 agent · Apache-2.0</span>
+      </a>
+      <a class="plat-card" href="https://github.com/w01fb0ss/PiBot/blob/main/docs/guide/en/05-approvals-and-permissions.md" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">权限与审批指南</span>
+        <span class="pd">docs · 三档权限与平台沙箱边界</span>
+      </a>
+      <a class="plat-card" href="https://github.com/w01fb0ss/PiBot/blob/main/docs/privacy/en/outbound-connections.md" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">外发连接清单</span>
+        <span class="pd">docs · 默认连接、关闭方式与例外</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E5%A4%9A%20Agent">#多 Agent</a>
+      <a href="../../home/home.html?q=%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88">#本地优先</a>
+      <a href="../../home/home.html?q=%E5%AE%A1%E6%89%B9">#审批</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">事实核对：GitHub API、完整 git tree、README、外发连接与权限指南、v0.2.2 发布说明，2026-12-13。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

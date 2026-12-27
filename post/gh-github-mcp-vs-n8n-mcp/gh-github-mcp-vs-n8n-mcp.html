@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.5万星对2.3万星：一份按身份过滤，一份按操作关闸 · EXPECTOPATRONUS</title>
+    <meta name="description" content="GitHub 官方 MCP Server 有 97 个唯一工具名、23 个 toolset，默认只开 5 个；n8n-mcp 有 7 个离线工具与 22 个管理工具，18 个带破坏性标记。两家都写了过滤边界，也都承认边界之外还有口子。" />
+    <meta name="keywords" content="GitHub, 开源, MCP, Agent, n8n" />
+    <meta property="og:title" content="3.5万星对2.3万星：一份按身份过滤，一份按操作关闸" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="GitHub 官方 MCP Server 有 97 个唯一工具名、23 个 toolset，默认只开 5 个；n8n-mcp 有 7 个离线工具与 22 个管理工具，18 个带破坏性标记。两家都写了过滤边界，也都承认边界之外还有口子。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-github-mcp-vs-n8n-mcp/gh-github-mcp-vs-n8n-mcp.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-github-mcp-vs-n8n-mcp/gh-github-mcp-vs-n8n-mcp.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-github-mcp-vs-n8n-mcp/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"3.5万星对2.3万星：一份按身份过滤，一份按操作关闸","description":"GitHub 官方 MCP Server 有 97 个唯一工具名、23 个 toolset，默认只开 5 个；n8n-mcp 有 7 个离线工具与 22 个管理工具，18 个带破坏性标记。两家都写了过滤边界，也都承认边界之外还有口子。","image":"https://expectopatronus00.github.io/post/gh-github-mcp-vs-n8n-mcp/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-github-mcp-vs-n8n-mcp/gh-github-mcp-vs-n8n-mcp.html"},"datePublished":"2026-12-15","dateModified":"2026-12-15"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · MCP</div>
+      <h1>3.5万星对2.3万星：一份按身份过滤，一份按操作关闸</h1>
+      <p>12 月 15 日，GitHub 官方 MCP Server 有 35,299 星与 97 个唯一工具名，n8n-mcp 有 23,401 星与 7 个离线工具加 22 个管理工具。前者默认只开 5 个 toolset，后者要自己列禁用清单。两边都写了过滤边界，也都写明过滤不到哪里。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-15</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="3.5万星对2.3万星：一份按身份过滤，一份按操作关闸 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 一件事：两个 MCP 服务器，都在替 agent 收手</h2>
+<p><strong>GitHub 官方 MCP Server 和 n8n-mcp 都把自己定位成 agent 的手，但两只手<span class="hl">收拢的位置不一样</span>。</strong></p>
+<p>12 月 15 日复核：github/github-mcp-server 有 35,299 星、5,558 fork；czlonkowski/n8n-mcp 有 23,401 星、3,681 fork。两个仓库都是 MIT，最后推送都在 12 月 14 日。</p>
+<p>建仓时间差了三个月：前者 2025-03-04，后者 2025-06-07。最新 release 分别是 v2.3.0（11-24）和 v2.107.0（12-11），版本编号习惯说明不了能力大小。</p>
+<table>
+<thead><tr><th>字段</th><th>GitHub MCP Server</th><th>n8n-mcp</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>35,299 / 5,558</td><td>23,401 / 3,681</td></tr>
+<tr><td>建仓 / 推送</td><td>2025-03-04 / 12-14</td><td>2025-06-07 / 12-14</td></tr>
+<tr><td>release / tag</td><td>89 / 92</td><td>325 / 327</td></tr>
+<tr><td>提交 / 贡献账号</td><td>1,254 / 185</td><td>1,387 / 33</td></tr>
+</tbody>
+</table>
+<p>体量差得更明显。GitHub 的完整树是 937 项、764 个文件、7.84 MB；n8n-mcp 是 1,159 项、1,014 个文件、111.2 MB。</p>
+<p>差额几乎都在一个文件里：<code>data/nodes.db</code> 单文件 91,172,864 字节，占全仓约 82%。前者把能力写在代码里，后者把知识装进数据库。</p>
+<p>这不是谁更重的价值判断。它决定了两件事：你要限制的是<span class="hl">能调用的接口</span>，还是要限制<span class="hl">能改坏的实例</span>。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：注册时删工具，还是调用时删操作</h2>
+<p><strong>GitHub 把闸门放在工具注册阶段，n8n-mcp 把闸门放在每次调用的开关表里。</strong></p>
+<p>GitHub 的 README 自动生成的工具表有 98 行、97 个不同工具名：<code>get_label</code> 同时出现在两个分组。旁边列出 23 个 toolset，默认只开 5 个。</p>
+<ul>
+<li><strong>默认组</strong>：context、issues、pull_requests、repos、users。</li>
+<li><strong>白名单</strong>：<code>--toolsets</code> 按组开，<code>--tools</code> 单独加。</li>
+<li><strong>黑名单</strong>：<code>--exclude-tools</code> 优先级高于前两者。</li>
+<li><strong>硬开关</strong>：<code>--read-only</code> 优先级最高，写工具即便被点名也会跳过。</li>
+</ul>
+<p>n8n-mcp 反过来。7 个核心工具不需要连接 n8n，直接查自带数据库；22 个管理工具要配 <code>N8N_API_URL</code> 与 <code>N8N_API_KEY</code> 才出现。</p>
+<p>源码里这 22 个管理工具，18 个带 <code>destructiveHint</code>。README 给的是两级过滤器：<code>DISABLED_TOOLS</code> 关整个工具，<code>DISABLED_TOOL_OPERATIONS</code> 关具体动作。</p>
+<table>
+<thead><tr><th>控制对象</th><th>GitHub MCP Server</th><th>n8n-mcp</th></tr></thead>
+<tbody>
+<tr><td>工具组</td><td>23 个 toolset，默认 5 个</td><td>7 个核心 + 22 个管理</td></tr>
+<tr><td>单个工具</td><td>白名单与排除表</td><td>DISABLED_TOOLS</td></tr>
+<tr><td>工具内动作</td><td>按方法名拆成独立工具</td><td>DISABLED_TOOL_OPERATIONS</td></tr>
+<tr><td>全局写保护</td><td>--read-only 优先级最高</td><td>无单一开关</td></tr>
+</tbody>
+</table>
+<p>更细的一层在 <code>tool-policy.ts</code>：当一个多动作工具的所有破坏性动作都被关掉，它会重算 MCP 注解，把 <code>readOnlyHint</code> 改回真。</p>
+<p>这条实现比文档里的开关表更可信，因为它改的是客户端能读到的能力声明，不只是服务端的判断。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：两份说明都写了自己盖不住的地方</h2>
+<p><strong>最值得读的不是覆盖率数字，而是<span class="hl">两家各自承认的过滤边界</span>。</strong></p>
+<p>GitHub 的 lockdown 模式只处理公开仓库里没有 push 权限作者的内容。5 个工具直接报错，另 6 个把这类作者的内容从结果里剔除。</p>
+<ul>
+<li><strong>直接报错</strong>：issue_read:get、pull_request_read 的 get、get_diff、get_files、get_commits。</li>
+<li><strong>过滤内容</strong>：issue 的 get_comments、get_sub_issues，PR 的 get_comments、get_review_comments、get_reviews。</li>
+<li><strong>例外</strong>：github-actions[bot] 与 copilot 视为可信，不受 push 权限判断影响。</li>
+</ul>
+<p>文档自己写得很清楚：这是 best-effort 内容过滤，<span class="hl">不是授权边界</span>；被滤掉的内容仍可能从别的工具或同一个凭据的 API 调用里拿到。</p>
+<p>scope 过滤也分三种：经典 PAT 在启动时按 token scope 筛工具，远端 OAuth 用挑战式授权，其他 token 完全不筛。经典 PAT 探测失败时记一条警告，然后按全部工具继续。</p>
+<p>n8n-mcp 的边界写在策略代码里：环境变量最长 10 KB，最多 200 个工具名、50 条动作规则，超了截断并告警。</p>
+<p>它还区分了“看起来是读”的动作：<code>n8n_test_workflow</code> 的 <code>auto</code> 会解析成 <code>trigger</code>，<code>expose</code> 是同意开放的写操作，两者都算破坏性。</p>
+<p>凭据侧也有边界：Cloudflare Access 的 token 只发给 <code>N8N_API_URL</code> 同源请求；webhook 拆到另一个域名时不带这个 token。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：按你要关的东西选，不按星标选</h2>
+<p><strong>先回答“要不要让 agent 写”，再回答“连到哪个平台”；<span class="hl">这两个问题不能互换</span>。</strong></p>
+<table>
+<thead><tr><th>你的处境</th><th>选谁</th><th>先关什么</th></tr></thead>
+<tbody>
+<tr><td>只读仓库、查 issue</td><td>GitHub MCP Server</td><td>默认 5 组 + --read-only</td></tr>
+<tr><td>公开仓库怕被注入内容带偏</td><td>GitHub MCP Server</td><td>X-MCP-Lockdown: true</td></tr>
+<tr><td>要 agent 改 n8n 流程</td><td>n8n-mcp</td><td>先列 DISABLED_TOOL_OPERATIONS</td></tr>
+<tr><td>只查节点怎么配</td><td>n8n-mcp</td><td>不配 API key，只用 7 个核心工具</td></tr>
+</tbody>
+</table>
+<p>GitHub 这边一条命令就能收口：<code>github-mcp-server --toolsets context,issues --read-only</code>。远端模式则换成 header 或 URL 路径，行为一致。</p>
+<p>n8n-mcp 要列入的是一个个名字：<code>DISABLED_TOOLS=n8n_manage_credentials,n8n_delete_workflow</code>，再按动作补 <code>DISABLED_TOOL_OPERATIONS</code>。</p>
+<p>如果只想留读路径，README 给的例子关掉了建、改、删、自动修复、部署、测试、凭据管理等 9 个工具，另列 6 组动作。</p>
+<p>认证也要分开看：GitHub 远端 OAuth 的 token 只在内存里，PAT 优先级高于 OAuth；n8n 的 <code>N8N_API_KEY</code> 与 <code>N8N_MCP_ACCESS_TOKEN</code> 是两把不同的钥匙。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：能关掉多少，取决于你愿意列多细</h2>
+<p><strong>一个开关胜在省事，一张清单胜在精细；<span class="hl">两种都挡不住凭据本身越权</span>。</strong></p>
+<p>第一个质疑给 GitHub。<code>--read-only</code> 只筛工具，不改变你给的 token 能做什么；文档也直说 lockdown 不是授权边界。真正的权限上限仍在 OAuth App 或 PAT 那一层。</p>
+<p>第二个质疑给 n8n-mcp。配好 API key 就有 22 个管理工具，其中 18 个标了破坏性；关闭规则有 10 KB、200、50 三道上限。漏列一个虚拟动作，读路径就可能被重新打开。</p>
+<p>第三个质疑是分母。README 自报 4,104 个节点、2,352 个模板、99% 属性覆盖率，这些数字来自项目自己的 bundled database，<span class="hl">本次没有独立复算</span>，只能当自述。</p>
+<div class="info-box">
+<p>数据核对（2026-12-15）：</p>
+<ul>
+<li>仓库身份：35,299★ / 5,558 fork 与 23,401★ / 3,681 fork，均 MIT，均 12-14 推送。</li>
+<li>版本：v2.3.0（11-24）与 v2.107.0（12-11）；89/92 与 325/327 个 release/tag。</li>
+<li>体量：937 项 / 764 文件 / 7.84 MB 对 1,159 项 / 1,014 文件 / 111.2 MB；nodes.db 91.2 MB。</li>
+<li>工具：README 98 行 / 97 个唯一名 / 23 toolset；n8n 源码 7 + 22，18 个 destructiveHint。</li>
+<li>未结项：264 issue + 267 PR；n8n 为 20 + 43 = 63，与接口合计一致。</li>
+<li>边界原文：lockdown 为 best-effort 非授权边界；scope 探测失败后全量放行。</li>
+</ul>
+<p>核对时间：2026-12-15。README 自报的节点与模板数量未独立复算。</p>
+</div>
+<p>判断落在配置成本上：如果你的风险集中在“别让它写 GitHub”，一个 <code>--read-only</code> 就够；如果风险集中在“别让它改坏正在跑的流程”，就得逐条列清单，并接受清单会随版本漂移。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>两个把 agent 接进真实平台的开源 MCP Server。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">github-mcp-server</span>
+        <span class="pd">repo · MIT / 35,299 星 / 97 个工具名</span>
+      </a>
+      <a class="plat-card" href="https://github.com/czlonkowski/n8n-mcp" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">n8n-mcp</span>
+        <span class="pd">repo · MIT / 23,401 星 / 7+22 个工具</span>
+      </a>
+      <a class="plat-card" href="https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">Server Configuration Guide</span>
+        <span class="pd">docs · toolset / read-only / lockdown 的优先级</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=n8n">#n8n</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">资料来源：GitHub 仓库 github/github-mcp-server 与 czlonkowski/n8n-mcp 的 API 元数据、README、docs/server-configuration.md 与 src/mcp/tool-policy.ts（核对于 2026-12-15）。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

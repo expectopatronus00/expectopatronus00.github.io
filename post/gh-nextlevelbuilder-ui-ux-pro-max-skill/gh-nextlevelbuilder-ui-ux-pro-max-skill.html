@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>16.3万星、23个栈：设计技能数据跑在版本前面 · EXPECTOPATRONUS</title>
+    <meta name="description" content="nextlevelbuilder/ui-ux-pro-max-skill 是一套本地设计检索技能：89 行风格、141 条 UX 指南、23 份栈内数据，靠 CLI 装进 26 类助手。README 写 22 栈，版本停在 2.15.0，数据却核到 11 月。" />
+    <meta name="keywords" content="Skill, UI/UX, 开源, 设计系统" />
+    <meta property="og:title" content="16.3万星、23个栈：设计技能数据跑在版本前面" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="nextlevelbuilder/ui-ux-pro-max-skill 是一套本地设计检索技能：89 行风格、141 条 UX 指南、23 份栈内数据，靠 CLI 装进 26 类助手。README 写 22 栈，版本停在 2.15.0，数据却核到 11 月。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-nextlevelbuilder-ui-ux-pro-max-skill/gh-nextlevelbuilder-ui-ux-pro-max-skill.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-nextlevelbuilder-ui-ux-pro-max-skill/gh-nextlevelbuilder-ui-ux-pro-max-skill.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-nextlevelbuilder-ui-ux-pro-max-skill/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"16.3万星、23个栈：设计技能数据跑在版本前面","description":"nextlevelbuilder/ui-ux-pro-max-skill 是一套本地设计检索技能：89 行风格、141 条 UX 指南、23 份栈内数据，靠 CLI 装进 26 类助手。README 写 22 栈，版本停在 2.15.0，数据却核到 11 月。","image":"https://expectopatronus00.github.io/post/gh-nextlevelbuilder-ui-ux-pro-max-skill/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-nextlevelbuilder-ui-ux-pro-max-skill/gh-nextlevelbuilder-ui-ux-pro-max-skill.html"},"datePublished":"2026-12-12","dateModified":"2026-12-12"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · Agent Skill</div>
+      <h1>16.3万星、23个栈：设计技能数据跑在版本前面</h1>
+      <p>162,857 星、17,098 fork：ui-ux-pro-max-skill 把设计规则做成可本地检索的 CSV。README 说 22 个技术栈，数据里实有 23 份；版本停在 8 月的 2.15.0，源码今天仍在提交。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-12</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="16.3万星、23个栈：设计技能数据跑在版本前面 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>16.3 万星让 ui-ux-pro-max-skill 成了编码 agent 圈最常见的设计技能之一，但它交付的是数据表和检索脚本，不是一个在线服务。</strong></p>
+<p>nextlevelbuilder/ui-ux-pro-max-skill 建库于 2025-11-30。12-12 复核时是 162,857 星、17,098 fork、624 个订阅者，当天 13:07 仍有推送，许可证 MIT。</p>
+<p>README 把它定位成「给编码 agent 的设计智能」：本地数据库加 BM25 检索，Python 3 标准库即可运行，脚本不联网、不安装包。模型负责读结果和写代码。</p>
+<p>它不生成图片，也不替你改应用。README 明说搜索结果只是设计指导，不会自动重写代码；品牌、Logo、素材生成和企业级 Token 架构属于另一个付费层级。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork / 订阅</td><td>162,857 / 17,098 / 624</td><td>仓库接口，12-12</td></tr>
+<tr><td>创建 / 最近推送</td><td>2025-11-30 / 2026-12-12</td><td>仓库接口</td></tr>
+<tr><td>许可 / 未结条目</td><td>MIT / 90（52 issue + 38 PR）</td><td>接口与 search/issues</td></tr>
+<tr><td>最近 Release</td><td>v2.15.0，2026-08-13，0 资产</td><td>releases 列表</td></tr>
+<tr><td>仓库体量</td><td>git tree 930 条，其中 794 个 blob</td><td>完整 git tree</td></tr>
+</tbody>
+</table>
+<p>本次选题 11-24 入池，积压 18 天。复核星标从入池记录的 15.3 万涨到 16.3 万，推送就在今天，按 88 分保留而不标 stale。</p>
+<p>仓库根目录有 36 项，体量集中在 .claude 的 286 个文件和 cli 的 264 个文件里。它不是一张提示词卡片，而是一套要分发的目录结构。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>核心是一条五路检索流水线：产品类型、风格、配色、落地页模式、字体组合分别命中，再交给推理规则收口。</strong></p>
+<p>README 画的流程是 5 个并行搜索：194 类产品、80 个可搜索风格、194 组配色、34 个落地页模式、74 组字体搭配；之后由 BM25 排序和 JSON 条件规则过滤反面模式。</p>
+<p>数据表是唯一事实源。src/ui-ux-pro-max/data/ 下有 40 个文件，其中 23 份是 stacks/ 里的技术栈 CSV；cli/assets/data/ 是同一套数据的发货镜像。</p>
+<ul>
+<li>styles.csv：89 行风格，含 ID、别名、状态与弃用替换项</li>
+<li>products.csv：194 行产品类型，带关键词与推荐风格</li>
+<li>ux-guidelines.csv：141 行 UX 规则，分级标注严重度</li>
+<li>ui-reasoning.csv：194 行推理规则，写死决策条件与反面模式</li>
+<li>stacks/*.csv：23 份栈内指南，覆盖 React 到 PySide6/Qt</li>
+</ul>
+<p>本地数出的 CSV 行数与 catalog-summary.json 对齐：该摘要的 verifiedAt 是 2026-11-26，记录 89 行风格、141 条 UX、194 类产品、74 组字体、25 类图表、105 行图标指引。</p>
+<p>89 行风格拆成 51 active、29 supplemental、9 deprecated。前两类合计 80 个参与正常检索，弃用的 9 个只做旧名重定向，不进默认排名。</p>
+<p>194 条推理规则按 8 类行业分组，从科技、金融、医疗到电商、服务、创意、生活与新兴技术。每条规则写清推荐落地页结构、风格优先级、配色情绪、字体气质、关键动效与要避开的反面模式。</p>
+<p>文件分三份职责：src 是源数据，cli/assets 是随 npm 包发出的副本，.claude/skills 是本地开发用的安装结果。贡献流程要求改完 src 再跑 sync:assets 与 check:assets。</p>
+<p><span class="hl">装进项目的不是这套源数据，而是 CLI 按模板生成的平台文件。</span>templates/platforms/ 有 26 份 JSON，每份声明某个助手的目录结构和提示词入口。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>数字口径在本仓内部就不统一：README 写 22 个技术栈，数据表实有 23 个；版本文件写 2.15.0，源码当天仍在改。</strong></p>
+<p>catalog-summary.json 记 23 stacks、1,346 条栈内指南，skill.json 的描述仍写 22 stacks。多出来的是 pyside6-qss.csv，README 的栈清单也没列 PySide6/Qt。</p>
+<p>plugin.json 的描述反而写了 23 个栈，并把 PySide6/Qt 列进括号。同一仓库的三个入口各说各话；README 的「80 searchable」与 styles.csv 的 89 行也不冲突：89 = 80 可检索 + 9 弃用。</p>
+<table>
+<thead><tr><th>口径</th><th>README / 版本文件</th><th>数据文件实测</th></tr></thead>
+<tbody>
+<tr><td>风格</td><td>80 可搜索（51 活跃）</td><td>89 行：51 活跃 + 29 补充 + 9 弃用</td></tr>
+<tr><td>UX 指南</td><td>141</td><td>ux-guidelines.csv 141 行</td></tr>
+<tr><td>产品类型</td><td>194</td><td>products.csv 194 行</td></tr>
+<tr><td>技术栈</td><td>22（skill.json / README）</td><td>23 份栈 CSV（plugin.json 写 23）</td></tr>
+<tr><td>栈内指南</td><td>v2.15.0 说明写 1,260</td><td>catalog-summary 记 1,346</td></tr>
+<tr><td>安装目标</td><td>README 26 个平台</td><td>模板 26 份，skill.json 只列 20 个</td></tr>
+</tbody>
+</table>
+<p>v2.15.0 的发布说明写 79 个可搜索风格（50 活跃 + 29 补充）、119 条 UX 指南、192 类产品、22 个栈、1,260 条栈内指南，发布于 2026-08-13。数据文件在 11-26 又核过一轮。</p>
+<p>发版节奏和代码节奏已经分开。最近 10 次提交从 12-08 排到 12-12，包含品牌资源尺寸校验、AutoClaw 全局安装识别、设计系统模式提示等修复；README 写明 fix 会触发 patch 版本，最新 Release 仍停在 8 月 13 日，距今 121 天。</p>
+<p>v2.15.0 的发布说明还写了当时的发版门禁：153 项 Python 测试、12/12 领域冒烟、22/22 栈冒烟，另有 CLI 端到端与 gallery 构建。那份记录覆盖的是 22 个栈，新增的 PySide6/Qt 不在名单里。</p>
+<p>skill.json、plugin.json 与 cli/package.json 的 version 都是 2.15.0。三处版本一致不代表数据没动，catalog-summary 的 verifiedAt 已经是 11-26。</p>
+<div class="info-box">
+<p>数据核对（2026-12-12）</p>
+<ul>
+<li>仓库：nextlevelbuilder/ui-ux-pro-max-skill，162,857 星 / 17,098 fork / 624 订阅，建库 2025-11-30，当日推送</li>
+<li>未结：接口 90，检索拆为 52 issue + 38 PR</li>
+<li>发版：v2.15.0（08-13、0 资产），距今 121 天；三个版本文件均写 2.15.0</li>
+<li>数据：风格 89（51/29/9）、UX 141、产品 194、栈 23、栈内指南 1,346</li>
+<li>结构：平台模板 26 份，README 安装目标 26 个，skill.json 平台 20 个</li>
+<li>许可：API 与 LICENSE 均 MIT；Premium 功能在 README 另列</li>
+</ul>
+<p>来源：api.github.com、完整 git tree、CSV 本地计数、catalog-summary.json、Release notes、issue #660。核对时间 2026-12-12。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>安装入口有三条，但真正决定装到哪个目录的是 CLI 的 --ai 参数，不是技能名本身。</strong></p>
+<ul>
+<li>插件市场：<code>/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill</code></li>
+<li>GitHub CLI：<code>gh skill install nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max</code></li>
+<li>推荐 CLI：<code>npm install -g ui-ux-pro-max-cli</code> 后执行 <code>uipro init --ai claude</code></li>
+</ul>
+<p>README 列了 26 个安装目标，加上 --ai all 是 27 条命令；模板目录也是 26 份，但名字有一处错位：模板叫 agent，README 的目标叫 antigravity。skill.json 的 platforms 只列 20 个，少了 codewhale、zcode、kimi、minimax、amazonq、universal。</p>
+<p>全局安装会把文件写进各助手自己的目录：Claude Code 是 ~/.claude/skills/，Cursor 是 ~/.cursor/skills/，Copilot 是 ~/.copilot/skills/，Universal 与 Antigravity 都落到 ~/.agents/skills/。12-09 的修复还让卸载时保留用户自己的同名技能目录。</p>
+<p>Python 3 是唯一前置条件，搜索脚本只用标准库。README 特别强调 agent 不该替用户装软件，缺 Python 时应当询问而非自行安装。npm 包名是 ui-ux-pro-max-cli，旧的 uipro-cli 已被标为过期。</p>
+<p>生成设计系统可以直接调 <code>search.py --design-system</code>，另有 --density、--motion、--variance、--rtl 等参数。要给已有应用换主题，README 建议先读框架版本与现有 token，再逐组件替换硬编码值。</p>
+<p>持久化走 master 加页面覆盖：design-system/[project-slug]/ 先写通用规则，再按页面写覆盖；页面文件存在时优先于 master，不存在时才退回通用规则。</p>
+<p>故障排查章还列了几道与数据无关的墙：Claude Code 单次输出超限时先拆任务再调 token 上限；Claude.ai 上传技能包最多 200 个文件；市场安装遇到压缩包里的符号链接会失败；npm 全局安装报权限错要换安装方式。</p>
+<p>要确认数据没被改坏，跑 <code>npm --prefix cli run verify:data</code> 的离线门禁。refresh-catalogs.yml 每周一 03:17 UTC 拉官方目录，只产出 artifact，不提交、不开 PR。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>这份技能的边界写在 README 里：开源的是检索和数据，品牌资产、图库与人工审校都在外面。</strong></p>
+<p>Basic 段写明开放 80 风格、194 产品类型、配色与字体组合；Premium 段增加品牌识别、Logo、CIP、横幅、演示文稿、自定义图标、AI 素材生成与企业级 Token 架构，并提供优先支持。付费入口是 uupm.cc。</p>
+<p>数据新鲜度也有边界。Issue #660 在 12-09 列出 12 条 404，以及 4 条返回 200 但页面已失效的 Angular 文档链接，涉及 jetpack-compose、swiftui、threejs、javafx、svelte、angular 的栈 CSV 和 data-provenance.json。</p>
+<p>该 issue 已被自动流程打上 maintain:accepted 标签，仍处于 open 状态。报告者指出数据文件镜像在三处，只修一处不够；他还发现 Angular 的部分页面不在官方 sitemap 里，链接检查器会漏掉。</p>
+<p>90 个未结条目里 52 个 issue、38 个 PR。发布流程写着按 Conventional Commits 自动发版，但 8 月的 v2.15.0 之后没有新 Release；把最新 tag 当作当前数据的版本号，会低估已经发生的改动。</p>
+<p><span class="hl">16.3 万星证明的是这份设计速查表好用，不是它的每条官方链接都还活着。</span>要把它当长期项目的规范源，就把 verify:data 和链接抽检纳入自己的更新流程，而不是等 Release 告诉你变过什么。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>给编码 agent 的本地设计智能：数据表、BM25 检索与多平台安装 CLI。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 162,857 星 / MIT</span>
+      </a>
+      <a class="plat-card" href="https://uupm.cc/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官网</span>
+        <span class="pd">uupm.cc · 技能与 Premium 说明</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Skill">#Skill</a>
+      <a href="../../home/home.html?q=UI%2FUX">#UI/UX</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E8%AE%BE%E8%AE%A1%E7%B3%BB%E7%BB%9F">#设计系统</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：nextlevelbuilder/ui-ux-pro-max-skill · GitHub · MIT</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

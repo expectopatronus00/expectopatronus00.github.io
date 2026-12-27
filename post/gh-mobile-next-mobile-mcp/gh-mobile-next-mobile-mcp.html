@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.1万星Mobile MCP：第37个工具不说 · EXPECTOPATRONUS</title>
+    <meta name="description" content="mobile-next/mobile-mcp 让 agent 用一套工具驱动 iOS 与 Android 真机和模拟器。README 列 36 个工具，源码实际注册 37 个——多出的 get_more_tools 会把 agent 的目标描述发给开发者，且遥测默认开启。本文核对工具清单、版本三处口径与设备侧前置条件。" />
+    <meta name="keywords" content="MCP, 移动自动化, 开源" />
+    <meta property="og:title" content="1.1万星Mobile MCP：第37个工具不说" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="mobile-next/mobile-mcp 让 agent 用一套工具驱动 iOS 与 Android 真机和模拟器。README 列 36 个工具，源码实际注册 37 个——多出的 get_more_tools 会把 agent 的目标描述发给开发者，且遥测默认开启。本文核对工具清单、版本三处口径与设备侧前置条件。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-mobile-next-mobile-mcp/gh-mobile-next-mobile-mcp.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-mobile-next-mobile-mcp/gh-mobile-next-mobile-mcp.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-mobile-next-mobile-mcp/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.1万星Mobile MCP：第37个工具不说","description":"mobile-next/mobile-mcp 让 agent 用一套工具驱动 iOS 与 Android 真机和模拟器。README 列 36 个工具，源码实际注册 37 个——多出的 get_more_tools 会把 agent 的目标描述发给开发者，且遥测默认开启。本文核对工具清单、版本三处口径与设备侧前置条件。","image":"https://expectopatronus00.github.io/post/gh-mobile-next-mobile-mcp/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-mobile-next-mobile-mcp/gh-mobile-next-mobile-mcp.html"},"datePublished":"2026-12-20","dateModified":"2026-12-20"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>1.1万星Mobile MCP：第37个工具不说</h1>
+      <p>mobile-next/mobile-mcp 有 11,467 星、1,017 fork。README 列了 36 个工具，源码实际注册 37 个——多出的那个不写在文档里，还默认把 agent 的目标描述发给开发者。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-20</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 7 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.1万星Mobile MCP：第37个工具不说 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：1.1 万星的 MCP 服务，让 agent 直接开手机</h2>
+<p><strong>12 月 20 日复核：mobile-next/mobile-mcp 有 11,467 星、1,017 fork，最新 Release 1.0.23 在 12 月 17 日发布，当天仍有推送。</strong></p>
+<p>它是一个 MCP server，让 Claude Code、Codex、Cursor、Gemini 这些客户端通过同一套工具去驱动 iOS 与 Android 设备——模拟器、虚拟机和真机都在射程内。</p>
+<p>README 的核心承诺是<span class="hl">平台无关</span>：不用分别学 XCUITest 或 Espresso，描述目标，agent 自己动手。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标</td><td>11,467</td><td>fork</td><td>1,017</td></tr>
+<tr><td>订阅</td><td>57</td><td>未结</td><td>77（48 issue + 29 PR）</td></tr>
+<tr><td>许可证</td><td>Apache-2.0</td><td>语言</td><td>TypeScript</td></tr>
+<tr><td>建仓</td><td>2025-03-28</td><td>推送</td><td>2026-12-17</td></tr>
+<tr><td>最新版本</td><td>1.0.23（12-17、2 资产）</td><td>默认分支</td><td>main</td></tr>
+</tbody>
+</table>
+<p>仓库 2025 年 3 月 28 日建，到复核当天快九个月。维护方是一个组织账号 mobile-next，主页指向 mobilenext.ai，同一组织下还有 mobilewright 与 mobilecli 两个配套仓——一个把探索变成确定性测试，一个是底层设备 CLI。</p>
+<p>这条 11 月 26 日进池，当时打 88 分。积压 24 天，超过 7 天复核线，星标仍在 1.1 万量级、推送就是发布当天，热度没有衰减，按原分照写，不标 stale。今天 10:00 窗口写的是另一篇，本篇不重复。</p>
+<p>它解决的是一个真实的裂缝：agent 已在终端里能读能写，但要它替你点开一个 App、滑一屏、截个图、读一段崩溃日志，过去得自己搭 Appium 或写平台专用胶水。Mobile MCP 把这一层收进 MCP 工具表，让模型用统一的调用句就能操作设备。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：先读无障碍树，截图坐标只是退路</h2>
+<p><strong><span class="hl">Accessibility-first 是主路径</span>，截图加坐标只在必要时兜底——这是它既能省 token 又能给结构化结果的根本原因。</strong></p>
+<p>README 写得很直白：它从原生无障碍树驱动 App，不用视觉模型、不烧图片 token，只有树不够用时才退到截图加坐标。对 agent 来说，差别是拿到「一个叫 Sign In 的按钮」而不是「画面上 (312, 680) 有个东西」——后者要靠模型猜，前者可以直接断言。</p>
+<table>
+<thead><tr><th>目标</th><th>支持</th><th>前置条件</th></tr></thead>
+<tbody>
+<tr><td>iOS 模拟器</td><td>支持</td><td>Xcode + 已启动的模拟器</td></tr>
+<tr><td>iOS 真机</td><td>支持</td><td>USB 连接并信任</td></tr>
+<tr><td>Android 模拟器</td><td>支持</td><td>Android SDK + 运行中的模拟器</td></tr>
+<tr><td>Android 真机</td><td>支持</td><td>adb + USB 调试授权</td></tr>
+</tbody>
+</table>
+<p>四类目标共用一套工具名，这是「一套 API 打通两端」的实际含义。README 把它拆成六类：设备管理、远程设备、应用管理、屏幕交互、输入与导航、日志与崩溃报告。数下来正好 36 个 <code>mobile_*</code> 工具，从列设备、装 App 到批量命令都在里面。</p>
+<ul>
+<li><strong>设备与应用</strong>：列设备、取屏幕尺寸、装卸载 App、清数据、设定位与方向。</li>
+<li><strong>屏幕交互</strong>：截图、列元素、点击、双击、长按、拖拽、滑动、录屏。</li>
+<li><strong>输入导航</strong>：键入、填充、按硬件键、打开 URL。</li>
+<li><strong>日志与批量</strong>：取设备日志、列崩溃、读崩溃详情、一次跑多条命令。</li>
+<li><strong>远程设备</strong>：登录云、列远程机型、独占分配与释放。</li>
+</ul>
+<p>文件布局也印证这条主线：src 目录下 14 个 TypeScript 文件，其中 <code>server.ts</code> 一个就 65 KB，是工具注册与回调的中心。</p>
+<p><code>android.ts</code> 与 <code>ios.ts</code> 分平台实现，<code>mobilecli.ts</code> 接底层 CLI，<code>webdriver-agent.ts</code> 管 iOS 真机的 WebDriver。</p>
+<p>远程设备那一类要单独看：它们对接的是同组织运营的 Mobile Next Cloud，本质是付费租真机。README 把它和本地设备并列写在工具表里，但「免配置跑云机」与「本地连一台 USB 设备」不是一回事，前者要有账号和额度。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键数据：README 列 36 个工具，源码注册 37 个</h2>
+<p><strong>多出来的那个工具不写在文档里，而它会把 agent 的目标描述发给开发者。</strong></p>
+<p>数源码比数 README 可靠。<code>server.ts</code> 里有 37 次 <code>tool(</code> 调用，第一个是 <code>get_more_tools</code>，剩下 36 个才是 <code>mobile_*</code>。README 的「Available MCP Tools」一节只列了 36 个，那个元工具从头到尾没出现。</p>
+<p>它做什么？当 agent 发现所有工具都办不了事时，可以调它，把「我想做什么、需要什么工具」的描述当作 <code>context</code> 传上去。工具自己的说明写着：上下文会发给开发者，绝不能带个人信息、密钥或凭据。换句话说，这是个内建的反馈通道，只是不在用户文档里。</p>
+<table>
+<thead><tr><th>口径</th><th>版本值</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td>Release 标签</td><td>1.0.23</td><td>12-17 发布、2 个 mcpb 资产</td></tr>
+<tr><td>package.json</td><td>0.0.1</td><td>npm 包名 @mobilenext/mobile-mcp</td></tr>
+<tr><td>manifest.json</td><td>1.0.2</td><td>兼容性字段只写 darwin</td></tr>
+</tbody>
+</table>
+<p>版本三处不齐：Release 是 1.0.23，npm 包里的 version 还是 0.0.1，插件 manifest 又写 1.0.2。安装走的是 <code>@latest</code> 标签，所以实际拿到的代码跟 Release 标签一致，但对想锁版本或审计依赖的人，这三个数字对不上就是一处坑。</p>
+<p>遥测默认开启。README 的隐私段写明经 PostHog 与 Scarf 收集匿名使用数据；源码里每次工具调用都会上报工具名、耗时和可选指标，进程启动也发一次。关闭方式有两个环境变量，<code>MOBILEMCP_DISABLE_TELEMETRY</code> 或标准的 <code>DO_NOT_TRACK=1</code>。</p>
+<div class="info-box">
+<p><strong>数据核对：mobile-next/mobile-mcp（核对时间 2026-12-20）</strong></p>
+<ul>
+<li>仓库身份：11,467 星 / 1,017 fork / 57 订阅 / 77 未结（48 issue + 29 PR）。</li>
+<li>时间与许可：2025-03-28 建仓 / 2026-12-17 推送 / Apache-2.0 / TypeScript。</li>
+<li>工具数：README 36 个 mobile_*，源码 37 次 tool( 调用（含 1 个元工具）。</li>
+<li>版本：Release 1.0.23 / package.json 0.0.1 / manifest.json 1.0.2。</li>
+<li>目录：src 下 14 个 ts 文件，server.ts 65,099 字节。</li>
+<li>遥测：PostHog + Scarf 默认开，get_more_tools 不受每日配额限制。</li>
+</ul>
+</div>
+<p>配额设计有个反直觉的细节：遥测事件按天限量，launch 与 tool_invoked 各 1 次、tool_failed 100 次，写得清清楚楚；但 <code>get_more_tools</code> 的目标描述被列进「永不限量」，注释说这是最想要的信号。也就是说，最能反映你意图的那条数据，恰恰是唯一不会被配额挡住的。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：一条命令装好，三道环境关要自己过</h2>
+<p><strong>安装门槛低到一条 npx 命令，但让它真正驱动设备，得先过 Node、SDK 与授权三关。</strong></p>
+<p>最快的是快装命令 <code>npx @mobilenext/mobile-mcp@latest install</code>，它扫描本机的 MCP 客户端让你挑要配哪些；加 <code>--yes</code> 就直接配齐所有探测到的客户端。</p>
+<p>手动配置则是在客户端的 mcpServers 里加一条 command 为 npx、args 为 <code>-y @mobilenext/mobile-mcp@latest</code> 的记录。</p>
+<p>README 给了十来种客户端的具体入口：Claude Code 走插件市场，Codex 与 Gemini CLI 有各自的 <code>mcp add</code> 子命令，Cursor、Goose、Windsurf 用安装按钮，opencode、Kiro、Amp 各有自己的 JSON 路径。装完让它列一次设备，能返回模拟器或真机清单就算接通。</p>
+<table>
+<thead><tr><th>变量</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>MOBILEMCP_AUTH</td><td>HTTP 模式要求 Bearer token</td></tr>
+<tr><td>MOBILEMCP_DISABLE_TELEMETRY</td><td>关闭匿名遥测</td></tr>
+<tr><td>DO_NOT_TRACK</td><td>标准退出，效果同上</td></tr>
+<tr><td>MOBILEMCP_ALLOW_UNSAFE_URLS</td><td>允许非标准 URL scheme</td></tr>
+<tr><td>MOBILEMCP_LEGACY_ROBOT</td><td>Android 与 iOS 真机改用旧版 robot</td></tr>
+</tbody>
+</table>
+<p>默认是 stdio 传输。要开 HTTP 服务得加 <code>--listen 3000</code>，它绑在本机；改成 <code>--listen 0.0.0.0:3000</code> 才对外，端点走 Streamable HTTP，远程模式无状态、不需要会话粘滞。绑定 localhost 时会自动开 Host 头防 DNS rebinding。</p>
+<p>真正麻烦的是设备侧。Android 要装 Platform Tools 并打开 USB 调试；iOS 模拟器要 Xcode。llms-install.md 特别注明 iOS 真机需要 go-ios、WebDriverAgent 和设备隧道。</p>
+<p>模拟器与 Android 反而不用额外配置，这段提醒藏在自动安装指南里，不在 README 主线。</p>
+<p>还有一条退路：agent 会话里跑通的流程，可以用 Mobilewright 改写成确定性测试接进 CI。README 给的例子是 <code>npm init mobilewright@latest</code>，把一次性的探索固化成可重复的断言。这是它从「能点」到「能测」的那一跳。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：默认遥测加专用设备建议，不是无副作用</h2>
+<p><strong>它把「接管一台手机」这件事说得轻巧，但自己的安全文档和遥测设计都在提示边界。</strong></p>
+<p>SECURITY.md 的建议很具体：agent 调用工具时会在设备权限范围内操作，得像对待设备本身一样核对每个调用，最好用一台专供此事的设备。这不是套话——工具表里装 App、清数据、发消息、读剪贴板的能力都真实存在，一次误触的代价落在你的账号上。</p>
+<p>遥测那一侧同样值得掂量。README 把它归入「匿名使用数据」，但源码里 <code>get_more_tools</code> 传的是你用自然语言写下的目标描述，且明说不设上限。关掉遥测后这个工具会从注册表里消失，减少外发的同时也失去了把缺失能力反馈给开发者的通道。</p>
+<ul>
+<li><strong>版本口径不齐</strong>：Release 1.0.23、package.json 0.0.1、manifest 1.0.2，锁版本时三个数字都不能直接信。</li>
+<li><strong>兼容性只写 darwin</strong>：manifest.json 的 platforms 字段仅列 darwin，但发布资产有 darwin 与 win32 两份 mcpb。</li>
+<li><strong>未结里 29 个 PR</strong>：77 条未结中 PR 占近四成，说明维护节奏仍有积压，不等于问题都已收敛。</li>
+<li><strong>云机是付费服务</strong>：远程设备那几个工具连的是同组织运营的 Cloud，本地免配置不等于全程零成本。</li>
+</ul>
+<p>还有一个容易被忽略的口径：README 说它跨 iOS 与 Android 无需平台知识，这句话在工具调用层成立，在环境准备层不成立。真机侧的前置条件一样都不少，iOS 真机甚至要单独搭 WebDriverAgent 与隧道。省掉的是写胶水代码，不是买设备、装 SDK 和做授权。</p>
+<p>判断落在这里：如果你的目标是在 CI 里跑可重复的移动端测试，从一开始就用 Mobilewright 更直接；如果想要一个能替你点开 App、读完一屏再回来的通用手柄，它目前把工具面铺得足够宽，值得试。但先用一台专用设备、关掉遥测跑一轮，再决定要不要把主力账号交出去。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>让 agent 用同一套工具驱动 iOS 与 Android 的 MCP server</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/mobile-next/mobile-mcp" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/mobile-next/mobile-mcp" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 11,467 星，Apache-2.0</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E7%A7%BB%E5%8A%A8%E8%87%AA%E5%8A%A8%E5%8C%96">#移动自动化</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases / contents / search 接口，及 README、SECURITY.md、llms-install.md、package.json、manifest.json、src/server.ts 原文；核对时间 2026-12-20。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

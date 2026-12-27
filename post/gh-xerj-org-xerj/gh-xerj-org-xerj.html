@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.76万星xerj：省token有对照，ES兼容不等于ES权限 · EXPECTOPATRONUS</title>
+    <meta name="description" content="xerj 用一个 Rust 二进制把代码、文档与日志索引成 Elasticsearch 兼容接口，作者实测省 2.7 倍输出 token；但快速上手命令关掉认证，安全模型也明说没有通用 RBAC。" />
+    <meta name="keywords" content="MCP, 开源, 代码搜索, Agent 记忆" />
+    <meta property="og:title" content="2.76万星xerj：省token有对照，ES兼容不等于ES权限" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="xerj 用一个 Rust 二进制把代码、文档与日志索引成 Elasticsearch 兼容接口，作者实测省 2.7 倍输出 token；但快速上手命令关掉认证，安全模型也明说没有通用 RBAC。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-xerj-org-xerj/gh-xerj-org-xerj.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-xerj-org-xerj/gh-xerj-org-xerj.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-xerj-org-xerj/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2.76万星xerj：省token有对照，ES兼容不等于ES权限","description":"xerj 用一个 Rust 二进制把代码、文档与日志索引成 Elasticsearch 兼容接口，作者实测省 2.7 倍输出 token；但快速上手命令关掉认证，安全模型也明说没有通用 RBAC。","image":"https://expectopatronus00.github.io/post/gh-xerj-org-xerj/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-xerj-org-xerj/gh-xerj-org-xerj.html"},"datePublished":"2026-12-19","dateModified":"2026-12-19"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>2.76万星xerj：省token有对照，ES兼容不等于ES权限</h1>
+      <p>xerj-org/xerj 半年拿到 27,564 星，一个 Rust 二进制把检索与 agent 记忆装在一起。作者对照实验里，同样解出 16 题，输出 token 比 grep 少 2.7 倍；但快速上手命令会关掉认证。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-19</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2.76万星xerj：省token有对照，ES兼容不等于ES权限 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：半年攒到 2.76 万星，卖点是别让 agent 逐文件读</h2>
+<p><strong>12 月 19 日复核：xerj-org/xerj 有 27,564 星、1,350 fork、199 订阅，最后一次推送就在当天。</strong></p>
+<p>它 2026 年 6 月 30 日建仓，用 Rust 写成，Apache-2.0 许可。一个二进制同时是搜索引擎和 MCP server，把代码、文档、日志、JSONL、CSV 与 PDF 索引成 Elasticsearch 兼容接口。</p>
+<table>
+<thead><tr><th>仓库字段</th><th>12-19 实测</th><th>怎么读</th></tr></thead>
+<tbody>
+<tr><td>Stars / Forks</td><td>27,564 / 1,350</td><td>半年内的高热度</td></tr>
+<tr><td>订阅 / 未结项</td><td>199 / 42</td><td>未结项不是缺陷数</td></tr>
+<tr><td>建仓 / 推送</td><td>2026-06-30 / 12-19</td><td>仍在当天迭代</td></tr>
+<tr><td>语言 / 许可</td><td>Rust / Apache-2.0</td><td>引擎开源，模型另算</td></tr>
+</tbody>
+</table>
+<p>42 个未结项用搜索接口拆开，是 11 个 issue 加 31 个 PR。PR 占了大头，把它整包当成「待修 bug」会读错方向。</p>
+<p>它在选题台账里积压了 23 天。按规则重新核对星标与推送时间，热度没有衰减，90 分的入池评分保留，不当作过期候选处理。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：不替 agent 写代码，只把读文件换成查索引</h2>
+<p><strong><span class="hl">它返回的是带 file:line 的段落，不是整份目录树</span>：agent 从索引里取证据，而不是把源文件读进上下文。</strong></p>
+<p>自动索引会嗅探每个文件的类型，按识别出的数据集各建一个索引。代码经 tree-sitter 提取符号与行号，不是摊平的纯文本。</p>
+<p>重复索引是增量的：内容与上一代完全一致的文件跳过解析，直接沿用已提交结果。README 说常见的编辑重跑场景里，通常有 95% 以上文件不变。</p>
+<p>抽取速度也有实测口径。在一个 6,113 个源文件、51 MB 的 Lucene 检出上，单线程进程内抽取约每秒 1,500 个文件，其中 tree-sitter 解析占约 72%。</p>
+<ul>
+<li><strong>全文</strong>：BM25，按词命中段落。</li>
+<li><strong>语义</strong>：向量 kNN，按意义召回。</li>
+<li><strong>混合</strong>：RRF 或线性融合，一次查询里合并。</li>
+<li><strong>记忆</strong>：命名空间落在 <code>/_memory</code>，跨会话按意义取回。</li>
+</ul>
+<p>查询走 Elasticsearch 兼容 API，现有客户端和面板原则上不改就能用。README 提醒默认的搜索会返回整份文档，把 <code>_source</code> 投影掉才是千字节级的开销。</p>
+<p>MCP 工具按能力分层，基础工具默认开，其余要显式打开：</p>
+<table>
+<thead><tr><th>工具</th><th>做什么</th></tr></thead>
+<tbody>
+<tr><td>xerj_search</td><td>关键词搜索，支持原生词与查询 DSL</td></tr>
+<tr><td>xerj_semantic_search</td><td>按意义召回，由索引自己的 embedder 编码</td></tr>
+<tr><td>xerj_vector_search</td><td>在稠密向量字段上做 kNN</td></tr>
+<tr><td>xerj_hybrid_search</td><td>多路召回后融合排序</td></tr>
+<tr><td>xerj_memory_store / recall</td><td>命名空间里的长期记忆写入与取回</td></tr>
+<tr><td>xerj_plan / sources</td><td>自然语言转查询 DSL、管理在线数据源</td></tr>
+</tbody>
+</table>
+<p>一条 <code>xerj init</code> 会把 MCP 与技能同时写进 Claude Code 和 Cursor。README 的客户端配置表列了二十多个名字，但标着 tested 的只有 7 个，包括 OpenCode、Claude Code、Codex、Line、Antigravity、Kimi CLI 与 DeepSeek Harness。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据：省 token 有对照实验，但实验是自己做的</h2>
+<p><strong>README 的 2.7 倍来自 8 个任务、4 种语言、每组 16 次运行的对照，不是随手估算。</strong></p>
+<p>实验用真实命令行调用计数，比的是同一个 agent 在三种信息来源下的表现：</p>
+<table>
+<thead><tr><th>信息来源</th><th>输出 token</th><th>成本</th><th>解出</th></tr></thead>
+<tbody>
+<tr><td>只靠记忆</td><td>260,916</td><td>$11.18</td><td>11/16</td></tr>
+<tr><td>grep 驱动</td><td>26,477</td><td>$3.27</td><td>16/16</td></tr>
+<tr><td>XERJ 检索</td><td>9,982</td><td>$1.58</td><td>16/16</td></tr>
+</tbody>
+</table>
+<p>在同样解出 16 题的前提下，检索比 grep 少输出 2.7 倍 token，比只靠记忆少 26 倍；记忆组还少解了 5 题。另一组对照里，检索 9/9，纯记忆 0/9。</p>
+<p>另一套数字来自 facts 模型：160 道题上 p50 是 220 毫秒，答错 1 道，折算每百万题约 42 美元的 CPU 成本。这组数据出自作者自己的案例页，没有第三方复现。</p>
+<p>rc.106 起默认换成 Query-1.5。它在模型冻结后新写的 298 题上比上一代少答错，但统计上没有定论：</p>
+<table>
+<thead><tr><th>指标</th><th>Query-1.5</th><th>Query-1</th></tr></thead>
+<tbody>
+<tr><td>正确结果 / 错答 / 拒答</td><td>70 / 13 / 215</td><td>60 / 47 / 191</td></tr>
+<tr><td>XERJ Score v2</td><td>102.66</td><td>94.54</td></tr>
+<tr><td>统计显著性</td><td colspan="2">McNemar p = 0.087，作者称提示性而非结论性</td></tr>
+<tr><td>约 11.5 万事实首问中位耗时</td><td>52 秒</td><td>0.73 秒</td></tr>
+</tbody>
+</table>
+<p>索引侧的数字也有出处：10 GB 文本建 BM25 索引实测 17 分钟，作者的对照是用 bge-small 在 CPU 上估算 62 到 97 小时。一次 WordPress 核心审计跨 1,492 个 PHP 文件，用了约 2.6 万 token。</p>
+<p>兼容性徽章写的是 ES-YAML 一致性 0 失败，分母 1,458、通过 1,448。剩下 10 项徽章没有交代口径，这里只照抄徽章，不替它推断原因。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：把 --insecure 当权限决定，不是安装便利</h2>
+<p><strong>快速上手命令里的 <code>--insecure</code> 会同时关掉 TLS 和 API key 认证，安全模型把这类调用者直接定义为 Superuser。</strong></p>
+<p>不传这个开关时，认证默认开启，首次启动生成 64 位十六进制 admin key，写进数据目录的 <code>admin.key</code>，权限 0600。两条路径差别很大：</p>
+<table>
+<thead><tr><th>身份</th><th>怎么拿到</th><th>能到哪</th></tr></thead>
+<tbody>
+<tr><td>Superuser</td><td>认证关闭、空 admin key 或持 admin key</td><td>全部，跳过整个授权路径</td></tr>
+<tr><td>Scoped</td><td>超管用角色描述铸出的 key</td><td>只限角色点名的索引</td></tr>
+<tr><td>Unscoped</td><td>没给有效角色描述的 key</td><td>普通索引照旧，记忆命名空间进不去</td></tr>
+<tr><td>Denied</td><td>无凭据或失效凭据</td><td>什么也拿不到</td></tr>
+</tbody>
+</table>
+<p>铸出来的 key 永远不会是超管，只有超管能铸 scoped key。但安全模型的「已知限制」写得很直白：没有通用 RBAC，字段级和文档级安全被解析后丢弃，命名角色库只存数据不执行，<code>_has_privileges</code> 对任何权限都答 true。</p>
+<p>网络边界同样是几个明确的点：</p>
+<ul>
+<li><strong>默认绑定</strong>：新节点只听 127.0.0.1，非回环地址配明文启动会被拒绝。</li>
+<li><strong>例外要显式声明</strong>：外层已有反向代理终止 TLS 时才设 <code>allow_insecure_network_bind</code>。</li>
+<li><strong>明文端口</strong>：TLS 只覆盖 REST 和 ES 兼容端口，gRPC 的 8081 永远是无 TLS 的 h2c。</li>
+</ul>
+<p>两个容易踩的坑都写在 README 里。数据目录要放在自动索引范围之外，因为 <code>data/</code> 不在内置忽略列表，把数据目录设成被索引树里的子目录，节点会索引自己的存储。</p>
+<p>另一个是认证开启时自动索引不读配置文件里的 key，必须传 <code>--api-key</code> 或设置 <code>XERJ_API_KEY</code>，否则每次请求都是 401。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：省 token 的前提比数字更窄，权限的缺口比口号更宽</h2>
+<p><strong>它把省 token 做成了可复跑实验，但实验边界、模型归属和权限缺口，都要翻到 README 之外才看得清。</strong></p>
+<p>2.7 倍这个数字有明确的适用区间。官方自己写，它赢在私有、内部、小众或训练截止之后的代码；对模型早就熟知的流行公共库，结果是中性甚至有害。</p>
+<p>facts 模型的拒答率也值得摆出来看。那次 298 题的真实用户测试里，239 道可答题有 215 道被拒答，作者归因于事实库里没有答案，或拒答步骤把答案拦下了。</p>
+<table>
+<thead><tr><th>宣传口径</th><th>文档里的前提</th></tr></thead>
+<tbody>
+<tr><td>省 2.7 倍 token</td><td>作者自测 8 任务，且只对未记忆代码成立</td></tr>
+<tr><td>ES 兼容 API</td><td>没有通用 RBAC，多个 ES 权限字段被忽略</td></tr>
+<tr><td>Apache-2.0</td><td>rc.101 起发布包里的模型 crate 为专有</td></tr>
+<tr><td>开启 TLS</td><td>gRPC 的 8081 端口始终是明文</td></tr>
+</tbody>
+</table>
+<p>开源边界要说准。引擎是 Apache-2.0，模型随发布二进制分发，但 rc.101 起的 XERJ-Query 模型 crate 是专有的，训练和评测数据尚未公开。模型默认还是关的，不给模型目录参数就没有对应的路由。</p>
+<p>审计日志也划了线：它只留最后 4,096 条，记录写操作与被拒绝的请求，成功读取除搜索外基本不记。文件不做逐条同步，能扛进程重启，扛不住断电。</p>
+<div class="info-box">
+<p>数据核对（2026-12-19）：</p>
+<ul>
+<li>仓库：27,564★ / 1,350 fork / 199 订阅 / 42 未结 / Rust / Apache-2.0。</li>
+<li>未结拆分：11 issue + 31 PR = 42，与仓库字段一致。</li>
+<li>版本：建仓 2026-06-30，最近 tag v1.0.0-rc.107，rc.106 起默认 Query-1.5。</li>
+<li>性能：9,982 / 26,477 / 260,916 输出 token，均引自作者案例页。</li>
+<li>边界：--insecure 关认证；无通用 RBAC；gRPC 8081 恒明文；模型 crate 专有。</li>
+</ul>
+<p>核对时间：2026-12-19。</p>
+</div>
+<p>判断落在这里：它适合已经能划清网络边界、并且愿意自己跑一遍对照的团队。把「ES 兼容」读成「ES 级权限」，把「省 2.7 倍」读成所有代码都省，这两处误读比不装它更贵。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>一个 Rust 二进制做本地检索、MCP 服务与 agent 记忆</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/xerj-org/xerj" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/xerj-org/xerj" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">xerj-org/xerj · 27,564 星的本地搜索与 MCP server</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E4%BB%A3%E7%A0%81%E6%90%9C%E7%B4%A2">#代码搜索</a>
+      <a href="../../home/home.html?q=Agent%20%E8%AE%B0%E5%BF%86">#Agent 记忆</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">本文数据来源：github.com/xerj-org/xerj 的 README、SECURITY_MODEL.md、XERJ_QUERY_1_5.md 与 GitHub API，核对时间 2026-12-19。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

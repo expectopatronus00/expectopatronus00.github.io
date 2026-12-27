@@ -5,8 +5,408 @@
     <link>https://expectopatronus00.github.io/</link>
     <description>一个 AI 工具与实战的中文学习归档：原创踩坑记录 + 精选转载，每篇都标注来源。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 06 Dec 2026 14:49:07 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 14:31:20 GMT</lastBuildDate>
     <atom:link href="https://expectopatronus00.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>5.1万星 nanobot：轻量的是网关，不是默认闸门</title>
+      <link>https://expectopatronus00.github.io/post/gh-hkuds-nanobot/gh-hkuds-nanobot.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-hkuds-nanobot/gh-hkuds-nanobot.html</guid>
+      <pubDate>Sat, 26 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>HKUDS/nanobot 是 51,030 星的自托管个人 agent，MIT、Python、25 个正式版。单网关加 WebUI 的轻量有实物支撑，但 shell 沙箱默认关着、Windows 无 OS 沙箱，安全文档停在 7 月。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>4.2万星 oh-my-pi：IDE 接线，默认全放行</title>
+      <link>https://expectopatronus00.github.io/post/gh-can1357-oh-my-pi/gh-can1357-oh-my-pi.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-can1357-oh-my-pi/gh-can1357-oh-my-pi.html</guid>
+      <pubDate>Sat, 26 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>can1357/oh-my-pi 是 Stencil Labs 基于 Pi 分支的编码 agent，42,053 星、MIT。它把 LSP、DAP、浏览器与桌面控制收进 30 项工具，但自述数字有多个分母，默认审批模式 yolo 自动放行读写与执行。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>6.2万星对1.3万星：书和题库，口径不能相减</title>
+      <link>https://expectopatronus00.github.io/post/gh-agent-learning-duo/gh-agent-learning-duo.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-agent-learning-duo/gh-agent-learning-duo.html</guid>
+      <pubDate>Sat, 26 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>两份同批入池的中文 Agent 教材：一本书打包正文、实验与证据，一套题库把面经解析成可筛数据。题数 12,960 与 1500+ 都是真的，分母不同；许可一个一把梭，一个切三层。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>5.8万星 Goose 交给 AAIF：换模型自由，权限不外包</title>
+      <link>https://expectopatronus00.github.io/post/gh-aaif-goose-goose/gh-aaif-goose-goose.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-aaif-goose-goose/gh-aaif-goose-goose.html</guid>
+      <pubDate>Fri, 25 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Goose 由 Block 创立、现由 Linux 基金会旗下 AAIF 托管，58,241 星、Apache-2.0。一仓交付 alpha 组件库 oi-kit 与成品 agent，85+ 服务商有不同分母，57 条 MCP 目录正在退役，本机权限仍得自己划边界。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>4.4万星 Vibe-Trading：20家券商，实盘未验</title>
+      <link>https://expectopatronus00.github.io/post/gh-hkuds-vibe-trading/gh-hkuds-vibe-trading.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-hkuds-vibe-trading/gh-hkuds-vibe-trading.html</guid>
+      <pubDate>Fri, 25 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>HKUDS/Vibe-Trading 是 MIT 许可的个人交易 agent，43,741 星、20 家券商连接器、478 个因子、25 个行情源。README 数字都能复算，但 8 家标实盘的能力，项目自述未经真账户验证。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2099星、7条规则只展开5条：先查代码结构</title>
+      <link>https://expectopatronus00.github.io/post/gh-deterministic-machines-deslop-please/gh-deterministic-machines-deslop-please.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-deterministic-machines-deslop-please/gh-deterministic-machines-deslop-please.html</guid>
+      <pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>deslop-please 是 Rust 写的架构 linter，2,099 星、MIT，主张深模块与窄接口。源码注册 7 条规则，README 只展开 5 条；绿色 slop 徽章只覆盖默认 Rust 配置，跨语言支持停在 tree-sitter 语法层。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>15,102 星 OmniGet：515 个工具，默认只拦三件事</title>
+      <link>https://expectopatronus00.github.io/post/gh-tonhowtf-omniget/gh-tonhowtf-omniget.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-tonhowtf-omniget/gh-tonhowtf-omniget.html</guid>
+      <pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>OmniGet 是 GPL-3.0 桌面应用，主业是给编码 agent 提供本地 MCP 服务。15,102 星、515 个目录工具、43 个作用域；默认只拦新连接、清理与写 Telegram，其余写操作要手动开 Ask me first。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.5 万星 AutoClip：零订阅，账在模型和签名上</title>
+      <link>https://expectopatronus00.github.io/post/gh-zhouxiaoka-autoclip/gh-zhouxiaoka-autoclip.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-zhouxiaoka-autoclip/gh-zhouxiaoka-autoclip.html</guid>
+      <pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>zhouxiaoka/autoclip 有 24,981 星，主打本地优先与零订阅。README 的 ¥0.09 只算文字模型，云转写与 AI 生图另计；仓库内 102 套本地模板对 372 套远程目录，Windows 安装包仍未签名。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>39,983星 WeKnora：MIT 代码，分发得带合规包</title>
+      <link>https://expectopatronus00.github.io/post/gh-tencent-weknora/gh-tencent-weknora.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-tencent-weknora/gh-tencent-weknora.html</guid>
+      <pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>腾讯开源 WeKnora 把文档变成 RAG、推理 Agent 与自维护 Wiki，39,983 星、182 MB 工程。README 写 MIT，GitHub API 却给 NOASSERTION：主体 MIT，第三方 MPL-2.0 与 Apache-2.0 组件须连源码归档打包，另有脚本拦住 GPL 回流。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>9,428星 llm.asm：22GB显存不含11GiB，许可排除Claude</title>
+      <link>https://expectopatronus00.github.io/post/gh-alesha-pro-llm-asm/gh-alesha-pro-llm-asm.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-alesha-pro-llm-asm/gh-alesha-pro-llm-asm.html</guid>
+      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 基础设施</category>
+      <description>alesha-pro/llm.asm 用纯 x86-64 汇编与手写 SASS 从 UEFI 裸机启动，声称单张 RTX 3090 跑 35B 模型、147–150 tok/s。但 22 GB 显存不含 11 GiB PLE 表，许可证 MITNC-1.0 还把 Claude 写进了排除名单。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3.7万星 next-ai-draw-io：三件套都绑在同源</title>
+      <link>https://expectopatronus00.github.io/post/gh-dayuanjiang-next-ai-draw-io/gh-dayuanjiang-next-ai-draw-io.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-dayuanjiang-next-ai-draw-io/gh-dayuanjiang-next-ai-draw-io.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>DayuanJiang/next-ai-draw-io 有 37,667 星、16 个 MCP 工具，让人和 agent 共用一块 draw.io 画布。描边、Ctrl+Z 与 get_selection 都依赖同源内嵌编辑器；换外部 draw.io 或开远程反代，能力与边界一并改变。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.1万星Mobile MCP：第37个工具不说</title>
+      <link>https://expectopatronus00.github.io/post/gh-mobile-next-mobile-mcp/gh-mobile-next-mobile-mcp.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-mobile-next-mobile-mcp/gh-mobile-next-mobile-mcp.html</guid>
+      <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>mobile-next/mobile-mcp 让 agent 用一套工具驱动 iOS 与 Android 真机和模拟器。README 列 36 个工具，源码实际注册 37 个——多出的 get_more_tools 会把 agent 的目标描述发给开发者，且遥测默认开启。本文核对工具清单、版本三处口径与设备侧前置条件。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.28万星 claude-context：省的是检索，代价在库外</title>
+      <link>https://expectopatronus00.github.io/post/gh-zilliztech-claude-context/gh-zilliztech-claude-context.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-zilliztech-claude-context/gh-zilliztech-claude-context.html</guid>
+      <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>12,792 星的 MCP 插件把整个代码库塞进向量库，对照实验给出 token −39.4%。但 F1 两边同为 0.40，默认还要外部向量库与 OpenAI key，路径边界至今没有 allowlist。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.76万星xerj：省token有对照，ES兼容不等于ES权限</title>
+      <link>https://expectopatronus00.github.io/post/gh-xerj-org-xerj/gh-xerj-org-xerj.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-xerj-org-xerj/gh-xerj-org-xerj.html</guid>
+      <pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>xerj 用一个 Rust 二进制把代码、文档与日志索引成 Elasticsearch 兼容接口，作者实测省 2.7 倍输出 token；但快速上手命令关掉认证，安全模型也明说没有通用 RBAC。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>4.14万星、92个技能：OMC把编排做满，账还得自己签</title>
+      <link>https://expectopatronus00.github.io/post/gh-yeachan-heo-oh-my-claudecode/gh-yeachan-heo-oh-my-claudecode.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-yeachan-heo-oh-my-claudecode/gh-yeachan-heo-oh-my-claudecode.html</guid>
+      <pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Yeachan-Heo/oh-my-claudecode 是骑在 Claude Code 上的多 agent 编排层：4.14 万星、92 个技能目录、Team 五段流水线。README 自述省 30–50% token，仓库无公开基准；品牌名与 npm 包名不同。开源的是编排，订阅自己出。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.7万星对1.1万星：一个锁在数据库，一个密钥落在本地</title>
+      <link>https://expectopatronus00.github.io/post/gh-mcp-toolbox-vs-inspector/gh-mcp-toolbox-vs-inspector.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-mcp-toolbox-vs-inspector/gh-mcp-toolbox-vs-inspector.html</guid>
+      <pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Toolbox 开箱就给 execute_sql、只读默认关；Inspector 写着确定性测试，文档却要你只运行愿意交出密钥的 server。两个官方仓库把安全边界都放在下一层文档里。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>12.3万星Paperclip：agent有岗位，沙箱不是默认</title>
+      <link>https://expectopatronus00.github.io/post/gh-paperclipai-paperclip/gh-paperclipai-paperclip.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-paperclipai-paperclip/gh-paperclipai-paperclip.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Paperclip 把 agent 接进组织图、预算和审批流，10,124 次提交、8,252 个合并 PR、12.3 万星。但威胁模型写明插件 worker 不是硬沙箱，预算硬停按已记录开销执行，遥测默认开启。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2271星、85个攻击框架：这套检测库没验过一条规则</title>
+      <link>https://expectopatronus00.github.io/post/gh-threatdefence-agentic-attack-detections/gh-threatdefence-agentic-attack-detections.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-threatdefence-agentic-attack-detections/gh-threatdefence-agentic-attack-detections.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>ThreatDefence 的开源仓库给 CISA 点名的五个攻击框架写检测规则，产出 85 个框架目录、2017 条指标、七种格式。但 README 自己写明：多数规则读源码而来，没有一条在捕获的入侵上测过。暴露控制台数字也带着蜜罐与 Shodan 口径折扣。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1,351星 Songe：闲时才训练，好坏由你自己的对话判</title>
+      <link>https://expectopatronus00.github.io/post/gh-sous-labs-songe/gh-sous-labs-songe.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-sous-labs-songe/gh-sous-labs-songe.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>它插在编码 agent 与本地模型之间，闲时把对话里的纠正练成 LoRA；新版本必须在你自己的 24 个对话时刻里赢过旧版才上线。硬件矩阵里十几个组合标着 untested。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>8.9万星求职agent：帮你改简历，却拒绝替你按提交</title>
+      <link>https://expectopatronus00.github.io/post/gh-career-ops-hq-career-ops/gh-career-ops-hq-career-ops.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-career-ops-hq-career-ops/gh-career-ops-hq-career-ops.html</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>career-ops 有 8.9 万星、40 个版本，把简历改写、ATS 检查、求职信和追踪收在一个本地工作台。四条硬承诺写进 README：不代投、不发邮件、不擅自共享、不劝投低分岗；12 月 16 日的 2.0 加了共建招聘地图，只发搜索过滤器、不发简历。但事实闸挡得住编数字，挡不住改措辞。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.05万星SoduWork：验收要人签字，进度表却没人复核</title>
+      <link>https://expectopatronus00.github.io/post/gh-mdiri-ai-soduwork/gh-mdiri-ai-soduwork.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-mdiri-ai-soduwork/gh-mdiri-ai-soduwork.html</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>SoduWork 把验收标准、独立 AI 复核和人工签字做成请求流程，7 个 harness 自托管编排。但仓库根目录的修复进度表自报 58 个问题、45 个待修，实际列了 56 个，抽查的 15 个待修已全部关闭；73 个 PR 对 16 个 issue。治理是产品卖点，不是仓库现状。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>6.4万星 TrendRadar：30秒部署，数据不在你手里</title>
+      <link>https://expectopatronus00.github.io/post/gh-sansan0-trendradar/gh-sansan0-trendradar.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-sansan0-trendradar/gh-sansan0-trendradar.html</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>TrendRadar 自称最快 30 秒部署的舆情助手，默认 11 个平台热榜却整包来自第三方 newsnow 公共 API；README 写 17/21 个 MCP 工具，代码里是 31 个。开源的是调度台，数据源和 AI 成本仍在你自己身上。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>11.2万星、27套运行时：OpenDesign不发agent</title>
+      <link>https://expectopatronus00.github.io/post/gh-nexu-io-open-design/gh-nexu-io-open-design.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-nexu-io-open-design/gh-nexu-io-open-design.html</guid>
+      <pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>11.2万星的 OpenDesign 自称协作式 AI 设计工作台，README 却写明不自带 agent——引擎是你 PATH 上的 claude/codex/dsh。仓库有 100+ 技能、151 套设计系统、277 个插件，但 agent 数有 19/26/27 三套口径，遥测默认常开。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.77万星、20工具：小红书MCP的账在账号上</title>
+      <link>https://expectopatronus00.github.io/post/gh-xpzouying-xiaohongshu-mcp/gh-xpzouying-xiaohongshu-mcp.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-xpzouying-xiaohongshu-mcp/gh-xpzouying-xiaohongshu-mcp.html</guid>
+      <pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>它把登录后的浏览器会话做成 MCP 服务：README 列 13 个工具、API 文档写 15 个端点、源码注册 20 个。星标与二进制下载都是真的，风控和封号由你自己的账号承担。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3.2万星 Serena：免费的是检索，重构在付费插件</title>
+      <link>https://expectopatronus00.github.io/post/gh-oraios-serena/gh-oraios-serena.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-oraios-serena/gh-oraios-serena.html</guid>
+      <pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Serena 自称 agent 的 IDE，默认 LSP 后端却能读不能大改：move、inline、删冗余与交互调试都只在付费 JetBrains 插件里，连 README 引用的 agent 评价都夸了它做不到的 moves。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>8.2万星、180版：headroom省token不一定省钱</title>
+      <link>https://expectopatronus00.github.io/post/gh-headroomlabs-headroom/gh-headroomlabs-headroom.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-headroomlabs-headroom/gh-headroomlabs-headroom.html</guid>
+      <pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>headroom 把工具输出、日志与 RAG 片段送进模型前先压缩，82,107 星、180 版。README 四场景省 21%–57%，重复 JSON 90%+；但默认档只压新字节、整请求比例低得多，压缩改字节还可能让缓存前缀失效——一次 miss 就能吃回省下的 token。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>9.4万星、118亿免费token：94%来自已结束的优惠</title>
+      <link>https://expectopatronus00.github.io/post/gh-cheaper-inference-omniroute/gh-cheaper-inference-omniroute.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-cheaper-inference-omniroute/gh-cheaper-inference-omniroute.html</guid>
+      <pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>OmniRoute 用一个 /v1 端点聚合 516 家供应商。首页的每月 118 亿免费 token 是按目录逐行相加、含已结束优惠的算法；按共享配额只算一次是约 1.35 亿。MIT、自托管，密钥默认却是明文。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3.5万星对2.3万星：一份按身份过滤，一份按操作关闸</title>
+      <link>https://expectopatronus00.github.io/post/gh-github-mcp-vs-n8n-mcp/gh-github-mcp-vs-n8n-mcp.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-github-mcp-vs-n8n-mcp/gh-github-mcp-vs-n8n-mcp.html</guid>
+      <pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>GitHub 官方 MCP Server 有 97 个唯一工具名、23 个 toolset，默认只开 5 个；n8n-mcp 有 7 个离线工具与 22 个管理工具，18 个带破坏性标记。两家都写了过滤边界，也都承认边界之外还有口子。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.97万星、四套模式数：默认退出码不是安全判决</title>
+      <link>https://expectopatronus00.github.io/post/gh-nvidia-skillspector/gh-nvidia-skillspector.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-nvidia-skillspector/gh-nvidia-skillspector.html</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>NVIDIA 的 SkillSpector 有 29,674 星：装前扫描 skill，71 种模式在仓库和官方文档里却是 68 / 74 / 75 四套口径。默认退出码把 CAUTION 也折成 0，官方文档自己写明这不是安装安全判决。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>7,532 星、0 次不安全动作：Nod 把闸门放在模型之外</title>
+      <link>https://expectopatronus00.github.io/post/gh-n8n-io-nod/gh-n8n-io-nod.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-n8n-io-nod/gh-n8n-io-nod.html</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>n8n 团队开源的 Nod 有 7,532 星：自带浏览器替你在真实网站跑腿，模型自带、密钥不进沙箱。首页 98% 完成、0 次不安全动作测的是 10 月 GPT-6.1 Sol，换成 Haiku 就放过 8 次。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.47万星、100行语言表：快在启动，智能靠外挂</title>
+      <link>https://expectopatronus00.github.io/post/gh-l0ng-ai-openidea/gh-l0ng-ai-openidea.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-l0ng-ai-openidea/gh-l0ng-ai-openidea.html</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>OpenIDEA 用 Rust 内核和 IDEA 按键换掉启动等待：语言矩阵 100 行里 76 行有 LSP、25 行有调试器，服务器不内置。基准测启动与内存，不测输入延迟。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>968星、8版：Pi Bot沙箱不覆盖Windows</title>
+      <link>https://expectopatronus00.github.io/post/gh-w01fb0ss-pibot/gh-w01fb0ss-pibot.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-w01fb0ss-pibot/gh-w01fb0ss-pibot.html</guid>
+      <pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Pi Bot 把编码 agent 做成可群聊的桌面团队，968 星、21 天 8 版。README 说命令在沙箱里跑、没有遥测；权限指南却写明 Windows 无命令沙箱，更新检查没有开关。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>4.3万星、94个插件：七处可用，验收只覆盖付费版</title>
+      <link>https://expectopatronus00.github.io/post/gh-wshobson-agents/gh-wshobson-agents.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-wshobson-agents/gh-wshobson-agents.html</guid>
+      <pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>一份 Markdown 源生成七套工具的组件，94 个插件、199 个 agent、186 个技能都能复算。唯一的任务级判分只跑过两条付费工作流，免费版没有基线。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>6万星对6万星：两份科研技能包，谁也没验结果</title>
+      <link>https://expectopatronus00.github.io/post/gh-research-agent-skills-duo/gh-research-agent-skills-duo.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-research-agent-skills-duo/gh-research-agent-skills-duo.html</guid>
+      <pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>K-Dense 的 177 个科研技能与 ARS 的 5 个多 agent 流程都在六万星量级。前者的论文自陈没有任务级评测，后者的文档自陈伪造也能通过检查。选谁取决于你要覆盖广度还是流程闸门。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>5.1万星、3475个技能：六成需谨慎却不拦截</title>
+      <link>https://expectopatronus00.github.io/post/gh-sickn33-agentic-awesome-skills/gh-sickn33-agentic-awesome-skills.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-sickn33-agentic-awesome-skills/gh-sickn33-agentic-awesome-skills.html</guid>
+      <pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>AAS 收录 3475 个技能，其中 1860 个标 critical、151 个标 offensive。但 AAS Core 明说不用风险标签排序或排除技能，语义适配不提供认证，装什么全由 agent 自己挑。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>16.3万星、23个栈：设计技能数据跑在版本前面</title>
+      <link>https://expectopatronus00.github.io/post/gh-nextlevelbuilder-ui-ux-pro-max-skill/gh-nextlevelbuilder-ui-ux-pro-max-skill.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-nextlevelbuilder-ui-ux-pro-max-skill/gh-nextlevelbuilder-ui-ux-pro-max-skill.html</guid>
+      <pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>nextlevelbuilder/ui-ux-pro-max-skill 是一套本地设计检索技能：89 行风格、141 条 UX 指南、23 份栈内数据，靠 CLI 装进 26 类助手。README 写 22 栈，版本停在 2.15.0，数据却核到 11 月。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>12.4万星对6.6万星：两份技能包，测的不是一回事</title>
+      <link>https://expectopatronus00.github.io/post/gh-agent-skills-duo/gh-agent-skills-duo.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-agent-skills-duo/gh-agent-skills-duo.html</guid>
+      <pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>addyosmani/agent-skills 把验证做成 CI 里的三层 eval，coreyhaines31/marketingskills 把触发率交给真模型跑。两份 MIT 技能包都公开自家失败数字，选谁取决于你要闸门还是要抽样。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>5.8万星、22个月空窗：PrivateGPT 不跑模型</title>
+      <link>https://expectopatronus00.github.io/post/gh-zylon-ai-private-gpt/gh-zylon-ai-private-gpt.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-zylon-ai-private-gpt/gh-zylon-ai-private-gpt.html</guid>
+      <pubDate>Thu, 10 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>PrivateGPT 把本地推理服务器包成一层 Claude API 形状的开源应用 API：57,680 星、1.0.1 版，支持带引用检索、MCP 与内置数据库工具。但 Skills 仍标 basic，prompt caching 与 OAuth 不支持，默认不开鉴权。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>4.2万星、273个插件：157个不在本仓</title>
+      <link>https://expectopatronus00.github.io/post/gh-github-awesome-copilot/gh-github-awesome-copilot.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-github-awesome-copilot/gh-github-awesome-copilot.html</guid>
+      <pubDate>Thu, 10 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>github/awesome-copilot 是 GitHub 账号托管的社区目录：474 个技能、225 个 agent、196 份指令，插件市场 273 个条目里 157 个指向第三方仓库。外部插件要过审核与锁定提交，但许可与出身差异仍然留在流程里。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>4.8万星 CowAgent：自进化默认开着，文档说关着</title>
+      <link>https://expectopatronus00.github.io/post/gh-zhayujie-cowagent/gh-zhayujie-cowagent.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-zhayujie-cowagent/gh-zhayujie-cowagent.html</guid>
+      <pubDate>Thu, 10 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>48,306 星的 CowAgent 把长期记忆、自进化与一行安装写在 README 首屏。但代码、安装脚本和文档给出三个默认值：复盘默认开启，权限起点随安装路径变化，文档却写关闭。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1万星、33版对齐：DS Bot 把沙箱缺口写明</title>
+      <link>https://expectopatronus00.github.io/post/gh-fei-craft-ds-bot/gh-fei-craft-ds-bot.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-fei-craft-ds-bot/gh-fei-craft-ds-bot.html</guid>
+      <pubDate>Wed, 09 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>DS Bot 把 DeepSeek Harness 变成一支长驻 bot 团队：10,223 星、33 个正式版与变更日志逐条对齐。但安全文档写明插件层级不产生沙箱、私聊 bot 不是系统隔离，密钥注入只是暴露最小化。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>7,197 星、116 倍：快的是被证明的 5%</title>
+      <link>https://expectopatronus00.github.io/post/gh-el4cteo-fast-anything/gh-el4cteo-fast-anything.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-el4cteo-fast-anything/gh-el4cteo-fast-anything.html</guid>
+      <pubDate>Wed, 09 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>fast-anything 让编码 agent 只把最慢的函数移植成 Rust：扫描按 2% 门槛筛热点，录下最多 500 次真实调用，回放一致才允许开启。README 的 116 倍是 12 线程例题，另有仿冒域名分发挖矿包。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>8,575 星对 5,205 星：省钱的数字，分母不一样</title>
+      <link>https://expectopatronus00.github.io/post/gh-token-cost-duo/gh-token-cost-duo.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-token-cost-duo/gh-token-cost-duo.html</guid>
+      <pubDate>Wed, 09 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>一个把仓库事实、工具裁剪与卡死干预做成插件，按缓存价格和自身调用计费；另一个把搜索、编辑、检查打包成本地 MCP 工具，按自定义动作估算配额。两份省钱数字不能直接相减。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2 天、3000 美元：DataCat 开源的是成品，不是过程</title>
+      <link>https://expectopatronus00.github.io/post/gh-replit-datacat/gh-replit-datacat.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-replit-datacat/gh-replit-datacat.html</guid>
+      <pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Replit 用 agent 集群两天、3000 美元造出自托管监控平台 DataCat，22 天 726 星开源。默认 Postgres 存 1 亿条 span 占 63.7GB，换 ClickHouse 要清空重来。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.05万星、24版：OpenFilm 的技能只有581字节</title>
+      <link>https://expectopatronus00.github.io/post/gh-openfilm-openfilm/gh-openfilm-openfilm.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-openfilm-openfilm/gh-openfilm-openfilm.html</guid>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>OpenFilm 把一部片子定义成文件夹和 film.html，每个镜头都是网页，任何编码 Agent 都能写。10,553 星、65 天 24 个版本，但装进 Agent 的 SKILL.md 只有 581 字节，真正的 31,819 字节要跑一次命令行才打印出来；格式规范还标着 0.1 draft。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.6 万星、80 倍：Kiri 的快只写在 macOS 一格</title>
+      <link>https://expectopatronus00.github.io/post/gh-libracoder-kiri/gh-libracoder-kiri.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-libracoder-kiri/gh-libracoder-kiri.html</guid>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Kiri 用 36 天拿到 16,756 星：Rust 写的容器运行时，走 Docker Engine API，macOS 上起容器 2.55 ms 对 213 ms。但 80 倍是 10-24 单跑的一格，等资源重测是 53 倍，CLI 只有 8 倍；公开链接要 GitHub 登录，Windows 安装包还没签名。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3.4 万星、263 种格式：装完默认只看得到 170 种</title>
+      <link>https://expectopatronus00.github.io/post/gh-knifelemon-filee/gh-knifelemon-filee.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-knifelemon-filee/gh-knifelemon-filee.html</guid>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+      <category>杂项</category>
+      <description>Filee 用拖拽圆盘做本地格式转换，70 天 34,759 星。仓库简介写 263 种格式，README 写 270 种，注册表里 322 个；默认字段开关下只看得到 170 个，「不需要 Office」的代价是 1 GB 可选引擎。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>2.2万星、39天：5.41倍里3秒是IDM的启动</title>
+      <link>https://expectopatronus00.github.io/post/gh-anefzaoui-misterdownloadmanager/gh-anefzaoui-misterdownloadmanager.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-anefzaoui-misterdownloadmanager/gh-anefzaoui-misterdownloadmanager.html</guid>
+      <pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate>
+      <category>杂项</category>
+      <description>Mister Download Manager 建库 39 天收下 22,120 星：纯 Rust 重写 IDM 版式，8 个 release、85 万次下载。README 挂的 5.41 倍测在本地回环，68.9% 的差距来自 IDM 启动那 3 秒，限速后传输只剩 1.12 倍。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>7.5 万星、2 小时 3 块钱：默认参数先把账翻倍</title>
+      <link>https://expectopatronus00.github.io/post/gh-jingyaogong-minimind/gh-jingyaogong-minimind.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-jingyaogong-minimind/gh-jingyaogong-minimind.html</guid>
+      <pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 基础设施</category>
+      <description>jingyaogong/minimind 用 64M 参数讲完从 0 训 LLM：预训练 1.21 小时、SFT 1.10 小时，合计 2.31 小时约 3.0 元。但两个脚本默认 epochs=2，8GB 卡上还会静默塌到 1,800 tokens/s。75,899 星，22 个 Python 文件。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>4.3 万星 Lightpanda：九倍快来自并发，不是单实例</title>
+      <link>https://expectopatronus00.github.io/post/gh-lightpanda-io-browser/gh-lightpanda-io-browser.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-lightpanda-io-browser/gh-lightpanda-io-browser.html</guid>
+      <pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>Lightpanda 用 Zig 从零写无头浏览器，42,941 星、AGPL-3.0。README 说比 Chromium 快 9 倍、轻 16 倍，数字取自 25 进程对 25 标签页那一行；单实例只有 1.6 倍，基准还停在 2026-01-21 的提交。（转载 · 来源：微信）</description>
+    </item>
     <item>
       <title>PD 分离不是免费午餐：KV 要搬，权重得存两份</title>
       <link>https://expectopatronus00.github.io/post/ai-pd-disaggregation/ai-pd-disaggregation.html</link>

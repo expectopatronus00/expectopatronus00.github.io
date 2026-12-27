@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.05万星SoduWork：验收要人签字，进度表却没人复核 · EXPECTOPATRONUS</title>
+    <meta name="description" content="SoduWork 把验收标准、独立 AI 复核和人工签字做成请求流程，7 个 harness 自托管编排。但仓库根目录的修复进度表自报 58 个问题、45 个待修，实际列了 56 个，抽查的 15 个待修已全部关闭；73 个 PR 对 16 个 issue。治理是产品卖点，不是仓库现状。" />
+    <meta name="keywords" content="Agent, 自托管, MCP, 多 harness, 开源" />
+    <meta property="og:title" content="1.05万星SoduWork：验收要人签字，进度表却没人复核" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="SoduWork 把验收标准、独立 AI 复核和人工签字做成请求流程，7 个 harness 自托管编排。但仓库根目录的修复进度表自报 58 个问题、45 个待修，实际列了 56 个，抽查的 15 个待修已全部关闭；73 个 PR 对 16 个 issue。治理是产品卖点，不是仓库现状。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-mdiri-ai-soduwork/gh-mdiri-ai-soduwork.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-mdiri-ai-soduwork/gh-mdiri-ai-soduwork.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-mdiri-ai-soduwork/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.05万星SoduWork：验收要人签字，进度表却没人复核","description":"SoduWork 把验收标准、独立 AI 复核和人工签字做成请求流程，7 个 harness 自托管编排。但仓库根目录的修复进度表自报 58 个问题、45 个待修，实际列了 56 个，抽查的 15 个待修已全部关闭；73 个 PR 对 16 个 issue。治理是产品卖点，不是仓库现状。","image":"https://expectopatronus00.github.io/post/gh-mdiri-ai-soduwork/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-mdiri-ai-soduwork/gh-mdiri-ai-soduwork.html"},"datePublished":"2026-12-17","dateModified":"2026-12-17"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 团队 Agent 工作台</div>
+      <h1>1.05万星SoduWork：验收要人签字，进度表却没人复核</h1>
+      <p>12 月 17 日，mdiri-ai/SoduWork 有 10,480 星、1,053 fork、89 个未结项。README 把「请求以提问人签字结束」写在首页：验收标准、独立复核、人工决定。但根目录那份修复进度表，自己没走完这套流程。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-17</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.05万星SoduWork：验收要人签字，进度表却没人复核 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：1.05 万星的 SoduWork，把「签字」写进请求</h2>
+<p><strong>12 月 17 日复核：mdiri-ai/SoduWork 有 10,480 星、1,053 fork、89 个未结项，最后推送就在今天。</strong></p>
+<p>它 2026 年 10 月 29 日建仓，MIT 许可，主语言 JavaScript，订阅 22 人。README 首页挂着 TrendShift 日榜第一的徽章。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>10,480 / 1,053</td></tr>
+<tr><td>未结项 / 订阅</td><td>89（16 issue + 73 PR）/ 22</td></tr>
+<tr><td>建仓 / 推送</td><td>2026-10-29 / 2026-12-17</td></tr>
+<tr><td>Release / tag</td><td>v1.14.2（12-10、18 资产）/ 11</td></tr>
+<tr><td>顶层条目 / 贡献者</td><td>29（9 目录 + 20 文件）/ 68</td></tr>
+</tbody>
+</table>
+<p>README 第一句不是「更快的 agent」，而是一句流程定义：聊天以回答结束，SoduWork 的请求以提问人签字结束。</p>
+<p>这句话不是修辞。<span class="hl">验收标准、独立复核、人工签字</span>被做成了每个请求的三个必备环节，而不是写在提示词里的建议。</p>
+<p>它把 Pi、OpenCode、DeepSeek Harness 等 7 个 harness 装进同一工作台，自托管，用统一适配器接口接入。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：请求即规格，执行与签字分在两处</h2>
+<p><strong>它不替代 harness，而是把 harness 当执行器：<span class="hl">人和 AI 的复核被放进同一条流水线</span>。</strong></p>
+<p>README 的流程图分七步，每一步都落在同一个共享 issue 池里，而不是散落在聊天记录中。</p>
+<ol>
+<li><strong>提出</strong>：人写一个请求，AI 补验收标准。</li>
+<li><strong>分派</strong>：给自己、同事或某个 agent。</li>
+<li><strong>执行</strong>：受理人的 agent 带团队插件干活。</li>
+<li><strong>复核</strong>：另一套模型按标准逐条检查。</li>
+<li><strong>签字</strong>：提问人看证据后确认。</li>
+<li><strong>复用</strong>：把这次做对的方法存成插件。</li>
+<li><strong>回流</strong>：插件经评审后供团队复用。</li>
+</ol>
+<p>harness 与模型是两件事。Pi 内置，OpenCode 等走原生适配器，DeepSeek Harness、Qwen Code、Kimi Code、Codex Harness 走 ACP。</p>
+<p>切换 harness 时历史和工位目录保留。agent 之间不会自行转交工作，流转只按插件和受理人设定的路径走。</p>
+<p>协作分五层，README 逐层写清谁做决定，避免把「多 agent」当成一句笼统口号。</p>
+<ul>
+<li><strong>harness 层</strong>：OpenCode、Qwen Code 自己起子 agent 探索代码或拆任务。</li>
+<li><strong>单一方法层</strong>：Skill 或插件规定步骤、规则与完成标准。</li>
+<li><strong>组合方法层</strong>：插件工作流为每步选 harness、Skill 和模型。</li>
+<li><strong>人与 agent 层</strong>：请求转给同事，同事的 agent 执行，提问人签字。</li>
+<li><strong>并行层</strong>：Hub 让不同 issue 在不同 agent 或云 runner 上同时跑。</li>
+</ul>
+<table>
+<thead><tr><th>能力</th><th>普通 Skill</th><th>SoduWork 插件</th></tr></thead>
+<tbody>
+<tr><td>分步骤流程</td><td>✗</td><td>✓</td></tr>
+<tr><td>切换 harness</td><td>✗</td><td>✓</td></tr>
+<tr><td>验收标准 + 签字</td><td>✗</td><td>✓</td></tr>
+<tr><td>版本化</td><td>✗</td><td>✓</td></tr>
+<tr><td>评审、授权、撤销</td><td>可配置</td><td>✓</td></tr>
+</tbody>
+</table>
+<p>插件先评审再共享，可按团队或个人授权、可撤销；角色、用量、成本和审计记录都留在自建的 Hub 里。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：一份进度表，三处对不上的数字</h2>
+<p><strong>仓库根目录那份 fix_58_issues_progress.md，自己就违反了它主张的流程：<span class="hl">数字对不上，也没人复核</span>。</strong></p>
+<p>文件标题是「LUCAS-LYX025 Issue 修复进度报告」，自述总 58、已修 13、待修 45，把阻塞写成 GitHub SSH 连接失败。</p>
+<table>
+<thead><tr><th>口径</th><th>报告自述</th><th>实际列出 / 现状</th></tr></thead>
+<tbody>
+<tr><td>issue 总数</td><td>58</td><td>56 个不同编号</td></tr>
+<tr><td>已修复</td><td>13</td><td>16 个，对应 4 次提交</td></tr>
+<tr><td>待修复</td><td>45</td><td>40 个；抽查 15 个已全部关闭</td></tr>
+<tr><td>跨组织安全问题</td><td>6</td><td>6 个，抽查全部关闭</td></tr>
+</tbody>
+</table>
+<p>我按报告列出的编号抽查了 15 个，包括 6 个跨组织安全问题在内，目前全部是 closed；章节标题仍写着「待修复」。</p>
+<p>报告的分支是 fix/lucas-unfixed-issues，基础提交 5c06efde1，停在 4 次提交。现在仓库 issue 序号已到 1971，这份手写表停在 620–737 那一批。</p>
+<p>把根目录的文件当现状，会高估待修工作量。它更像一张没撤下的旧工单，而不是被流程复核过的产物。</p>
+<p>另一个反差在未结项构成：73 个是 PR，只有 16 个是 issue。<span class="hl">闸门很齐，但待合并的 PR 是待修 issue 的四倍多</span>。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先选连接哪台 Hub，再谈验收</h2>
+<p><strong>部署上第一件事是选 Hub：<span class="hl">源码默认回环地址，打包客户端默认连托管服务</span>。</strong></p>
+<p>三条路径按数据落点分开，都支持在登录页保存自己的 Hub 地址，保存值优先于默认值。</p>
+<table>
+<thead><tr><th>路径</th><th>启动方式</th><th>默认连接</th></tr></thead>
+<tbody>
+<tr><td>源码</td><td><code>sh start.sh --desktop</code></td><td>127.0.0.1:18989</td></tr>
+<tr><td>打包客户端</td><td>Releases 下载 exe / dmg / deb</td><td>service.soduwork.ai</td></tr>
+<tr><td>Docker 团队部署</td><td><code>python3 ops/self-host/deploy.py up</code></td><td>自建 Hub + PostgreSQL</td></tr>
+</tbody>
+</table>
+<p>源码启动建议 Python 3.12.x 与 Node 22.x（22.19.0 起），首次运行给 admin 设 12–128 位密码。Pi 内置，其余按需装。</p>
+<p>已填 API Key 还要单独在模型目录里加一条 Chat model，只存服务凭据不会生成可选模型；Codex 用自己的账号登录。</p>
+<p>连接探测成功也不保证推理成功，余额、模型权限和协议支持仍会影响首条消息。Agent 列表为空要查 Runner 连接，模型列表为空要查模型是否已启用。</p>
+<p>客户端每六小时查一次更新；Hub 计量包含会话 ID、标题、模型标识、token 与成本计数、时间戳。</p>
+<p>open-source.md 写明这两项没有单独开关，想让流量留在自己环境，只能把 Connection 指向自建 Hub。</p>
+<p>自动升级还要自己建信任链。<code>client/update-trust.json</code> 与后端对应文件默认不信任任何签名公钥，需配 Ed25519 公钥和 <code>SODUWORK_CLIENT_SIGNING_KEY_ID</code>。</p>
+<p>未配信任时客户端拒绝自动下载安装；私钥不进源码与安装包。升级通道只有 stable 与 beta，随安装包身份固定。</p>
+<p>skills/ 下 38 个技能目录，开发目录表把 27 个分给四个来源：SoduWork 2、Matt Pocock 10、Anthropic 1、Superpowers 14。</p>
+<p>技能只是说明文件；浏览器与桌面操作另需运行时和设备权限，computer-use 目前只覆盖 Windows 桌面。</p>
+<p>技能默认对组织全员可用，管理员可关闭；数据库只存版本化访问策略，不复制技能正文。导入的外部包需单独批准，不会继承同名内置技能的默认权限。</p>
+<p>还有一处容易踩：只更新 Hub 不会升级已装桌面的内置文件，打包客户端与 Runner 要重建更新才能拿到新技能。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：治理是卖点，不是仓库现状</h2>
+<p><strong>把卖点和仓库现状分开看，<span class="hl">它交付的是一套可自建的治理流程，不是一套已自证的治理结果</span>。</strong></p>
+<p>README 自己标注 public beta，并写明评估后再用于生产。这句话比首页的榜单徽章更值得先读。</p>
+<p>已知边界也写得直白：云端接力搬的是工作文件、对话和目标，不带运行中的进程与浏览器会话，服务器要自己准备。</p>
+<p>SECURITY.md 明说不承诺响应期限，也不承诺旧版本长期支持；10 月 24 日依赖审计为零发现，但公告库会变，每次发版要重跑。</p>
+<p>公开源码范围排除了移动端、内部产品、品牌设计源、非公开业务插件、集群配置与签名凭据；源码包不等于全量产品。</p>
+<p>发版也有门禁：Client 与 Hub 的合并流程只生成 Draft Release 供内部测试，不会自动公开发布。工作流文件存在，不等于它已在 GitHub 跑成功。</p>
+<p>安全报告走 GitHub Security 私有表单或 security@soduwork.ai，不进公开 issue；文档明确建议在隔离环境复现，不要上传真实 token 或会话。</p>
+<div class="info-box">
+<p>数据核对（2026-12-17）：</p>
+<ul>
+<li>仓库身份：10,480★ / 1,053 fork / 89 未结（16 issue + 73 PR）/ 22 订阅。</li>
+<li>时间线：10-29 建仓，12-17 推送；v1.14.2 于 12-10 发布、18 资产，11 个 tag。</li>
+<li>体量：顶层 29 项（9 目录 + 20 文件）/ 68 贡献者，首位 671 次提交。</li>
+<li>技能：skills 42 项（4 文件 + 38 目录）；目录表 27 个技能来自 4 个来源。</li>
+<li>进度表：自述 58 / 13 / 45，实列 56 / 16 / 40；抽查 15 个待修已全关。</li>
+<li>安全政策：无响应期限、无旧版本支持；依赖审计记录日期 2026-10-24。</li>
+</ul>
+<p>核对时间：2026-12-17。</p>
+</div>
+<p>判断落在这里：适合已经愿意自建 Hub、确实需要「谁验收、谁签字」留痕的团队；想要开箱即用的安全承诺，这份没撤下的进度表和没有 SLA 的安全政策，说明还没到那一步。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>一个把验收标准、AI 复核与人工签字做进请求流程的团队自托管 agent 工作台。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/mdiri-ai/SoduWork" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/mdiri-ai/SoduWork" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">SoduWork</span>
+        <span class="pd">repo · MIT / 10,480 星 / JavaScript</span>
+      </a>
+      <a class="plat-card" href="https://soduwork.ai" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官网</span>
+        <span class="pd">product · 演示与团队版入口</span>
+      </a>
+      <a class="plat-card" href="https://dev.soduwork.ai" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">开发者文档</span>
+        <span class="pd">docs · 部署 / 插件 / harness 指南</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E8%87%AA%E6%89%98%E7%AE%A1">#自托管</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E5%A4%9A%20harness">#多 harness</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">资料来源：GitHub 仓库 mdiri-ai/SoduWork 的 API 元数据、README、AGENTS.md、SECURITY.md、docs/release-scope.md、docs/open-source.md、skills/README.md 与根目录 fix_58_issues_progress.md（核对时间 2026-12-17）。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

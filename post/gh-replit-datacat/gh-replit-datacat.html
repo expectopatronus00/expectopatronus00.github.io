@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2 天、3000 美元：DataCat 开源的是成品，不是过程 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Replit 用 agent 集群两天、3000 美元造出自托管监控平台 DataCat，22 天 726 星开源。默认 Postgres 存 1 亿条 span 占 63.7GB，换 ClickHouse 要清空重来。" />
+    <meta name="keywords" content="GitHub, 开源, 可观测性, Agent" />
+    <meta property="og:title" content="2 天、3000 美元：DataCat 开源的是成品，不是过程" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Replit 用 agent 集群两天、3000 美元造出自托管监控平台 DataCat，22 天 726 星开源。默认 Postgres 存 1 亿条 span 占 63.7GB，换 ClickHouse 要清空重来。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-replit-datacat/gh-replit-datacat.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-replit-datacat/gh-replit-datacat.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-replit-datacat/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2 天、3000 美元：DataCat 开源的是成品，不是过程","description":"Replit 用 agent 集群两天、3000 美元造出自托管监控平台 DataCat，22 天 726 星开源。默认 Postgres 存 1 亿条 span 占 63.7GB，换 ClickHouse 要清空重来。","image":"https://expectopatronus00.github.io/post/gh-replit-datacat/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-replit-datacat/gh-replit-datacat.html"},"datePublished":"2026-12-09","dateModified":"2026-12-09"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 可观测性</div>
+      <h1>2 天、3000 美元：DataCat 开源的是成品，不是过程</h1>
+      <p>2026 年 11 月 17 日，Replit 开源了自建的监控平台 DataCat：两天、3000 美元、一个 agent 集群造完。仓库 22 天拿到 726 星，只有 10 次提交，没有 release，也没有 issue 入口。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-09</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2 天、3000 美元：DataCat 开源的是成品，不是过程 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>726 星、10 次提交：Replit 把 agent 两天造出来的监控平台开源了。</strong></p>
+<p>2026 年 11 月 17 日，Replit 在发布 Missions 的同一天开源了 DataCat——一套自托管的可观测性平台，指标、日志、链路、看板、告警都在一处。</p>
+<p>博客把造价写得很直白：两天、3000 美元预算，一个 agent 集群按 Mission Contract 定的目标，把平台、采集 agent 和两套追踪库一起做完。</p>
+<p>仓库这边是另一副样子：726 星、73 个 fork，22 天，Apache-2.0，TypeScript 写成，237 个文件、1.79 MB。</p>
+<table>
+<thead><tr><th>字段</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>创建 / 最后推送</td><td>2026-11-17 / 2026-12-06</td></tr>
+<tr><td>星标 / fork</td><td>726 / 73</td></tr>
+<tr><td>提交 / 贡献者账号</td><td>10 / 5</td></tr>
+<tr><td>PR / issue</td><td>11（2 个开着）/ 0</td></tr>
+<tr><td>release / tag</td><td>0 / 0</td></tr>
+<tr><td>许可 / 语言</td><td>Apache-2.0 / TypeScript</td></tr>
+<tr><td>文件 / 体积</td><td>237 / 1.79 MB</td></tr>
+<tr><td>默认分支</td><td>develop</td></tr>
+</tbody>
+</table>
+<p>10 次提交覆盖 11-17 到 11-30，第一条就叫 Initial commit。<span class="hl">代码是成品，历史被压成了快照</span>。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 它是什么</h2>
+<p><strong>它不是另一个 Grafana：一个 Node 进程同时当 API、界面、安装器和下载站。</strong></p>
+<p>README 的功能清单分六块，全跑在同一个进程里：</p>
+<ul>
+<li>指标浏览器、公式、看板与主机图</li>
+<li>可搜索日志，带分面、实时 tail 与链路关联</li>
+<li>APM 服务目录、链路浏览器与瀑布图</li>
+<li>指标 / 日志 / 链路监控，webhook 与 Slack 通知</li>
+<li>组织、本地账号、一次性邀请、API 与应用密钥</li>
+<li>OpenTelemetry Collector 主机 agent，Node 与 Python 埋点库</li>
+</ul>
+<p>接入层比功能更值得看。它同时吃 OTLP/HTTP 和 Datadog 的 intake：除 <code>/v1/traces</code>、<code>/v1/metrics</code>、<code>/v1/logs</code>，还有一套 <code>/otlp/v1/*</code> 别名。</p>
+<p>Datadog Agent 只测了两个版本，7.56.2 与 7.85.4。7.57 到 7.84 未逐个测，读不了的链路格式直接回 422，<span class="hl">不会静默吞成 202</span>。</p>
+<p>存储是分开的：账号、看板、监控项永远在 PostgreSQL；span、日志、指标按 <code>DATACAT_STORAGE</code> 走 Postgres 或 ClickHouse。</p>
+<p>采集端是一份 OpenTelemetry Collector 发行版，版本 0.1.0，钉在 Collector 0.165。装完默认只监听本机：OTLP 的 4317 与 4318、Datadog 兼容的 8126、StatsD 的 8125。</p>
+<p>配置在 <code>/etc/datacat/datacat.yaml</code>，权限 0600，因为里面存着 API key；<code>config</code> 子命令默认打码，要看得显式加 <code>--show-secrets</code>。</p>
+<p>丢包也能查：<code>/api/v1/intake/stats</code> 按接入路径列出存了多少条、丢了多少条，从服务启动算起。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 三个吞吐，三种口径</h2>
+<p><strong>同一份仓库给出三套吞吐，最大的那个在博客里：49,000。</strong></p>
+<p>博客的表格写 49,000 traces/秒、405,100 个指标点/秒，都是 Postgres 存储；对照对象是用同一句提示词在 Claude Code 里造的版本，博客说快 5 倍与近 2 倍。</p>
+<p>仓库自己的基准在 <code>bench/kit</code>，11 月 14 日跑，4 vCPU / 11 GB 单机，每个答案都对着已知值核过：</p>
+<table>
+<thead><tr><th>项目</th><th>Postgres</th><th>ClickHouse</th></tr></thead>
+<tbody>
+<tr><td>指标写入（10 万序列）</td><td>336,699 点/秒</td><td>167,533 点/秒</td></tr>
+<tr><td>日志写入（10 万条）</td><td>110,616 条/秒</td><td>10,884 条/秒</td></tr>
+<tr><td>链路写入（10 万 span）</td><td>45,244 span/秒</td><td>6,320 span/秒</td></tr>
+<tr><td>span 检索中位</td><td>10 ms</td><td>62 ms</td></tr>
+<tr><td>写完到可查</td><td>3.9 秒</td><td>0.2 秒</td></tr>
+</tbody>
+</table>
+<p>两处对不上。博客写 49,000「traces/秒」，仓库基准是 45,244「span/秒」；一次链路 5 个 span，若真是 4.9 万条链路就是 24.5 万 span/秒，五倍于自家数字。</p>
+<p>第二套是 11 月 11 日的压测：200 台主机、50 个服务、每秒 2,410 个 span 加 408 条日志，跑十分钟，写入零丢失，p99 在 97 到 193 毫秒。</p>
+<p>第三套是同一台机器上的三小时浸泡：2,606 万条 span、440 万条日志、331 万个指标点，9 万次请求 0 错误，平均 2,412 span/秒。</p>
+<p>博客最抓人的那个数字也留了原始输出：故意注入一个数据库 bug，webhook 在 38 秒到达，监控项 40 秒进 Alert，目标线是 60 秒。</p>
+<p><span class="hl">瞬时吞吐和持续负载差 20 倍</span>，这是选型时唯一要记住的一格。存储成本差得更实在：</p>
+<table>
+<thead><tr><th>维度</th><th>postgres（默认）</th><th>clickhouse</th></tr></thead>
+<tbody>
+<tr><td>1.02 亿条 span 占盘</td><td>63.7 GB</td><td>4.6 GB</td></tr>
+<tr><td>7 天聚合</td><td>秒到分钟，部分页面 OOM</td><td>快 9–20 倍</td></tr>
+<tr><td>窄查询（单服务报错）</td><td>毫秒级</td><td>数百毫秒</td></tr>
+<tr><td>过载时</td><td>变慢，保住数据</td><td>保持快，可能重置少量连接</td></tr>
+</tbody>
+</table>
+<p>压测还记下了六个坑，都是先坏后修：</p>
+<ul>
+<li>高基数指标让写入停摆，每条新序列各等一次 WAL 落盘</li>
+<li>APM 页面扫范围内全部原始 span，改成按分钟预聚合</li>
+<li>主机列表要扫最近一小时的 span 才知道服务分布，补了一张表</li>
+<li>链路指标按主机分键，裂成 43.5 万个序列</li>
+<li><code>status:error</code> 查询用不上索引，改成走部分索引</li>
+<li>下游面板要 join 十五分钟内的每个 span，改成取最近两千条</li>
+</ul>
+<p>剩两条不修的写进了文档：六万序列以上的高基数查询约 2 秒，SQL 下推试过更慢就回滚了；单台 4 vCPU 的 Postgres 大约扛 2,400 span/秒加 400 条日志/秒。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>装起来是六条命令，但存储必须在灌数据之前定。</strong></p>
+<p>Compose 那条路最短：克隆、复制 <code>.env.example</code>、用 openssl 换掉两个密钥、建 <code>downloads/</code> 目录、<code>docker compose up -d --build</code>，再开 3000 端口建管理员。</p>
+<p>首次启动要 setup token，打印在 <code>docker compose logs datacat | grep "setup token"</code> 里；邀请同事之前，先把 <code>PUBLIC_URL</code> 设成外部可达的 HTTPS 地址。</p>
+<p>从源码跑也不复杂：Node 22.15 以上、pnpm 10.11.0、Postgres 14 以上，服务启动时自己迁移 schema，没有独立的前端服务要另起。</p>
+<p>三个默认值要提前知道：</p>
+<ul>
+<li>遥测保留 15 天，Postgres 下每小时删一次过期行</li>
+<li>切存储不搬数据，新存储从空开始，旧数据留在原处</li>
+<li>ClickHouse 要单独起 profile，源码部署需 24.8 以上</li>
+</ul>
+<p>安全边界写在 SECURITY.md 里，没有粉饰：无内置 MFA、无密码重置邮件、无响应 SLA；webhook 默认禁私网地址；<code>X-Forwarded-*</code> 不设 <code>DATACAT_TRUST_PROXY</code> 就当没看见。</p>
+<p>账号层做了基础的几件事：密码加随机盐走 scrypt，登录按 IP 限速，邀请链接一次性、30 天后过期，会话存 Postgres、七天到期、cookie 带 HttpOnly 与 SameSite=Lax。</p>
+<p>还有一处小疏漏：CI 的 push 触发只监听 <code>main</code>，而默认分支是 <code>develop</code>，直接推 develop 不跑流水线，只有 PR 会跑。</p>
+<p>想先看效果，仓库里有 <code>examples/acme-shop</code>：五个服务，三个 Node、两个 Python，配一份 24 KB 的看板 JSON，跑起来就有数据可点。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>能跑是真的；能不能一起改，是另一回事。</strong></p>
+<p>11 个 PR 全部来自三个 Replit 账号和 dependabot，9 个已关闭、2 个还开着。726 星、73 个 fork，没有一条外部贡献，也没有一条 issue。</p>
+<p>CONTRIBUTING 第一句写「Issues and pull requests are welcome」，可 Issues 页是关的，PR 也只有协作者能开。<code>.github</code> 里的 issue 模板还留着，没人能填。</p>
+<p>这不是苛责一个公司项目，问题在读者的预期：README 读起来像社区项目，通道其实是单向的——你能看、能自己改、能私下报安全问题，但不能公开提 bug。</p>
+<p>快照式开源还有一层代价：某段查询为什么这么写、某个阈值为什么定在这里，git 历史里没有答案，只能读代码猜。</p>
+<p>另一件事是证据的时间线，四个日期排下来很清楚：</p>
+<ul>
+<li>压测：2026-11-11</li>
+<li>基准：2026-11-14</li>
+<li>许可证与漏洞审计：2026-11-16</li>
+<li>建仓：2026-11-17</li>
+</ul>
+<p>审计本身不算敷衍：服务端 156 个生产依赖、Node 库 170 个、Python 18 个、agent 369 个 Go 包，已知漏洞 0，1 条 Go 通告落在永不调用的代码里。<span class="hl">证据齐全，过程不可复查</span>。</p>
+<p>证据也不是齐的。博客说 51 项检查全过，<code>bench/evidence</code> 里却写着告警可靠性第一次 14/15，修完之后两次才 15/15；对外只报最终那一版。</p>
+<p>署名同样是后补的。README 里那行「Built using Replit Missions」来自 11 月 23 日的 PR #8，建仓第六天才加上，改动两行。</p>
+<p>博客的对比也要打折看。5 倍、2 倍是单次运行、同机、只比共同功能区，博客自己补了一句「不构成对原厂托管服务的性能结论」。</p>
+<p>我的判断：把它当一份能读、能跑、能自托管的轻量 APM，两天 3000 美元做到这个程度确实少见；但别把它当社区项目投入，也别指望默认配置能扛住生产量。</p>
+</div>
+
+<div class="info-box">
+<p><strong>数据核对</strong>：字段取自 GitHub API、仓库文档与 Replit 博客，核对时间 12-09。</p>
+<ul>
+<li>身份：726 星 / 73 fork，11-17 建仓，12-06 推送，Apache-2.0。</li>
+<li>规模：237 个文件 / 1.79 MB，10 次提交，5 个贡献者。</li>
+<li>协作：11 个 PR（2 开着）/ 0 issue / 0 release，分支 develop。</li>
+<li>造价：2 天、3000 美元（Replit 博客 11-17）。</li>
+<li>基准：11-11 压测 2,410 span/秒；11-14 基准 45,244 span/秒。</li>
+<li>存储：1.02 亿 span 占 63.7 GB（Postgres）/ 4.6 GB（ClickHouse）。</li>
+</ul>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>agent 两天造出的自托管监控平台，Apache-2.0，单进程可跑。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/replit/datacat" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/replit/datacat" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">DataCat</span>
+        <span class="pd">repo · 自托管可观测性 / 726 星</span>
+      </a>
+      <a class="plat-card" href="https://replit.com/blog/introducing-replit-missions" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">Missions 博客</span>
+        <span class="pd">2 天、3000 美元与 51 项检查的原文</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7">#可观测性</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：replit/datacat · GitHub · Apache-2.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

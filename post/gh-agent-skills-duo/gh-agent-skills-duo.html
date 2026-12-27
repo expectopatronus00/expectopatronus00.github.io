@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>12.4万星对6.6万星：两份技能包，测的不是一回事 · EXPECTOPATRONUS</title>
+    <meta name="description" content="addyosmani/agent-skills 把验证做成 CI 里的三层 eval，coreyhaines31/marketingskills 把触发率交给真模型跑。两份 MIT 技能包都公开自家失败数字，选谁取决于你要闸门还是要抽样。" />
+    <meta name="keywords" content="GitHub, 开源, Agent, Skill, 评测" />
+    <meta property="og:title" content="12.4万星对6.6万星：两份技能包，测的不是一回事" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="addyosmani/agent-skills 把验证做成 CI 里的三层 eval，coreyhaines31/marketingskills 把触发率交给真模型跑。两份 MIT 技能包都公开自家失败数字，选谁取决于你要闸门还是要抽样。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-agent-skills-duo/gh-agent-skills-duo.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-agent-skills-duo/gh-agent-skills-duo.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-agent-skills-duo/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"12.4万星对6.6万星：两份技能包，测的不是一回事","description":"addyosmani/agent-skills 把验证做成 CI 里的三层 eval，coreyhaines31/marketingskills 把触发率交给真模型跑。两份 MIT 技能包都公开自家失败数字，选谁取决于你要闸门还是要抽样。","image":"https://expectopatronus00.github.io/post/gh-agent-skills-duo/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-agent-skills-duo/gh-agent-skills-duo.html"},"datePublished":"2026-12-12","dateModified":"2026-12-12"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>12.4万星对6.6万星：两份技能包，测的不是一回事</h1>
+      <p>12.4 万星的 addyosmani/agent-skills 与 6.6 万星的 marketingskills 都把流程写进 SKILL.md。前者把验证做成 CI 三层 eval，后者让真模型测触发率；星标不是验收单。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-12</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="12.4万星对6.6万星：两份技能包，测的不是一回事 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 一件事：两份技能包，两套验收</h2>
+<p><strong>两份包都把工程流程写成 SKILL.md，<span class="hl">能复算的只有各自的验收数字</span>。</strong></p>
+<p>addyosmani/agent-skills 有 124,313 星，做覆盖需求到上线的 26 个技能；coreyhaines31/marketingskills 有 65,904 星，把 CRO、文案、SEO 等写成 53 个技能。两家都是 MIT。</p>
+<p>它们是 11-24 入池的同一批积压候选，今天复核时星标仍在涨：前者最后推送 12-03，后者 12-11。热度没有衰减，但热度说明不了哪份技能真能落地。</p>
+<p>README 也给了两种包装：一个叫生产级工程技能，覆盖从需求到发布的全生命周期；另一个把 CRO、文案、SEO、增长工程写进技能目录，供编码 agent 随时调用。</p>
+<table>
+<thead><tr><th>字段</th><th>agent-skills</th><th>marketingskills</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>124,313 / 12,939</td><td>65,904 / 9,821</td></tr>
+<tr><td>建仓 / 推送</td><td>2026-02-15 / 12-03</td><td>2026-01-15 / 12-11</td></tr>
+<tr><td>技能数</td><td>26（25 生命周期 + 1 元技能）</td><td>53（README 表格逐项可数）</td></tr>
+<tr><td>最新版本</td><td>0.6.19（12-03）</td><td>v2.14.59（12-11）</td></tr>
+<tr><td>许可 / 语言</td><td>MIT / JavaScript</td><td>MIT / JavaScript</td></tr>
+</tbody>
+</table>
+<p>差别藏在目录里：前者有 26 份评测 case、63 份夹具和 38 份 plugin eval 文件；后者有 15 份触发与工具评测文件、186 份测试文件、233 份工具文件。交付物不只是 Markdown。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：先过触发关，才有后面的流程</h2>
+<p><strong>技能写得再细，<span class="hl">模型没选中就等于没装</span>，两家用不同尺子量同一件事。</strong></p>
+<p>agent-skills 的 eval 文档写了三层：Tier 1 查结构、链接、命令与版本；Tier 2 查触发词和路由；Tier 3 让 agent 真按技能执行，逐条核对 expectations。前两层进 CI，第三层按需求跑，消耗 token。</p>
+<p>每层都有明确的检查对象。Tier 1 查 frontmatter、命名、行数预算、引用链接、命令一致性与清单版本；只有 Tier 3 让 agent 真跑一遍，按 expectations 给分。</p>
+<p>Tier 2 用的是词干化 TF-IDF，文档自己叫它 lexical approximation：它查的是描述里有没有用户会说的话，以及两条描述会不会互相压住。通过线是 rank1 不低于 95%，描述相似度到 75% 直接报错。</p>
+<p>marketingskills 走真模型：整包装进 Claude Code，headless 跑 159 条提示，看模型第一个调用的技能对不对。留出的 heldout 集每条 106 题，2.14.9 那轮还有一份全程未读的 heldout4。</p>
+<p>它还会额外装 90 个技能制造拥挤。技能清单预算约 30,000 字符，超出后只显示名字：2.14.3 之前描述合计 42,105 字符，53 个技能里 26 个只剩裸名；砍到 18,662 字符后，裸名降到 0。</p>
+<table>
+<thead><tr><th>对照项</th><th>agent-skills</th><th>marketingskills</th></tr></thead>
+<tbody>
+<tr><td>主要尺子</td><td>结构校验 + 词面路由 + 行为轨迹</td><td>真实模型的首个技能调用</td></tr>
+<tr><td>执行方式</td><td>CI 脚本；行为评测按需跑</td><td><code>claude -p</code>，每题约 $0.05</td></tr>
+<tr><td>闸门</td><td>rank1 ≥95%，相似度 ≥50% 警告</td><td>不设硬线，公布多轮得分</td></tr>
+<tr><td>防过拟合</td><td>每个 case ≥3 正 / 2 负 / 1 行为</td><td>heldout 到 heldout4，留未读集复验</td></tr>
+</tbody>
+</table>
+<p>一个把尺子做成闸门，不达标就红；一个把尺子做成实验报告，看趋势不看单次。都能叫验证，但可信度来源不一样。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：两份文档都写了自己的失败</h2>
+<p><strong>比最好成绩更硬的数字，<span class="hl">是它们主动公布的失效条件</span>。</strong></p>
+<p>agent-skills 的对比文档特地不写星标，理由是全行业引用口径不一。它引用的受控实验只有一个开发者、一个任务：agent-skills 约 8 分钟进入代码，Superpowers 约 12 分钟；验证 7 次对 5 次。</p>
+<p>同一文档接着写，token 效率几乎没有差别，两边都重规划一次；Superpowers 在前置架构推理上投入更多。这是取舍说明，不是基准测试，作者自己标注了样本只有一例。</p>
+<p>eval 文档还记着技能调用的随机性：同一句提示下审查技能 7 次里触发 5 次，TDD 技能只有 2 次；plugin eval 每次都真实扣 token，因此永不进 CI。0.6.19 才补上 docs-cache 钩子的 SSRF 漏洞。</p>
+<p>marketingskills 的触发评测更敢写噪声：同一组 106 题在拥挤条件下连跑三次，得分是 80.2%、84.0%、87.7%。文档直接说，别把几个点的变化当改进。</p>
+<p>它把发布产物也写得很细：v2.14.59 一次带出 162 个附件，分完整源码、Claude Web 与 Perplexity 三种包；Web 包会缩短描述，但保留指令与资源。</p>
+<table>
+<thead><tr><th>自己公布的限定</th><th>数字</th><th>该怎么读</th></tr></thead>
+<tbody>
+<tr><td>agent-skills 受控实验</td><td>1 人 1 任务；8 对 12 分钟；7 对 5 次验证</td><td>说明取向，不说明胜率</td></tr>
+<tr><td>技能触发随机性</td><td>5/7 与 2/7</td><td>单次结果不能当定论</td></tr>
+<tr><td>marketingskills 同题重跑</td><td>80.2% / 84.0% / 87.7%</td><td>几分差异在噪声内</td></tr>
+<tr><td>拥挤判断类提示</td><td>58.5% / 62.3% → 96.2% / 97.2%</td><td>改善来自描述改写，不等于能力翻倍</td></tr>
+</tbody>
+</table>
+<p>它的描述裁剪也踩过坑：为了压字符数删掉的 9 个触发词，包括 Core Web Vitals 和 AlternativeTo，后来又补了回来。README 至今不写技能总数，只列 53 行表格；「55 skills」说的是另一个土耳其语分支。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：按你要验收的对象选</h2>
+<p><strong>别先数技能，<span class="hl">先确认你想让谁替你把关</span>：CI 闸门还是真模型抽样。</strong></p>
+<p>agent-skills 的最短路径是 <code>npx skills add addyosmani/agent-skills</code>；README 说这条命令覆盖 70 多个 agent，数字属于外部的 skills CLI，不是本仓自带的适配目录。仓内只有 Claude、Gemini、Antigravity、Codex 等适配层。</p>
+<p>它有 10 条斜杠命令、5 个评审人格、7 份清单的说法；实际 references 目录是 8 个文件，多出的一份讲 agent-first CLI。每个技能末尾都带反合理化表格和验证条件，这是它最值得抄的结构。</p>
+<p>marketingskills 列了 9 种安装方式。README 提醒：在 agent 会话里直接跑命令，CLI 可能只装到 .agents/skills，Claude Code 不读这个目录，要显式加 <code>-a claude-code</code>。ZIP 安装也不会配置 MCP、凭据和本地 CLI。</p>
+<p>它还有付费合作伙伴制度：Skill Partner 每月 500 美元、Category Partner 每月 1,500 美元，均 6 个月起。治理文件写明赞助「never buys a recommendation」，披露要跟着集成文件一起被复制走。</p>
+<table>
+<thead><tr><th>你的场景</th><th>选谁</th><th>依据</th></tr></thead>
+<tbody>
+<tr><td>团队要统一阶段与质量闸门</td><td>agent-skills</td><td>三层 eval、10 命令、5 人格、每技能 case</td></tr>
+<tr><td>增长场景、要工具接入与披露</td><td>marketingskills</td><td>53 技能、工具注册与赞助边界成文</td></tr>
+<tr><td>关注触发可靠性</td><td>marketingskills</td><td>留下未读盲测集，公开噪声区间</td></tr>
+<tr><td>关心能否进 CI 卡住改动</td><td>agent-skills</td><td>Tier 1/2 免费且自动，阈值明确</td></tr>
+<tr><td>想两套一起当路由器</td><td>都不建议</td><td>元技能会抢命令名和路由逻辑</td></tr>
+</tbody>
+</table>
+<p>混用要克制：一份做主路由，另一份只借单个技能或清单。两家文档都强调 Markdown 不是运行时，拆着装比叠着装更可控。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：星标买不到验收能力</h2>
+<p><strong>两个许可证都写 MIT，<span class="hl">拿到的是代码使用权，不是那套证据</span>。</strong></p>
+<p>提交与贡献者分布也不小：agent-skills 957 次提交、112 名贡献者，作者本人 453 次；marketingskills 1,869 次提交、134 名贡献者，作者 1,264 次，占已统计提交的多数。后者 144 个 release，前者 21 个。</p>
+<p>未结项分别是 117（54 issue + 63 PR）与 26（17 issue + 9 PR）。体量说明有人维护，不等于每个技能都经过行为评测——marketingskills 的 README 就没有基准分数，agent-skills 的行为层也不在 CI 里。</p>
+<ul>
+<li>词面命中不是语义正确：rank1 高只说明描述会被选中，不说明执行结果对。</li>
+<li>真模型评测更贵也更抖：同题三次差 7.5 个点，单次分数不能当验收单。</li>
+<li>赞助披露写得好也不等于无偏：披露只保证可追溯，判断仍要自己抽样。</li>
+</ul>
+<p>我的判断是：把星标当候选名单，把 eval 文档和失败数字当验收依据。要能复跑的证据，不要「22 万星」这种无法复算的合计。</p>
+<p>流程可以借，闸门只能自己装。</p>
+</div>
+
+<div class="info-box">
+<p><strong>数据核对</strong>：源自 GitHub API、完整 tree、README 与评测文档，2026-12-12。</p>
+<ul>
+<li>身份：124,313★/12,939 fork、MIT、02-15 建仓、12-03 推送；65,904★/9,821 fork、MIT、01-15 建仓、12-11 推送。</li>
+<li>版本：0.6.19 / v2.14.59；21 / 144 个 release 与 tag。</li>
+<li>完整树：441/290/1.50 MB；1,155/955/8.26 MB（条目/blob/体积，均 truncated=false）。</li>
+<li>目录：26 SKILL.md + 26 case / 63 fixtures / 38 plugin；53 SKILL.md + 15 eval / 186 tests / 233 tools。</li>
+<li>活跃：957/1,869 提交，112/134 贡献者；未结 117=54+63、26=17+9。</li>
+<li>边界：Tier 2 为词面近似；拥挤条件下同题三次 80.2% / 84.0% / 87.7%。</li>
+</ul>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>两份把流程写成技能、也把验证写进文档的开源包。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">agent-skills</span>
+        <span class="pd">repo · 26 技能 / 三层 eval / 124,313 星</span>
+      </a>
+      <a class="plat-card" href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">marketingskills</span>
+        <span class="pd">repo · 53 技能 / 触发评测 / 65,904 星</span>
+      </a>
+      <a class="plat-card" href="https://github.com/coreyhaines31/marketingskills/blob/main/evals/triggers/README.md" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">触发评测</span>
+        <span class="pd">docs · 未读盲测集与噪声区间</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=Skill">#Skill</a>
+      <a href="../../home/home.html?q=%E8%AF%84%E6%B5%8B">#评测</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">事实核对：GitHub API、完整 git tree、README 与评测文档，2026-12-12。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

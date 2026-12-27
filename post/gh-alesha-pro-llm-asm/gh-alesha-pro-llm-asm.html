@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>9,428星 llm.asm：22GB显存不含11GiB，许可排除Claude · EXPECTOPATRONUS</title>
+    <meta name="description" content="alesha-pro/llm.asm 用纯 x86-64 汇编与手写 SASS 从 UEFI 裸机启动，声称单张 RTX 3090 跑 35B 模型、147–150 tok/s。但 22 GB 显存不含 11 GiB PLE 表，许可证 MITNC-1.0 还把 Claude 写进了排除名单。" />
+    <meta name="keywords" content="裸机推理, Assembly, 开源许可, Qwen" />
+    <meta property="og:title" content="9,428星 llm.asm：22GB显存不含11GiB，许可排除Claude" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="alesha-pro/llm.asm 用纯 x86-64 汇编与手写 SASS 从 UEFI 裸机启动，声称单张 RTX 3090 跑 35B 模型、147–150 tok/s。但 22 GB 显存不含 11 GiB PLE 表，许可证 MITNC-1.0 还把 Claude 写进了排除名单。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-alesha-pro-llm-asm/gh-alesha-pro-llm-asm.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-alesha-pro-llm-asm/gh-alesha-pro-llm-asm.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-alesha-pro-llm-asm/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"9,428星 llm.asm：22GB显存不含11GiB，许可排除Claude","description":"alesha-pro/llm.asm 用纯 x86-64 汇编与手写 SASS 从 UEFI 裸机启动，声称单张 RTX 3090 跑 35B 模型、147–150 tok/s。但 22 GB 显存不含 11 GiB PLE 表，许可证 MITNC-1.0 还把 Claude 写进了排除名单。","image":"https://expectopatronus00.github.io/post/gh-alesha-pro-llm-asm/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-alesha-pro-llm-asm/gh-alesha-pro-llm-asm.html"},"datePublished":"2026-12-23","dateModified":"2026-12-23"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · 裸机推理</div>
+      <h1>9,428星 llm.asm：22GB显存不含11GiB，许可排除Claude</h1>
+      <p>9,428 星、1,405 fork，alesha-pro/llm.asm 在 12 月 23 日仍有推送。它用纯 x86-64 汇编与手写 SM86 SASS 从 UEFI 裸机启动，声称单张 RTX 3090 跑起 Qwen4-35B-A3B、短上下文 147–150 tok/s。但真正该核对的不是吞吐：22 GB 显存装不下全部权重，许可也不是标准 MIT。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-23</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI技术</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="9,428星 llm.asm：22GB显存不含11GiB，许可排除Claude 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：9,428 星的裸机 AI OS，选题池的标题已经过期</h2>
+<p><strong>12 月 23 日复核：alesha-pro/llm.asm 有 9,428 星、1,405 fork，当天仍在推送；它把「零 Linux、零 CUDA」的裸机推理从 0.6B 推到了 35B。</strong></p>
+<p>这条 11 月 26 日进池时记的是「12 KB 汇编跑 Qwen3-0.6B 裸机推理」。27 天后 README 的旗舰换成 Qwen4-35B-A3B，许可也换了一份。选题标题没能跟上仓库，按现状重写。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标</td><td>9,428</td><td>fork</td><td>1,405</td></tr>
+<tr><td>订阅</td><td>82</td><td>未结</td><td>71（25 issue + 46 PR）</td></tr>
+<tr><td>许可证</td><td>NOASSERTION / MITNC-1.0</td><td>语言</td><td>Assembly</td></tr>
+<tr><td>建仓</td><td>2026-11-25</td><td>推送</td><td>2026-12-23</td></tr>
+<tr><td>体积</td><td>10,648 KB</td><td>release / tag</td><td>0 / 0</td></tr>
+</tbody>
+</table>
+<p>积压超过 7 天，按规矩重核热度：星标 9,428，推送日期就是 12 月 23 日，未结 71，贡献者 65 位（首位 alesha-pro 160 次提交）。热度没掉，保留原分 86 照写，不标 stale。</p>
+<p>真正值得拆的不是吞吐，而是两个容易被标题盖过去的前提：22 GB 显存装不下全部模型，以及这份「开源」有明确的排除对象。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：从 UEFI 直接摸到 GPU，显存口径却只算了一半</h2>
+<p><strong><span class="hl">它用纯 x86-64 NASM 与手写 SM86 SASS 绕过操作系统，但「22 GB 跑 35B」里的 11 GiB 表并不在显存。</span></strong></p>
+<p>README 描述的路径是：UEFI 启动后初始化私有页表、PCI BAR0 与 Ampere GMMU，再向 GPU 下发手写 SASS 指令，不加载 Linux、nvidia.ko 或 libc。分屏界面跑在 1280×800 GOP 帧缓冲上，右侧可显示 nvtop HUD 或现场编译的 Tiny C 应用。</p>
+<p>但 Quick Start 自己写明一条关键口径：<code>22 GB</code> 显存不含 PLE N-gram 表，那部分由引擎从系统内存读。loader 会先把整个 GGUF 和 PLE 分片拷进系统 RAM 并常驻，启动 GPU 之前就占住。</p>
+<table>
+<thead><tr><th>存放位置</th><th>内容</th><th>README 给的数</th></tr></thead>
+<tbody>
+<tr><td>显存（RTX 3090）</td><td>权重 + 65,536-token FP16 KV + 缓冲区</td><td>22,398 / 24,576 MiB</td></tr>
+<tr><td>系统内存</td><td>19.1 GiB GGUF（单一连续块）</td><td>约 30.4 GiB 可用内存的一部分</td></tr>
+<tr><td>系统内存</td><td>10.7 GiB PLE N-gram 分片（可分片映射）</td><td>不含在 22 GB 显存里</td></tr>
+</tbody>
+</table>
+<p>也就是说，单张 3090 上的「22,398 / 24,576 MiB」只是显存那一半；要真正启动，还得有约 30.4 GiB 可用系统内存。README 给的 QEMU 实测是 31,100 MiB 能起、31,000 MiB 就停并打印所需容量。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据：七个模块、一份自述性能表</h2>
+<p><strong>仓库里能独立核到的是文件与许可，吞吐数字则全部来自作者自述，没有第三方复跑。</strong></p>
+<table>
+<thead><tr><th>模块</th><th>定位</th><th>文件数</th><th>字节</th></tr></thead>
+<tbody>
+<tr><td>00-engine</td><td>裸机 GPU OS 与静态 GPU 引擎</td><td>724</td><td>13,173,331</td></tr>
+<tr><td>scripts / tests</td><td>权重导出、ISO 构建与校验</td><td>137</td><td>3,223,251</td></tr>
+<tr><td>06-zero-app-os</td><td>零预装应用 CPU 实验 OS</td><td>51</td><td>1,533,841</td></tr>
+<tr><td>04-ring1-kernel-surgeon</td><td>Ring -1 AMD SVM 内核修补</td><td>59</td><td>992,649</td></tr>
+<tr><td>01 / 02 / 03</td><td>CPU 推理、裸机 CPU OS、训练器</td><td>62</td><td>948,106</td></tr>
+<tr><td>07-spec-sass</td><td>SASS 规范与变异实验</td><td>21</td><td>321,137</td></tr>
+</tbody>
+</table>
+<p>完整树 1,422 项、1,280 blob、22,640,369 字节（22.6 MB），扩展名以 .py（337）、.inc（238）、.asm（205）为主；Python 集中在导出脚本与测试，核心引擎仍是汇编。README 给各阶段标了独立体量，可作对照。</p>
+<table>
+<thead><tr><th>阶段</th><th>README 标称体量</th><th>自述亮点</th></tr></thead>
+<tbody>
+<tr><td>01 Qwen3 CPU 推理</td><td>33.2 KiB（33,248 B）</td><td>EPIC 7642 峰值 126.8 tok/s，64/64 贪心对齐 PyTorch</td></tr>
+<tr><td>02 裸机 CPU OS</td><td>50 KiB（50,668 B）</td><td>78–94 ms 冷启动，KVM 16 vCPU 134.9 tok/s</td></tr>
+<tr><td>03 Mini-GPT 训练器</td><td>33.9 KiB（33,872 B）</td><td>27,662 tok/s，21 个张量梯度余弦 1.000000000000</td></tr>
+<tr><td>04 Ring -1 内核修补</td><td>75.4 KiB（75,424 B）</td><td>24 核 NPT 隔离，自述 97.54% pass@1</td></tr>
+<tr><td>05 eBPF LSM 守卫</td><td>21.3 KiB（21,280 B）</td><td>中位钩子延迟 5.65 ms，21,457 条验证指令</td></tr>
+<tr><td>06 零应用实验 OS</td><td>116 KiB（119,256 B）</td><td>19,363 行 NASM，0 预装应用、0 GB 磁盘</td></tr>
+</tbody>
+</table>
+<p>同一份 README 里还列了两条静态 Linux 对照：Qwen3.5-35B-A3B 在 Linux 静态 ELF 下 decode 224.55 tok/s，自称比 llama.cpp CUDA 快 46.3%；Qwen3-0.6B 在裸机 UEFI 下 711.3 tok/s。这些都是作者单方测量，仓库未提供可复跑脚本。</p>
+<table>
+<thead><tr><th>自述指标（单张 RTX 3090，裸机）</th><th>数值</th><th>口径</th></tr></thead>
+<tbody>
+<tr><td>短上下文 decode</td><td>147–150 tok/s，峰值 153.5</td><td>Qwen4-35B-A3B，MTP K=1</td></tr>
+<tr><td>12.2K 上下文 decode</td><td>134.8 tok/s</td><td>长上下文</td></tr>
+<tr><td>Prompt prefill（pp512）</td><td>3,093 tok/s</td><td>HMMA Tensor Core</td></tr>
+<tr><td>手写 SASS 审计</td><td>26,641 槽位 · @0 违规</td><td>作者自述，经 sass-toolchain</td></tr>
+<tr><td>Tiny C 编译</td><td>&lt;1 ms，32 KiB 代码 / 32 KiB 数据</td><td>50 万步守卫，16 个 RAM-FS 槽</td></tr>
+</tbody>
+</table>
+<div class="info-box">
+<p><strong>数据核对：alesha-pro/llm.asm（核对时间 2026-12-23）</strong></p>
+<ul>
+<li>仓库身份：9,428 星 / 1,405 fork / 82 订阅 / 71 未结（25 issue + 46 PR）。</li>
+<li>时间与许可：2026-11-25 建仓 / 2026-12-23 推送 / NOASSERTION（MITNC-1.0）/ Assembly。</li>
+<li>活跃度：65 位贡献者（anon 口径），首位 alesha-pro 160 次；0 release / 0 tag。</li>
+<li>代码规模：完整树 1,422 项 / 1,280 blob / 22,640,369 字节，truncated=false。</li>
+<li>边界：性能数字均为 README 自述，未独立复跑；许可与信任边界核对自 LICENSE / NOTICE / SECURITY.md 原文。</li>
+</ul>
+</div>
+<p>另有一处细节错位：README 的模块表把 eBPF 目录写成 <code>05-ebpf-jit</code>，实际树里是 <code>05-ebpf-jev</code>；顶层 07-spec-sass 也没进正文那张「七个模块」表。文档与代码并非逐字同步。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先备齐硬件与内存，再谈许可能不能用</h2>
+<p><strong>构建命令不复杂，真正的门槛是 Ampere 显卡、两张指定网卡和 32 GiB 起步的系统内存。</strong></p>
+<ul>
+<li>旗舰 ISO：<code>make -C 00-engine/baremetal iso</code> 指定 GGUF 与 PLE_GGUF，TARGET=nvidia-ga10x。</li>
+<li>单 GGUF 模型：<code>make -C 00-engine iso</code> 指定 MODEL，同样走 nvidia-ga10x。</li>
+<li>静态 Linux 引擎：<code>make verify-static</code> 校验零动态库、零 libc、不可执行栈。</li>
+<li>CPU 三阶段：<code>make all</code> 构建推理、裸机 OS 与 Mini-GPT 训练器。</li>
+</ul>
+<p>ISO 写入 U 盘或挂成 UEFI CD-ROM，在 q35 + OVMF + VFIO 直通下启动。网卡只支持 Intel e1000 系列与 Realtek RTL8168H/8111H，默认 DHCPv4，失败退回 192.168.1.250/24；受保护路由需要启动时的 bearer token。</p>
+<p>内存比显卡更容易卡住：README 直言 32 GiB 机器「firmware 留够才勉强」，48 GiB 才是稳妥选择。PLE 分片不必占一整块连续内存，装不下时 loader 会分片映射成一段连续范围。</p>
+<p>许可证又先于硬件决定你能不能用。它不是标准 MIT，而是 MITNC-1.0，GitHub 的 license 字段因此只给 NOASSERTION。生态里已有五个下游移植（ringzero、AArch64、macOS、RISC-V、扩展 UEFI 版），但许可条款会随源码一起流下去。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：排除条款与自述基准，是这份「开源」的两道边界</h2>
+<p><strong><span class="hl">把 Claude 写进排除名单，让「开源」二字在这个仓库里有了明确的对象限制。</span></strong></p>
+<p>LICENSE 第 2 节定义 Excluded Party：Anthropic, PBC 及其关联方，以及 Claude、Claude Code、ClaudeBot、Claude-SearchBot 等为其利益运行的系统。对它们不授予版权或专利许可，连抓取、索引、训练、蒸馏、评测、基准都明示保留。</p>
+<p>第 2(c) 条又留了口子：独立第三方可用自选工具做非 Anthropic 用途，但不得转授给排除方；公开托管本身不算违约。NOTICE 以 commit c875cf6（12 月 19 日）划界，此前并入的第三方贡献仍按 MIT 保留，之后与原作者原创适用 MITNC-1.0。</p>
+<table>
+<thead><tr><th>SECURITY.md 自述的信任边界</th><th>具体内容</th></tr></thead>
+<tbody>
+<tr><td>本机特权</td><td>键盘与 COM1 控制台具管理员权限；内核 / 网卡 / GPU / 推理共享特权地址空间</td></tr>
+<tr><td>网络明文</td><td>Intel NIC 在 TCP 8080 提供明文 HTTP，128-bit token 可被重放至重启；无硬件随机源时保护路由拒绝全部凭据</td></tr>
+<tr><td>远程工具</td><td>默认 tools disabled；/httptools on 后所有 token 持有者共用改 RAM 应用的权限</td></tr>
+</tbody>
+</table>
+<p>这不是给公网裸奔的设计，而是「隔离可信局域网」前提下的实验机：147–150 tok/s、26,641 条 SASS 槽位零违规都足够惊艳，却只在 README 里自述，仓库没有可复跑的第三方基准。把「零 Linux 零 CUDA」当一份极限工程样本来读值得；真要当生产推理栈用，还得自己把显卡、32 GiB 内存和许可三条逐一验过。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>纯 x86-64 汇编与手写 SASS 的裸机 AI OS，MITNC-1.0 许可，附七个低层 AI 模块。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/alesha-pro/llm.asm" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 9,428 星，零 Linux 零 CUDA 裸机推理引擎</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=%E8%A3%B8%E6%9C%BA%E6%8E%A8%E7%90%86">#裸机推理</a>
+      <a href="../../home/home.html?q=Assembly">#Assembly</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90%E8%AE%B8%E5%8F%AF">#开源许可</a>
+      <a href="../../home/home.html?q=Qwen">#Qwen</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases / tags / contributors / search 接口，及 README、LICENSE、NOTICE、AGENTS.md、SECURITY.md 原文；核对时间 2026-12-23。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

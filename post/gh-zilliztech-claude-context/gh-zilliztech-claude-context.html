@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.28万星 claude-context：省的是检索，代价在库外 · EXPECTOPATRONUS</title>
+    <meta name="description" content="12,792 星的 MCP 插件把整个代码库塞进向量库，对照实验给出 token −39.4%。但 F1 两边同为 0.40，默认还要外部向量库与 OpenAI key，路径边界至今没有 allowlist。" />
+    <meta name="keywords" content="MCP, 代码检索, 开源" />
+    <meta property="og:title" content="1.28万星 claude-context：省的是检索，代价在库外" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="12,792 星的 MCP 插件把整个代码库塞进向量库，对照实验给出 token −39.4%。但 F1 两边同为 0.40，默认还要外部向量库与 OpenAI key，路径边界至今没有 allowlist。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-zilliztech-claude-context/gh-zilliztech-claude-context.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-zilliztech-claude-context/gh-zilliztech-claude-context.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-zilliztech-claude-context/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.28万星 claude-context：省的是检索，代价在库外","description":"12,792 星的 MCP 插件把整个代码库塞进向量库，对照实验给出 token −39.4%。但 F1 两边同为 0.40，默认还要外部向量库与 OpenAI key，路径边界至今没有 allowlist。","image":"https://expectopatronus00.github.io/post/gh-zilliztech-claude-context/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-zilliztech-claude-context/gh-zilliztech-claude-context.html"},"datePublished":"2026-12-20","dateModified":"2026-12-20"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · CODE SEARCH</div>
+      <h1>1.28万星 claude-context：省的是检索，代价在库外</h1>
+      <p>12,792 星、955 fork 的 claude-context 把整个代码库索引进向量库，README 说自己能省约 40% token。那份实验只跑 30 道 SWE-bench 题，F1 两边都是 0.40；默认配置还要外部向量库和 OpenAI key。省的和付的，不在同一张账单上。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-20</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 4 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.28万星 claude-context：省的是检索，代价在库外 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：1.28 万星的代码库检索插件，默认分支停在一个月前</h2>
+<p><strong>12 月 20 日复核：入池第 24 天，热度没掉，默认分支已经 26 天没推送。</strong></p>
+<p>zilliztech/claude-context 现有 12,792 星、955 fork、55 订阅者，MIT 许可证，主语言 TypeScript，仓库 2025 年 6 月 6 日建立。默认分支 master 最后一次推送停在 11 月 24 日，但 12 月 19 日仍有新建 PR #459。未结事项 151 条，其中 issue 80、PR 71。</p>
+<p>它做的事情是把整个代码库变成 coding agent 的上下文：先索引进向量库，再用语义检索把相关片段塞回会话。README 把自己的价值写成「不用多轮探索」，并把成本节省放在卖点第二行。</p>
+<ul>
+<li><strong>入池</strong>：11 月 26 日按 code-comprehension 族收进 backlog，89 分。</li>
+<li><strong>贡献</strong>：30 位贡献者，首位 zc277584121 贡献 141 次。</li>
+<li><strong>版本</strong>：0 个 release、29 个 tag，最新 tag 是 v0.1.17-rc.0。</li>
+<li><strong>体量</strong>：size 字段 7,781 KB；完整树 236 项、186 blob、28.36 MB。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：BM25 加向量，agent 只看见四个工具</h2>
+<p><strong>检索质量由混合检索负责，成本由「只送命中的片段」负责，两者都不是 agent 自己判断的。</strong></p>
+<p>做法分两段：先把代码切块、算 embedding 存进 Milvus 或 Zilliz Cloud，查询时用 BM25 加稠密向量混合检索，把命中片段送回上下文。README 说这样比每轮把整个目录塞进模型便宜，也能跨百万行代码找关联。</p>
+<p>增量更新靠 Merkle 树只重索引改动文件，切块用 AST，失败时回退到字符切分。仓库是 monorepo，三个主包分别是 core 索引引擎、VSCode 扩展和 MCP server，主服务用 stdio 传输。</p>
+<p>agent 侧只暴露 index_codebase、search_code、clear_index、get_indexing_status 四个工具；embedding 可接 OpenAI、VoyageAI、Ollama、Gemini，向量库可接 Milvus 或 Zilliz Cloud，支持 14 种语言。</p>
+<table>
+<thead><tr><th>配置项</th><th>默认值</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td><code>EMBEDDING_PROVIDER</code></td><td>OpenAI</td><td>不配 key 就走 OpenAI</td></tr>
+<tr><td><code>HYBRID_MODE</code></td><td>true</td><td>BM25 加稠密向量混合检索</td></tr>
+<tr><td><code>SPLITTER_TYPE</code></td><td>ast</td><td>切块策略，可退到 langchain</td></tr>
+<tr><td><code>EMBEDDING_BATCH_SIZE</code></td><td>100</td><td>每批送进 embedding 的文件数</td></tr>
+<tr><td><code>MILVUS_COLLECTION_LIMIT_CHECK_TIMEOUT_MS</code></td><td>15000</td><td>索引前的 gRPC 预检超时</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键数据：省 39.4% token，量的是检索那一步</h2>
+<p><strong>对照实验写得可复跑，但 F1 两边都是 0.40，「同等质量」这条前提门槛不高。</strong></p>
+<p>evaluation/README 写明：从 SWE-bench_Verified 挑 30 道题，筛的是 15 到 60 分钟难度、恰好改 2 个文件的实例；模型用 GPT-4o-mini，基线与增强组各独立跑 3 次，共 6 次。</p>
+<p>基线只有 read、grep、edit，增强组在这套工具上再加 MCP。F1 两边同为 0.40；平均 token 从 73,373 降到 44,449，差 28,924；工具调用从 8.3 次降到 5.3 次，少 3.0 次。</p>
+<p>README 把这个结果写成「约 40% token reduction」的总账，实验文档只量检索阶段。文档同时标注跑在 <code>claude-context-mcp@0.1.0</code>，并写明数字不能保证每次重跑完全一致。</p>
+<table>
+<thead><tr><th>指标</th><th>仅 grep</th><th>加 MCP</th><th>差异</th></tr></thead>
+<tbody>
+<tr><td>平均 F1</td><td>0.40</td><td>0.40</td><td>持平</td></tr>
+<tr><td>平均 token</td><td>73,373</td><td>44,449</td><td>−39.4%</td></tr>
+<tr><td>平均工具调用</td><td>8.3</td><td>5.3</td><td>−36.3%</td></tr>
+<tr><td>样本与模型</td><td colspan="3">30 题 / GPT-4o-mini / 每组 3 次</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>仓库字段</th><th>核对值</th><th>仓库字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>12,792 / 955</td><td>issue / PR</td><td>80 / 71</td></tr>
+<tr><td>订阅者</td><td>55</td><td>建仓 / 推送</td><td>06-06 / 11-24</td></tr>
+<tr><td>文件构成</td><td>59 .ts、29 .md</td><td>其他</td><td>21 .json、18 .py、9 .wasm</td></tr>
+<tr><td>目录分布</td><td>packages 104 blob</td><td>evaluation</td><td>31 blob</td></tr>
+</tbody>
+</table>
+<div class="info-box">
+<p>数据核对（2026-12-20）：</p>
+<ul>
+<li>仓库：12,792★ / 955 fork / 55 订阅 / 151 未结 = 80 issue + 71 PR；MIT；pushed 11-24。</li>
+<li>评测：SWE-bench_Verified 30 题；F1 0.40 : 0.40；token 73,373 → 44,449；调用 8.3 → 5.3；版本 0.1.0。</li>
+<li>代码：236 项 / 186 blob / 28,359,224 字节；29 tag、0 release；30 位贡献者。</li>
+<li>边界：issue #435 自 09-13 起 open、0 评论；master 上 <code>ensureAbsolutePath()</code> 仍只做绝对路径判断与 <code>path.resolve()</code>。</li>
+</ul>
+<p>核对时间：2026-12-20。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：一行 npx 起步，全本地要自己搭两套服务</h2>
+<p><strong>开箱路径先要云上向量库和 OpenAI key；想全本地，FAQ 才告诉你换成 Milvus 加 Ollama。</strong></p>
+<p>Claude Code 用 <code>claude mcp add claude-context</code> 传三个 -e：OPENAI_API_KEY、MILVUS_ADDRESS、MILVUS_TOKEN，再让 npx 拉 <code>@zilliz/claude-context-mcp@latest</code>；系统要求 Node 20 以上。</p>
+<ul>
+<li><strong>全局配置</strong>：变量也可写进 <code>~/.context/.env</code>，优先级是进程变量高于文件、文件高于默认值。</li>
+<li><strong>Codex CLI</strong>：写 <code>~/.codex/config.toml</code>，顶层键是 <code>mcp_servers</code>，默认启动超时 10 秒，示例改成 20000 毫秒。</li>
+<li><strong>Gemini / Qwen</strong>：分别写 <code>~/.gemini/settings.json</code> 与 <code>~/.qwen/settings.json</code>。</li>
+<li><strong>Cursor / Windsurf</strong>：写 <code>~/.cursor/mcp.json</code>，args 里比 Claude Code 多一个 <code>-y</code>。</li>
+<li><strong>纯本地</strong>：Milvus 用 Docker Compose 跑在 127.0.0.1:19530，Ollama 跑在 11434，模型设 <code>nomic-embed-text</code>。</li>
+</ul>
+<p>FAQ 明确说可以全本地部署，但 Quick Start 第一步是去 Zilliz Cloud 注册拿 key。换句话说，仓库开源的是索引与检索这一段，向量库和 embedding 服务不在仓库里。</p>
+<p>进度也有自己的口径：FAQ 说 get_indexing_status 是阶段指示，准备完就可能跳到 10%，不是已索引文件比例；显示 0 files / 0 chunks 要用同一绝对路径 clear_index 后重建。同一仓库走软链或第二份克隆，会被当成两个独立索引。</p>
+<table>
+<thead><tr><th>场景</th><th>怎么配</th><th>要注意</th></tr></thead>
+<tbody>
+<tr><td>先验证检索效果</td><td>Cloud key + 默认 OpenAI</td><td>两项外部账单都要算</td></tr>
+<tr><td>代码不能出内网</td><td>本地 Milvus + Ollama</td><td>自己维护 Docker 与模型</td></tr>
+<tr><td>多个仓库切换</td><td>按绝对路径建索引</td><td>软链会重复建库</td></tr>
+<tr><td>看索引是否完成</td><td><code>get_indexing_status</code></td><td>百分比是阶段，不是文件比例</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：省下的 token，和要自己兜的边界</h2>
+<p><strong>这不是「省不省」的问题，是那 40% 没把哪几笔账算进去的问题。</strong></p>
+<p>第一，F1 两边同为 0.40，「同等检索质量」是个低门槛；30 道题、每题恰好改 2 个文件，离「整个代码库当上下文」还差一截。评测用的 0.1.0 与当前最新 tag v0.1.17-rc.0 也不是同一版本线。</p>
+<p>第二，token 表只数 agent 会话里的消耗。索引时的 embedding 调用、向量库的存储与查询成本都没进表；「成本可控」成立的前提，是你原本每轮都要把整个目录塞进去。</p>
+<p>第三，路径边界还开着。issue #435 从 9 月 13 日挂到今天、0 条评论：作者称 <code>ensureAbsolutePath()</code> 只做 <code>path.resolve()</code>，<span class="hl">能索引项目外的任意目录</span>，再靠 <code>search_code</code> 读回原文。我核对 master 上的函数，确实只有绝对路径判断和 resolve，没有 allowlist 或 realpath 约束。</p>
+<ul>
+<li><strong>路线图</strong>：交互式检索、排序优化、Chrome 扩展三项仍未勾选。</li>
+<li><strong>发版</strong>：29 个 tag、0 个 release，最新还带 rc 后缀。</li>
+<li><strong>时间戳</strong>：默认分支 11-24，12-19 仍有新 PR，改动堆在待合并侧。</li>
+</ul>
+<p>判断落在最后一句：把整个代码库当上下文，省下来的是检索那一段 token；向量库、embedding 服务和路径边界这三笔账，得自己另开一张。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把代码库索引进向量库，再让 agent 用混合检索取回相关片段</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/zilliztech/claude-context" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/zilliztech/claude-context" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">zilliztech/claude-context · 代码检索 MCP server</span>
+      </a>
+      <a class="plat-card" href="https://github.com/zilliztech/claude-context/tree/master/docs" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">文档</span>
+        <span class="pd">docs/ · 环境变量、文件规则与 FAQ</span>
+      </a>
+      <a class="plat-card" href="https://github.com/zilliztech/claude-context/tree/master/evaluation" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">实验</span>
+        <span class="pd">evaluation/ · 30 题对照实验与复跑脚本</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E4%BB%A3%E7%A0%81%E6%A3%80%E7%B4%A2">#代码检索</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">资料来源：GitHub 仓库 zilliztech/claude-context 的 API 元数据、README、evaluation/README、FAQ、环境变量文档与 issue #435，核对于 2026-12-20。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

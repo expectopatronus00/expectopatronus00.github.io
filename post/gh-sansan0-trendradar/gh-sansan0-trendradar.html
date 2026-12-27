@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>6.4万星 TrendRadar：30秒部署，数据不在你手里 · EXPECTOPATRONUS</title>
+    <meta name="description" content="TrendRadar 自称最快 30 秒部署的舆情助手，默认 11 个平台热榜却整包来自第三方 newsnow 公共 API；README 写 17/21 个 MCP 工具，代码里是 31 个。开源的是调度台，数据源和 AI 成本仍在你自己身上。" />
+    <meta name="keywords" content="MCP, 舆情监控, 开源, 新闻聚合, Docker" />
+    <meta property="og:title" content="6.4万星 TrendRadar：30秒部署，数据不在你手里" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="TrendRadar 自称最快 30 秒部署的舆情助手，默认 11 个平台热榜却整包来自第三方 newsnow 公共 API；README 写 17/21 个 MCP 工具，代码里是 31 个。开源的是调度台，数据源和 AI 成本仍在你自己身上。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-sansan0-trendradar/gh-sansan0-trendradar.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-sansan0-trendradar/gh-sansan0-trendradar.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-sansan0-trendradar/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"6.4万星 TrendRadar：30秒部署，数据不在你手里","description":"TrendRadar 自称最快 30 秒部署的舆情助手，默认 11 个平台热榜却整包来自第三方 newsnow 公共 API；README 写 17/21 个 MCP 工具，代码里是 31 个。开源的是调度台，数据源和 AI 成本仍在你自己身上。","image":"https://expectopatronus00.github.io/post/gh-sansan0-trendradar/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-sansan0-trendradar/gh-sansan0-trendradar.html"},"datePublished":"2026-12-17","dateModified":"2026-12-17"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 舆情监控</div>
+      <h1>6.4万星 TrendRadar：30秒部署，数据不在你手里</h1>
+      <p>12 月 17 日，sansan0/TrendRadar 有 64,459 星、24,995 fork，README 顶部写着「最快 30 秒部署」。但这 11 个平台的热榜并不由仓库自己抓取，而是整包请求一个写死在代码里的第三方 API；README 的工具数与版本号，和代码也对不上。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-17</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 4 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="6.4万星 TrendRadar：30秒部署，数据不在你手里 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：6.4 万星的 TrendRadar，把「部署」说得太轻</h2>
+<p><strong>12 月 17 日复核：sansan0/TrendRadar 有 64,459 星、24,995 fork、45 个未结项，最后推送停在 12 月 6 日。</strong></p>
+<p>它 2025 年 4 月 28 日建仓，副标题写的是「AI 驱动的舆情监控与热点筛选工具」：聚合多平台热榜、RSS 与联网搜索，做 AI 筛选和简报，再推到手机。</p>
+<p>README 顶部最显眼的一句是「最快 30 秒部署的热点助手」。但这句话说的是把进程拉起来，不是开箱就能收到你要的新闻。</p>
+<p>把仓库元数据和 README 并排读，会看到一个<span class="hl">被口号遮住的依赖链</span>。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>64,459 / 24,995</td></tr>
+<tr><td>未结项 / 订阅</td><td>45（33 issue + 12 PR）/ 215</td></tr>
+<tr><td>建仓 / 推送</td><td>2025-04-28 / 2026-12-06</td></tr>
+<tr><td>release / tag</td><td>0 / 72</td></tr>
+<tr><td>提交 / 主贡献者</td><td>303 / sansan0 291 次</td></tr>
+<tr><td>许可证 / 主语言</td><td>GPL-3.0 / TypeScript</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：11 个平台的热榜，来自同一个外部 API</h2>
+<p><strong>它自己不爬这 11 个平台，<span class="hl">热榜数据整包来自别人的服务</span>。</strong></p>
+<p>README 说默认监控 11 个主流平台并可自行增加。config.yaml 的 platforms.sources 正好列了 11 条，与说法一致。</p>
+<ul>
+<li><strong>热榜</strong>：今日头条、百度、华尔街见闻、澎湃、bilibili、财联社、凤凰、贴吧、微博、抖音、知乎。</li>
+<li><strong>取数方式</strong>：fetcher.py 把 id 拼进一个 API 地址，请求一次拿回该平台的热榜。</li>
+<li><strong>默认地址</strong>：代码里写死为 <code>https://newsnow.busiyi.world/api/s</code>，配置留空就走它。</li>
+</ul>
+<p>config.yaml 明确注释数据来自 newsnow 项目，可以自部署再把 api_url 指向自己的实例。README 也点名了这个上游。</p>
+<p>更细的一层：配置建议给每个平台填 expected_domain，原文是「只要 api_url 不是你自己部署的实例，都推荐配置」。</p>
+<p>也就是说，默认路径下返回链接的域名校验，是作者替你想到的一层防线，而不是仓库自己能控制的数据质量。</p>
+<p>上游 newsnow 现在是 newsnext/newsnow，22,751 星、6,223 fork、MIT 许可，最后推送停在 11 月 27 日。</p>
+<p>它 2024 年 9 月建仓，仓库体积 6,283 KB。TrendRadar 的 11 个平台能刷新，前提是这条上游链路还在。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：数字和版本号，README 与代码各说各话</h2>
+<p><strong>真正需要你自己动手核对的，是三组对不上的数字：<span class="hl">工具数、版本号、AI 门槛</span>。</strong></p>
+<p>README 的更新日志写「17 种智能分析工具」，另一处写 mcp-v3.0.0 起「21 个工具函数」。但当前 server.py 里，带 <code>@mcp.tool</code> 的函数数出来是 31 个。</p>
+<table>
+<thead><tr><th>口径</th><th>README 说法</th><th>代码实测</th></tr></thead>
+<tbody>
+<tr><td>MCP 工具数</td><td>17 种 / 21 个</td><td>31 个 @mcp.tool</td></tr>
+<tr><td>项目版本</td><td>徽章 v6.12.0</td><td>version 文件 6.12.0</td></tr>
+<tr><td>配置版本</td><td>未提</td><td>config.yaml 头部 2.5.0</td></tr>
+<tr><td>MCP 版本</td><td>徽章 v4.2.0</td><td>无独立 version 文件</td></tr>
+</tbody>
+</table>
+<p>17 和 21 是旧版本的历史说法，当前代码已经涨到 31；读数字要以代码为准，不要拿徽章当现状。</p>
+<p>版本号本身也分裂：项目 6.12.0、配置文件头 2.5.0、MCP 徽章 4.2.0，三个数各自成立但不在一条时间线上。</p>
+<p>AI 功能则是另一道门槛。README 把筛选、翻译、分析和联网搜索提炼都挂在同一个 <code>ai.api_key</code> 上，走 LiteLLM 接口。</p>
+<ul>
+<li><strong>筛选</strong>：<code>filter.method: ai</code>，按 1–10 分打分，失败回退关键词。</li>
+<li><strong>翻译 / 分析</strong>：与分析共享模型配置，DeepSeek、OpenAI、Gemini、Anthropic、本地 Ollama 均在列。</li>
+<li><strong>联网搜索</strong>：v6.12.0 新增，DeepSeek 密钥留空时读 WEB_SEARCH_API_KEY。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：选部署方式，先想清楚数据放在哪</h2>
+<p><strong>三种部署路径的差别不在快慢，<span class="hl">在于数据落到谁的机器</span>。</strong></p>
+<p>README 列了 Docker、GitHub Actions、本地 uv 三种主路径，另附 Cloudflare Pages 与 GitHub Pages 做静态报告托管。</p>
+<table>
+<thead><tr><th>方式</th><th>数据位置</th><th>适合谁</th></tr></thead>
+<tbody>
+<tr><td>Docker（推荐）</td><td>本地存储，无需云存储</td><td>有服务器或常开机器</td></tr>
+<tr><td>GitHub Actions</td><td>远程云存储，需签到续期</td><td>不想维护常开机器</td></tr>
+<tr><td>本地 uv</td><td>完全本机</td><td>无 Docker 的开发调试</td></tr>
+</tbody>
+</table>
+<p>本地路径最短：<code>uv sync</code> 后 <code>uv run python -m trendradar</code>，uv 自动管理 Python 和依赖。</p>
+<p>Docker 是双容器架构：推送服务和 MCP 服务分开跑，MCP 走 HTTP 端口 3333，内置 Web 服务器另占 8080。</p>
+<p>推送渠道要逐个配密钥。dispatcher.py 里按环境变量判断开关，飞书、钉钉、企业微信、Telegram、ntfy、Bark、Slack、邮件、通用 Webhook 各自独立。</p>
+<p>MCP 侧提供 31 个工具，覆盖查询、分析、文章读取、通知和联网搜索；README 建议的工作流是先 search_news 再 read_article 读正文。</p>
+<p>推送还有字节上限：README 写飞书 30KB、钉钉 20KB，超长消息由 splitter.py 按渠道拆分；Telegram 和 ntfy 额外要求配对验证。</p>
+<p>所以「30 秒」真正省下的是 clone 和启动，配齐账号、密钥与 webhook 的时间并不在里面。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：开源的是调度台，数据在别人手里</h2>
+<p><strong>三条质疑指向同一件事：<span class="hl">星标高点不在它写了多少抓取代码</span>。</strong></p>
+<p>第一，默认热榜 API 是第三方公共端点。仓库把 newsnow.busiyi.world 写进代码默认值，README 也说上游 GitHub Actions 自动存储已下线，理由是曾导致服务器负载过高。</p>
+<p>这条链路的稳定性不由 TrendRadar 决定。要长期用，先把 api_url 指向自己的 newsnow 实例，别把默认地址当承诺。</p>
+<p>第二，仓库 303 次提交里 sansan0 占 291 次，其余贡献者大多是 1 次。72 个 tag 却零 release，说明发版靠打标签，缺少发布说明与二进制产物。</p>
+<p>第三，README 标称 LiteLLM 支持 100+ 提供商，这是转述上游能力，本次未逐个复算；AI 功能也要你自己的密钥，免费额度不在仓库里。</p>
+<div class="info-box">
+<p>数据核对（2026-12-17）：</p>
+<ul>
+<li>仓库身份：64,459★ / 24,995 fork / 45 未结（33 issue + 12 PR）/ 215 订阅。</li>
+<li>时间线：2025-04-28 建仓，12-06 推送；0 release / 72 tag；最新 tag v6.12.0。</li>
+<li>仓库体量：332 项 / 285 blob / 20.66 MB；语言 TypeScript，体积 36,751 KB。</li>
+<li>工具数：server.py 31 个 @mcp.tool；README 旧文写 17 种 / 21 个。</li>
+<li>数据源：11 个平台同一 api_url；默认 newsnow.busiyi.world，可自部署替换。</li>
+<li>说明：100+ 提供商为 README 转述 LiteLLM，未独立复算。</li>
+</ul>
+<p>核对时间：2026-12-17。</p>
+</div>
+<p>判断落在这里：把它当「免费的热榜聚合与推送调度台」很合适；指望它替你解决数据源稳定和 AI 成本，就会撞上那条写死的 api_url 和空着的 ai.api_key。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>一个聚合多平台热榜、RSS 与联网搜索，并做 AI 简报推送的开源工具。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/sansan0/TrendRadar" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/sansan0/TrendRadar" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">TrendRadar</span>
+        <span class="pd">repo · GPL-3.0 / 64,459 星 / Python+TS</span>
+      </a>
+      <a class="plat-card" href="https://github.com/newsnext/newsnow" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">newsnow</span>
+        <span class="pd">upstream · 默认热榜 API / 22,751 星</span>
+      </a>
+      <a class="plat-card" href="https://sansan0.github.io/TrendRadar/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">在线预览</span>
+        <span class="pd">pages · 可视化配置与报告样例</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E8%88%86%E6%83%85%E7%9B%91%E6%8E%A7">#舆情监控</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E6%96%B0%E9%97%BB%E8%81%9A%E5%90%88">#新闻聚合</a>
+      <a href="../../home/home.html?q=Docker">#Docker</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">资料来源：GitHub 仓库 sansan0/TrendRadar 的 API 元数据、README、config.yaml、mcp_server/server.py 与 crawler/fetcher.py，以及上游 newsnext/newsnow 的 API 元数据（核对时间 2026-12-17）。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

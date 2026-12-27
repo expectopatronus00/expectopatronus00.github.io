@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.2万星 Serena：免费的是检索，重构在付费插件 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Serena 自称 agent 的 IDE，默认 LSP 后端却能读不能大改：move、inline、删冗余与交互调试都只在付费 JetBrains 插件里，连 README 引用的 agent 评价都夸了它做不到的 moves。" />
+    <meta name="keywords" content="MCP, Agent, 代码检索, JetBrains, 开源" />
+    <meta property="og:title" content="3.2万星 Serena：免费的是检索，重构在付费插件" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Serena 自称 agent 的 IDE，默认 LSP 后端却能读不能大改：move、inline、删冗余与交互调试都只在付费 JetBrains 插件里，连 README 引用的 agent 评价都夸了它做不到的 moves。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-oraios-serena/gh-oraios-serena.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-oraios-serena/gh-oraios-serena.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-oraios-serena/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"3.2万星 Serena：免费的是检索，重构在付费插件","description":"Serena 自称 agent 的 IDE，默认 LSP 后端却能读不能大改：move、inline、删冗余与交互调试都只在付费 JetBrains 插件里，连 README 引用的 agent 评价都夸了它做不到的 moves。","image":"https://expectopatronus00.github.io/post/gh-oraios-serena/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-oraios-serena/gh-oraios-serena.html"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · MCP</div>
+      <h1>3.2万星 Serena：免费的是检索，重构在付费插件</h1>
+      <p>12 月 16 日，oraios/serena 有 32,293 星、2,233 fork，定位是「给 agent 的 IDE」。但默认开源后端只做符号检索与改名，move、inline、删冗余和交互调试全部只在付费 JetBrains 插件里。README 引用的 agent 评价夸了 moves，而能力表同一格写的是「--」。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-16</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 4 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="3.2万星 Serena：免费的是检索，重构在付费插件 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：3.2 万星的 Serena，自称 agent 的 IDE</h2>
+<p><strong>12 月 16 日复核：oraios/serena 有 32,293 星、2,233 fork、189 个未结项，最后推送停在 12 月 14 日。</strong></p>
+<p>它 2025 年 3 月 23 日建仓，定位写在副标题里——给编码 agent 的 IDE，通过 MCP 提供符号级的检索、编辑、重构与调试。</p>
+<p>README 还专门开了一节「最终用户怎么说」：用一条自认为中立的提示词，让 Opus 4.6、GPT 5.4 各跑约 20 个日常开发任务，再引用 agent 的原话。</p>
+<p>其中一句夸得很具体：跨文件的 rename、moves 与引用查找，把原本要 8–12 步、容易出错的操作压成一次原子调用。</p>
+<p>另两条来自 GPT 5.4。在 Java 代码库里，它说符号级工具把脆弱的文本改写变成更稳的操作；在多语言 monorepo 里，它说跨文件重构和依赖跳转更利落，但小段文本编辑仍用自己的内置工具。</p>
+<p>这三条评价出自同一份 README：项目自己设计提示词，让 agent 跑约 20 个日常任务，再挑一句总结。它把完整方法放在文档站，本次核对只读到了 README 里的结论。</p>
+<p>把这句引语和同一份 README 的能力表并排读，会看到一个<span class="hl">不太舒服的落差</span>。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>32,293 / 2,233</td></tr>
+<tr><td>未结项 / 订阅</td><td>189 / 102</td></tr>
+<tr><td>建仓 / 推送</td><td>2025-03-23 / 2026-12-14</td></tr>
+<tr><td>release / tag</td><td>17 / 27</td></tr>
+<tr><td>主语言 / 体积</td><td>Python / 13,429 KB</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：同一个 IDE，两套后端</h2>
+<p><strong>它把「符号级理解」交给两种可互换的后端，而<span class="hl">两者的能力并不对等</span>。</strong></p>
+<p>默认后端是语言服务器协议（LSP），底层是社区维护的开源语言服务器；另一套是付费的 Serena JetBrains 插件，借 JetBrains IDE 做代码分析。</p>
+<p>README 的对比表把差异写得很直白。检索侧，免费后端少了「在项目依赖中搜索」和「类型层级」；重构侧的差距更大。</p>
+<table>
+<thead><tr><th>能力</th><th>LSP（开源默认）</th><th>JetBrains 插件（付费）</th></tr></thead>
+<tbody>
+<tr><td>查找符号 / 概览 / 引用</td><td>yes</td><td>yes</td></tr>
+<tr><td>依赖内搜索 / 类型层级</td><td>--</td><td>yes</td></tr>
+<tr><td>rename</td><td>仅符号</td><td>符号、文件、目录</td></tr>
+<tr><td>move / inline / 删冗余</td><td>--</td><td>yes</td></tr>
+<tr><td>交互式调试</td><td>--</td><td>插件独占</td></tr>
+</tbody>
+</table>
+<p>换个说法：<strong>免费后端给的是「读懂代码」，付费插件卖的是「大改代码」。</strong></p>
+<p>README 自己也注明，查找声明一般拿不到外部依赖里的定义，查找实现只对部分语言可用，取决于语言服务器做到哪一步。</p>
+<p>付费插件覆盖的 IDE 也有边界：README 列了 IntelliJ IDEA、PyCharm、Android Studio、WebStorm、PhpStorm、RubyMine、GoLand，并写明 Rider 与 CLion 不受支持。换后端之前，先看你的主 IDE 在不在这份名单里。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：营销引语与能力表对不上</h2>
+<p><strong>最值得停一下的，不是它有多少功能，而是<span class="hl">它引用的评价和它自己的表格互相打架</span>。</strong></p>
+<p>前面那段 Opus 4.6 的引语夸的是「cross-file renames, moves」。但能力表里，move 在 LSP 后端那一列写的是「--」，只有付费插件支持。</p>
+<ul>
+<li><strong>引语</strong>：跨文件 rename、moves、引用查找压成一次原子调用。</li>
+<li><strong>能力表</strong>：LSP 的 rename 只作用于符号，move / inline / 删冗余全为「--」。</li>
+<li><strong>口径</strong>：引语是项目自评，本次没有独立复算。</li>
+</ul>
+<p>还有一层容易被忽略：README 把 search_for_pattern、replace_content、read_file、execute_shell_command 等基础工具列为「完整性」功能，同时说明在 Claude Code、Codex 这类 agent 框架里通常默认关闭。</p>
+<p>理由合理——外层框架已经有文件搜索和 shell。结果是<span class="hl">你装了它，最常用的那批工具却可能不在场</span>。</p>
+<p>配置本身分五层：全局、启动命令、项目级（含本地覆盖）、执行上下文，以及可动态拼装的 modes。工具开关、工具描述、提示词、语言后端都能用 YAML 改，灵活度不低，代价是要理解这五层谁覆盖谁。</p>
+<p>许可证也不是一个整体。README 的 License 一节把仓库切成两半：SolidLSP（src/solidlsp）为 MIT，其余应用部分为 GPL-3.0-or-later，混合分发整体按 GPL。</p>
+<p>这解释了为什么 GitHub 接口把 license 字段返回成 NOASSERTION，而徽章却只写 GPL-3.0-or-later。贡献还要签 CLA。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先确定要不要大改，再选后端</h2>
+<p><strong>选型的分水岭是<span class="hl">你要读代码还是要动结构</span>，不是星标高低。</strong></p>
+<p>安装只需一个前提：uv。README 明确警告别从 MCP 或插件市场装，说里面的命令过时且不是最优。</p>
+<ul>
+<li><strong>安装</strong>：<code>uv tool install -p 3.13 serena-agent</code>。</li>
+<li><strong>初始化</strong>：<code>serena init</code>，默认走 LSP 后端。</li>
+<li><strong>换后端</strong>：<code>serena init -b JetBrains</code>，需另配插件。</li>
+</ul>
+<table>
+<thead><tr><th>你的场景</th><th>选哪套</th><th>注意</th></tr></thead>
+<tbody>
+<tr><td>查符号、引用、文件概览</td><td>LSP 默认后端</td><td>部分语言需自装服务器</td></tr>
+<tr><td>跨文件 move、改目录结构</td><td>JetBrains 插件</td><td>付费，有试用</td></tr>
+<tr><td>断点、单步、看变量</td><td>JetBrains 插件</td><td>免费后端没有调试</td></tr>
+<tr><td>已有 Claude Code / Codex</td><td>按需开启基础工具</td><td>默认关闭，需手动配</td></tr>
+</tbody>
+</table>
+<p>v2 引入了基于 REPL 的 agent 接口，工具调用走代码执行；README 把它和配置一起写进文档，属于进阶选项。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：开源的部分，刚好是最容易替代的部分</h2>
+<p><strong>三条质疑都能回到同一件事：<span class="hl">它公开的边界，正好划在最值钱的地方</span>。</strong></p>
+<p>第一，那段 agent 引语是项目自己设计的评测，不是第三方结论。本次没有独立复算，也未见可复核的逐题数据，只能当自述态度，不能当性能证据。</p>
+<p>第二，README 标称支持 40 多种语言，language_servers 目录也确实有 76 个 .py 适配器；但「有适配器」不等于「装好即用」，文档承认部分语言还要自己装底层服务器。</p>
+<p>第三，CLA 与 GPL 对商用分发是真实约束。混合分发整体按 GPL 处理，打算嵌进闭源产品的团队，需要先读它单独列出来的许可证说明。</p>
+<div class="info-box">
+<p>数据核对（2026-12-16）：</p>
+<ul>
+<li>仓库身份：32,293★ / 2,233 fork / 189 未结项 / 102 订阅；2025-03-23 建仓，12-14 推送。</li>
+<li>版本：17 个 release、27 个 tag；最新 release 为 v2.1.0（10-19）。</li>
+<li>语言：标称 over 40；适配器目录 79 项 = 76 个 .py + 1 个 .cjs + 2 个子目录。</li>
+<li>能力：LSP 缺依赖搜索、类型层级、move / inline / 删冗余、调试；付费插件齐全。</li>
+<li>许可证：接口返回 NOASSERTION；README 分列 SolidLSP = MIT、其余 = GPL-3.0-or-later。</li>
+<li>说明：agent 引语为项目自评，本次未独立复算。</li>
+</ul>
+<p>核对时间：2026-12-16。</p>
+</div>
+<p>判断落在这里：把 Serena 当「让 agent 读懂大型代码库的免费插件」，是对的；指望它免费替你完成跨文件重构和调试，就会撞上那列「--」。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>一个用符号级语义检索替代文本搜索的编码 MCP 工具集。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/oraios/serena" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/oraios/serena" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">serena</span>
+        <span class="pd">repo · GPL-3.0+ / 32,293 星 / Python</span>
+      </a>
+      <a class="plat-card" href="https://oraios.github.io/serena/01-about/035_tools.html" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">Tools Documentation</span>
+        <span class="pd">docs · 两套后端的能力对照表</span>
+      </a>
+      <a class="plat-card" href="https://plugins.jetbrains.com/plugin/28946-serena" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">Serena Plugin</span>
+        <span class="pd">plugin · 付费后端 / 交互调试独占</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E4%BB%A3%E7%A0%81%E6%A3%80%E7%B4%A2">#代码检索</a>
+      <a href="../../home/home.html?q=JetBrains">#JetBrains</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">资料来源：GitHub 仓库 oraios/serena 的 API 元数据、README 与语言服务器目录列表，能力差异取自 README 的 Retrieval / Refactoring 对照表（核对于 2026-12-16）。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

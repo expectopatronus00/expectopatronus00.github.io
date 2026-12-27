@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>6万星对6万星：两份科研技能包，谁也没验结果 · EXPECTOPATRONUS</title>
+    <meta name="description" content="K-Dense 的 177 个科研技能与 ARS 的 5 个多 agent 流程都在六万星量级。前者的论文自陈没有任务级评测，后者的文档自陈伪造也能通过检查。选谁取决于你要覆盖广度还是流程闸门。" />
+    <meta name="keywords" content="GitHub, 开源, Agent, Skill, 科研" />
+    <meta property="og:title" content="6万星对6万星：两份科研技能包，谁也没验结果" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="K-Dense 的 177 个科研技能与 ARS 的 5 个多 agent 流程都在六万星量级。前者的论文自陈没有任务级评测，后者的文档自陈伪造也能通过检查。选谁取决于你要覆盖广度还是流程闸门。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-research-agent-skills-duo/gh-research-agent-skills-duo.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-research-agent-skills-duo/gh-research-agent-skills-duo.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-research-agent-skills-duo/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"6万星对6万星：两份科研技能包，谁也没验结果","description":"K-Dense 的 177 个科研技能与 ARS 的 5 个多 agent 流程都在六万星量级。前者的论文自陈没有任务级评测，后者的文档自陈伪造也能通过检查。选谁取决于你要覆盖广度还是流程闸门。","image":"https://expectopatronus00.github.io/post/gh-research-agent-skills-duo/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-research-agent-skills-duo/gh-research-agent-skills-duo.html"},"datePublished":"2026-12-13","dateModified":"2026-12-13"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>6万星对6万星：两份科研技能包，谁也没验结果</h1>
+      <p>K-Dense 的 177 个科研技能有 60,378 星，ARS 的 5 个多 agent 流程有 60,554 星。前者论文自陈没有任务级评测，后者自陈伪造也能通过检查——两家都没替结果背书。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-13</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="6万星对6万星：两份科研技能包，谁也没验结果 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 一件事：两个六万星，都没替你背书</h2>
+<p><strong>两个仓库都在六万星量级，<span class="hl">都自称能把 agent 变成科学家</span>，也都明确拒绝为结论背书。</strong></p>
+<p>11-24 入池的 research-skill 族今天复核：K-Dense-AI/scientific-agent-skills 有 60,378 星、5,262 fork、MIT；Imbad0202/academic-research-skills 有 60,554 星、4,588 fork。最后推送分别在 12-07 与 12-13，热度未衰减，保留原分。</p>
+<p>星标几乎一样，产品形态相反。前者是一份宽技能库，177 个 SKILL.md 覆盖生信、化学、影像到科研写作；后者是 5 个多 agent 流程，把检索、写作、评审、修订串成一条链。</p>
+<table>
+<thead><tr><th>字段</th><th>scientific-agent-skills</th><th>academic-research-skills</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>60,378 / 5,262</td><td>60,554 / 4,588</td></tr>
+<tr><td>建仓 / 推送</td><td>2025-10-19 / 12-07</td><td>2026-02-26 / 12-13</td></tr>
+<tr><td>技能数</td><td>177（完整树实测）</td><td>5（完整树实测）</td></tr>
+<tr><td>最新版本</td><td>v2.72.0（10-01）</td><td>v3.24.5（11-26）</td></tr>
+<tr><td>许可</td><td>MIT</td><td>CC BY-NC 4.0（API 标 NOASSERTION）</td></tr>
+<tr><td>未结项</td><td>108 = 17 issue + 91 PR</td><td>64 = 51 issue + 13 PR</td></tr>
+</tbody>
+</table>
+<p>许可证先分了路：MIT 可商用，CC BY-NC 4.0 把商业用途挡在门外。GitHub API 对后者标成 NOASSERTION，README 才写明是署名—非商用。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：技能这个词，两边不是一个意思</h2>
+<p><strong>一个把技能拆到单个库，一个把技能做成编排，<span class="hl">177 比 5 不可直接比</span>。</strong></p>
+<p>K-Dense 的一个技能通常是一份包或数据源的指南：RDKit、Scanpy、Database Lookup 各占一个目录。README 说 177 个，完整树里正好 177 份 SKILL.md；121 个技能目录带 scripts，160 个 tests 子目录配套。</p>
+<p>ARS 的一个技能是一组 agent 角色。Deep Research 标称 13 agent、Academic Paper 12 agent、Reviewer 7 agent、Pipeline 10 stage、SR-Screener 4 agent，五种合计 46 个角色位。这些是提示词里的角色，不是仓库中的模块。</p>
+<p>两家的自述数字这次都对得上：K-Dense 的 177 和 ARS 的「五个技能可直接导入」都能在树上复算。真正的落差在口径——README 头条写 100+ 数据库，同一份文档又说 Database Lookup 只列 80 个，其余靠 DepMap、PrimeKG 等单独技能补齐。</p>
+<table>
+<thead><tr><th>对照项</th><th>K-Dense</th><th>ARS</th></tr></thead>
+<tbody>
+<tr><td>一个技能是什么</td><td>单个库 / 数据源 / 工作流指南</td><td>一条多 agent 流程</td></tr>
+<tr><td>技能数</td><td>177</td><td>5</td></tr>
+<tr><td>agent 角色</td><td>无此概念</td><td>13 / 12 / 7 / 10 / 4（提示词定义）</td></tr>
+<tr><td>带 scripts 的技能目录</td><td>121</td><td>1</td></tr>
+<tr><td>CI workflow</td><td>5（skill-tests、security-scan 等）</td><td>14（eval-harness、pytest 等）</td></tr>
+</tbody>
+</table>
+<p>验的东西也不同。K-Dense 的 5 个 workflow 里有 skill-spec-validation 和 skill-tests；ARS 的 14 个多了 eval-harness、test-count-monotonic、tag-version-match。前者验技能格式与脚本，后者验仓库状态与评测回归。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键数据：失败边界写在自家文档里</h2>
+<p><strong>比星标硬得多的数字，<span class="hl">是两份文档各自写下的失败边界</span>。</strong></p>
+<p>K-Dense 的 arXiv 论文（2609.00065，8-30 提交、9-02 修订）写的是 163 个流程、16 个实践领域，并直接声明：没有任务级评测，也没有宿主选中率。</p>
+<p>论文量的是文档本身：163 个技能的常驻描述占 20 万 token 窗口的 7.1%，中位工作流占 23.9%，但 46 条里有 29 条若把全部参考文件载入就会溢出。这组数字测上下文成本，不测科研正确率。</p>
+<p>ARS 的 README 更直白：它检查稿件和报告出来的流程，不证明步骤真的做过、原始数据真实或结果可复现，并写明一份始终自洽的伪造可以通过这些检查。评审的 live 结果至今标着 NOT_CALIBRATED。</p>
+<p>它自带的 showcase 是 2026 年 3 月旧记录，明确标注不代表当前性能：Stage 2.5 标出 15 条问题文献（8 条书目错误、6–8 条疑似伪造）加 3 处统计错误；发表后审计 68 条参考文献，三轮完整性检查后仍有 21 条有问题。</p>
+<table>
+<thead><tr><th>自陈限定</th><th>数字</th><th>该怎么读</th></tr></thead>
+<tbody>
+<tr><td>K-Dense 论文</td><td>无任务级评测、无宿主选中率</td><td>测文档，不测结论</td></tr>
+<tr><td>K-Dense 上下文</td><td>7.1% / 23.9% / 29 of 46 溢出</td><td>量的是 token 成本</td></tr>
+<tr><td>ARS 评审</td><td>live 结果 NOT_CALIBRATED</td><td>无 Accept/Reject 数值映射</td></tr>
+<tr><td>ARS claim audit</td><td>25 条合成集 + stub judge</td><td>测工具链，未测真裁判</td></tr>
+<tr><td>ARS showcase</td><td>21 / 68 仍有问题</td><td>旧版本记录，非当前性能</td></tr>
+</tbody>
+</table>
+<p>三处数字最容易被误读。163、181、177 分别对应论文、v2.71.0 和当前 v2.72.0，差异来自版本迭代；v2.72.0 还移走了从 anthropics/skills 搬来的 docx、pdf、pptx、xlsx 四个技能。ARS 的 25 条合成集跑的是返回金标的 stub judge，没有 live-judge 校准结果。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先看许可和验收对象</h2>
+<p><strong>装之前先定两件事，<span class="hl">许可范围与你要验收的对象</span>，别只数技能。</strong></p>
+<p>K-Dense 的最短路径是按 Agent Skills 或 Agent Plugins 加载，根目录有 plugin.json，README 列 Cursor、Claude Code、Codex、Antigravity 等宿主；也可走 BYOK 桌面仓，自带 API key 与 100+ 数据库接入。</p>
+<p>ARS 用 <code>/plugin marketplace add Imbad0202/academic-research-skills</code> 再 <code>/plugin install</code>；README 说 30 秒装完，需要 Claude Code v3.7.0+。Codex 与 DeepSeek Harness 走社区分叉，不是维护者本人出的包。</p>
+<p>版本节奏也不同。K-Dense 有 109 个 release 与 109 个 tag，最新版停在 10-01；ARS 有 54 个 release、56 个 tag，11-26 刚发 v3.24.5，说明写满 21,703 字符，逐条交代哪些检查只是 prompt-level。</p>
+<table>
+<thead><tr><th>你的场景</th><th>选谁</th><th>依据</th></tr></thead>
+<tbody>
+<tr><td>商用或接自有数据管线</td><td>K-Dense</td><td>MIT；177 技能按库拆开</td></tr>
+<tr><td>要走人把关的论文流程</td><td>ARS</td><td>每阶段确认点；CC BY-NC 4.0 非商用</td></tr>
+<tr><td>要能进 CI 的形式校验</td><td>K-Dense</td><td>skill-spec-validation / skill-tests</td></tr>
+<tr><td>要核稿件与引用一致性</td><td>ARS</td><td>引用校验、2.5 与 4.5 完整性闸门</td></tr>
+<tr><td>要确认结论是否真实</td><td>都不够</td><td>前者不评任务，后者不验原始数据</td></tr>
+</tbody>
+</table>
+<p>ARS 的费用自估是 15,000 词论文约 3–7 美元，按 2026-09 标价、缓存折扣前计算；这是作者估算，不是跑出来的账单。两套都提醒：读文档要对着版本看。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：六万星买不到验证</h2>
+<p><strong>星标说明扩散，<span class="hl">不说明有没有人验过结果</span>。</strong></p>
+<p>两仓体量差别明显：K-Dense 完整树 2,780 个 blob、277 MB，其中 docs 目录 362 个文件占 253 MB，177 张 PNG 就占 228.59 MB；skills 目录 2,025 个文件只有 20.32 MB。仓库重量主要来自截图，不是可执行校验。</p>
+<p>ARS 有 2,900 个 blob、39.5 MB，evals 目录 1,150 个文件占 13 MB，scripts 目录 662 个占 11.76 MB。看着更像评测仓，README 却反复标注：多数闸门是 prompt 级，泄漏检查只有合成测试，Windows 路径只做过模拟。</p>
+<p>提交与贡献者分布也说明热度来源：K-Dense 768 次提交、57 名贡献者；ARS 966 次、35 名。前者是组织挂名并有桌面产品导流，后者是个人维护者加社区分叉。这些都与结果可信度无关。</p>
+<ul>
+<li>宽技能库的风险是选中率：装了 177 个技能，agent 何时调用哪一个，论文明确说没测。</li>
+<li>深流程的风险是自我循环：验证方与生成方共享框架，ARS 用旧版 31% 引用错误率提醒过这一点。</li>
+<li>非商用许可挡的是产品化，不是研究用途；反过来 MIT 也不等于质量背书。</li>
+</ul>
+<p>我的判断是：把这两仓当方法论清单，而不是裁判。K-Dense 告诉你每个库该注意什么，ARS 告诉你每一步该留什么证据。至于结论对不对，仍要人去核原始数据。</p>
+</div>
+
+<div class="info-box">
+<p><strong>数据核对</strong>：源自 GitHub API、完整 git tree、README 与 arXiv 论文，2026-12-13。</p>
+<ul>
+<li>身份：60,378★/5,262 fork、MIT、10-19 建仓、12-07 推送；60,554★/4,588 fork、NOASSERTION、02-26 建仓、12-13 推送。</li>
+<li>树：3,497/2,780/277 MB；3,369/2,900/39.5 MB（条目/blob/体积，truncated=false）。</li>
+<li>技能：177 / 5 份 SKILL.md；121 / 1 个技能目录带 scripts。</li>
+<li>版本：v2.72.0 / v3.24.5；109/109 与 54/56 个 release 与 tag。</li>
+<li>未结：108=17+91、64=51+13（issue+PR）。</li>
+<li>边界：论文自陈无任务级评测；ARS 自陈伪造可过检、live 评审未校准。</li>
+</ul>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>两份把科研流程写进技能、也把边界写进文档的开源包。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/K-Dense-AI/scientific-agent-skills" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/K-Dense-AI/scientific-agent-skills" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">scientific-agent-skills</span>
+        <span class="pd">repo · 177 技能 / MIT / 60,378 星</span>
+      </a>
+      <a class="plat-card" href="https://github.com/Imbad0202/academic-research-skills" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">academic-research-skills</span>
+        <span class="pd">repo · 5 技能 / CC BY-NC / 60,554 星</span>
+      </a>
+      <a class="plat-card" href="https://arxiv.org/abs/2609.00065" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">arXiv 论文</span>
+        <span class="pd">paper · 自陈无任务级评测</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=Skill">#Skill</a>
+      <a href="../../home/home.html?q=%E7%A7%91%E7%A0%94">#科研</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">事实核对：GitHub API、完整 git tree、README 与 arXiv 论文，2026-12-13。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

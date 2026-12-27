@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4.3 万星 Lightpanda：九倍快来自并发，不是单实例 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Lightpanda 用 Zig 从零写无头浏览器，42,941 星、AGPL-3.0。README 说比 Chromium 快 9 倍、轻 16 倍，数字取自 25 进程对 25 标签页那一行；单实例只有 1.6 倍，基准还停在 2026-01-21 的提交。" />
+    <meta name="keywords" content="GitHub, 开源, 浏览器, Agent" />
+    <meta property="og:title" content="4.3 万星 Lightpanda：九倍快来自并发，不是单实例" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Lightpanda 用 Zig 从零写无头浏览器，42,941 星、AGPL-3.0。README 说比 Chromium 快 9 倍、轻 16 倍，数字取自 25 进程对 25 标签页那一行；单实例只有 1.6 倍，基准还停在 2026-01-21 的提交。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-lightpanda-io-browser/gh-lightpanda-io-browser.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-lightpanda-io-browser/gh-lightpanda-io-browser.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-lightpanda-io-browser/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"4.3 万星 Lightpanda：九倍快来自并发，不是单实例","description":"Lightpanda 用 Zig 从零写无头浏览器，42,941 星、AGPL-3.0。README 说比 Chromium 快 9 倍、轻 16 倍，数字取自 25 进程对 25 标签页那一行；单实例只有 1.6 倍，基准还停在 2026-01-21 的提交。","image":"https://expectopatronus00.github.io/post/gh-lightpanda-io-browser/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-lightpanda-io-browser/gh-lightpanda-io-browser.html"},"datePublished":"2026-12-07","dateModified":"2026-12-07"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 无头浏览器</div>
+      <h1>4.3 万星 Lightpanda：九倍快来自并发，不是单实例</h1>
+      <p>42,941 星、727 个 Zig 文件、35 个 MCP 工具，Lightpanda 从 2023 年写到 1.0.7。README 头图写着「轻 16 倍、快 9 倍」。这两个数字确实跑出来了，只是取自并发对齐的那一行。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-07</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 4 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="4.3 万星 Lightpanda：九倍快来自并发，不是单实例 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>42,941 星、1,671 个文件，一个用 Zig 从零写的浏览器。</strong></p>
+<p>Lightpanda 2023-02-07 建仓，2026-12-07 还在推送，最新发布是 12-04 的 1.0.7。README 第一句就划线：不是 Chromium fork，不是 WebKit 补丁；第二句给数字：比 Chromium 轻 16 倍、快 9 倍。</p>
+<table>
+<thead><tr><th>字段</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>创建 / 最后推送</td><td>2023-02-07 / 2026-12-07</td></tr>
+<tr><td>星标 / fork</td><td>42,941 / 2,176</td></tr>
+<tr><td>语言 / 许可</td><td>Zig / AGPL-3.0-only</td></tr>
+<tr><td>提交 / 贡献者</td><td>12,948 / 107</td></tr>
+<tr><td>发布 / 标签</td><td>36 / 38</td></tr>
+<tr><td>未结</td><td>102（71 issue + 31 PR）</td></tr>
+<tr><td>最新版本</td><td>1.0.7（2026-12-04，9 个资产）</td></tr>
+</tbody>
+</table>
+<p>代码重心在渲染层：727 个 .zig 文件占 13.05 MB，<code>src/browser</code> 一个目录就 1,432 个文件、11.97 MB。最大的单文件是样式管理器 StyleManager.zig，641,850 字节。</p>
+<p>另有 716 个 .html，全在 <code>src/browser/tests</code> 下，是它自己的 DOM 与布局用例，不是网页样本。整个仓库 1,671 个文件、22.1 MB，<span class="hl">测试比源码更碎</span>。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 省内存省在哪</h2>
+<p><strong>省下的不是解析 HTML 的钱，是整个渲染与进程模型。</strong></p>
+<p>Chrome 的内存开销来自多进程、GPU 进程、合成器、字体与图片解码缓存。Lightpanda 把这些砍到只剩 DOM 树、JS 运行时，加一份为 agent 准备的可读结构。</p>
+<p>但它并非所有部件都自己写：</p>
+<table>
+<thead><tr><th>部件</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>HTML 解析</td><td>html5ever（Servo 项目）</td></tr>
+<tr><td>JS 引擎</td><td>V8</td></tr>
+<tr><td>网络</td><td>libcurl</td></tr>
+<tr><td>TLS</td><td>boringssl-zig</td></tr>
+<tr><td>DOM、CSS、运行时</td><td>自己写（Zig，需 0.17.0）</td></tr>
+</tbody>
+</table>
+<p>自研的部分是运行时外壳、DOM 与 CSS 引擎、网络调度和协议层。JS 引擎和 HTML 解析器都是成熟项目，这部分不需要重写，重写也未必更好。</p>
+<p>对外接口有三层：CDP（Puppeteer 换个 <code>browserWSEndpoint</code> 就能连）、WebDriver BiDi，以及自带的 MCP server。MCP 暴露 35 个浏览器工具，从 goto、tree、extract 到 login、download。</p>
+<p>还有一层是 agent 模式：在同一进程里用自然语言驱动浏览器，会话可导出成 PandaScript，之后 <code>lightpanda run</code> 能无模型重放。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 九倍快是怎么算的</h2>
+<p><strong>9 倍和 16 倍都是真的，只是取自并发对齐的那一行。</strong></p>
+<p>基准写在 demo 仓库的 <code>BENCHMARKS.md</code>：抓一个 Amiibo 演示站的首层与全部子页，共 933 个 URL，走公网。内存用 <code>smem</code> 取峰值、CPU 用 <code>ps</code>，每 100 毫秒采一次。</p>
+<table>
+<thead><tr><th>配置</th><th>耗时</th><th>内存峰值</th><th>CPU</th></tr></thead>
+<tbody>
+<tr><td>Lightpanda 1 进程</td><td>51.68s</td><td>27.2M</td><td>11.1%</td></tr>
+<tr><td>Lightpanda 25 进程</td><td>4.81s</td><td>123.0M</td><td>204.7%</td></tr>
+<tr><td>Lightpanda 100 进程</td><td>5.23s</td><td>410.2M</td><td>202.8%</td></tr>
+<tr><td>Chrome 1 标签</td><td>82.83s</td><td>1.3G</td><td>124.9%</td></tr>
+<tr><td>Chrome 10 标签</td><td>45.62s</td><td>1.7G</td><td>241.6%</td></tr>
+<tr><td>Chrome 25 标签</td><td>46.70s</td><td>2.0G</td><td>254%</td></tr>
+<tr><td>Chrome 100 标签</td><td>1:09:37</td><td>4.2G</td><td>229%</td></tr>
+</tbody>
+</table>
+<p>README 的对照表写「100 pages、123MB 对 2GB、5s 对 46s」。这两格数字与上表里 25 进程对 25 标签页那一次吻合，9.7 倍和 16.3 倍也是这么除出来的。</p>
+<p>换成单实例对单实例，差距是另一个量级：51.68 秒比 82.83 秒，<span class="hl">约 1.6 倍</span>；内存 27.2 MB 比 1.3 GB，约 48 倍。也就是说，快的那一半来自并发效率，省的那一半来自架构。</p>
+<p>Chrome 100 标签跑了 1 小时 9 分，明显被后台标签节流拖住，所以没人拿它当分母。Lightpanda 自己在 100 进程时也变慢了，内存比 25 进程翻 3.3 倍，曲线在 25 附近拐弯。</p>
+<p>两处口径差值得记一笔：README 说测试机是 <code>m5.large</code>，<code>BENCHMARKS.md</code> 写 <code>m5.xlarge</code>；README 说「933 real web pages」，实际是一个演示站的 933 个页面，不是 933 个不同站点。</p>
+<p>更关键的是时间戳。基准钉在提交 <code>7b1f157</code>，那个提交的日期是 2026-01-21，距最新版 1.0.7 十个多月。</p>
+<p>另一套公开数据是 WPT：pass 1,882,088、fail 243,514、crash 0，通过率 88.5%，对应当天合入的提交。这个数字反而是新的。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>装它只要一条命令，但先决定要不要关遥测。</strong></p>
+<p>安装四条路：Homebrew、Arch 的 AUR、nightly 二进制、Nix flake，另有 Docker 镜像。二进制链的是 glibc，x86_64 要 2.35、arm64 要 2.38，Alpine 这类 musl 发行版会直接报找不到动态链接器。没有 Android / Termux 版本。</p>
+<p>常用命令只有几个：</p>
+<ul>
+<li><code>lightpanda fetch --dump markdown &lt;url&gt;</code>：抓一页转 Markdown，另有 html、png、pdf、structured_data 四种输出。</li>
+<li><code>lightpanda serve --port 9222</code>：起 CDP 服务，Puppeteer 直接连。</li>
+<li><code>lightpanda mcp --port 9223</code>：MCP 走 HTTP，每个 <code>Mcp-Session-Id</code> 一个独立浏览会话。</li>
+<li><code>lightpanda agent --task "…"</code>：自然语言驱动，<code>--no-llm</code> 进纯 REPL。</li>
+</ul>
+<p>要留意遥测。默认开启，装完会在应用目录写一个 uuid 作安装标识，把操作系统、架构、版本号，以及工具调用与模型名发到 <code>telemetry.lightpanda.io</code>。关掉得自己设 <code>LIGHTPANDA_DISABLE_TELEMETRY</code>。</p>
+<p>另一个容易忽略的是 CLA：提 PR 前要签贡献者协议，版权许可授予 Selecy SAS（法国公司），覆盖现在与将来的贡献。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>它更适合当取数运行时，不适合当 Chrome 的替身。</strong></p>
+<p>1.0.7 的发布说明 6,152 字符、11 个小节、59 条改动，其中「Layout」一节还在修这些：</p>
+<ul>
+<li>垂直外边距</li>
+<li>只写单边尺寸时，图片保持宽高比</li>
+<li><code>white-space: pre</code> 系列在换行符处断行</li>
+<li><code>flex-basis: 0</code> 在分配行宽时生效</li>
+<li><code>text-transform: capitalize</code></li>
+</ul>
+<p>这些是 CSS 的基础项。1.0.x 的版本号下还在补它们，说明这里的「浏览器」指的是能把页面跑到可读，不是排版保真。</p>
+<p>WebGL 也能佐证：1.0.7 新增实验开关，让 <code>getContext('webgl')</code> 返回一个<span class="hl">画不出任何东西</span>的上下文，只为让没有降级路径的框架先跑起来，而不是返回 null。</p>
+<p>README 自己也承认边界：按 agent 需要的方式看页面，不是按人的方式。所以拿它做像素级视觉验收、或跑依赖完整 Web API 的前端，都会撞墙。</p>
+<p>第二个质疑在治理层。AGPL-3.0-only 加 CLA 的组合，是公司主导开源项目的标准配置：代码可自由使用、修改、自部署，但贡献者把版权许可交了出去，维护方保留了换许可证的空间。</p>
+<p>这不等于它明天就闭源，只意味着许可证的最终决定权不在社区手里。要长期押注，得把这一层算进成本。</p>
+<p>第三个质疑是数字的保鲜期。9 倍快来自 2026-01-21 的提交，Chrome 那侧是 143.0.7499.169。十个月里两边都改了很多，谁也没重跑一遍。</p>
+<p>我的判断：抓取、批量转 Markdown、给 agent 喂结构化页面，现在就能用，省下的内存是实打实的；要替代 Chrome 做渲染验证，还差得远。</p>
+</div>
+
+<div class="info-box">
+<p><strong>数据核对</strong>：以下字段取自 GitHub API 与仓库原文，核对时间 2026-12-07。</p>
+<ul>
+<li>身份：42,941 星 / 2,176 fork，2023-02-07 建仓，2026-12-07 最后推送，AGPL-3.0-only。</li>
+<li>规模：1,671 个文件 / 22.1 MB，727 个 .zig，12,948 次提交，107 个贡献者账号。</li>
+<li>发布：36 个 release / 38 个 tag，最新 1.0.7（2026-12-04）。</li>
+<li>基准：933 页，Chrome 143.0.7499.169，Lightpanda 提交 7b1f157（2026-01-21）。</li>
+<li>WPT：1,882,088 pass / 243,514 fail，通过率 88.5%。</li>
+<li>未结：102 = 71 issue + 31 PR；MCP 浏览器工具 35 个。</li>
+</ul>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>用 Zig 从零写的无头浏览器，自带 CDP、BiDi 与 MCP。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/lightpanda-io/browser" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/lightpanda-io/browser" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">Lightpanda</span>
+        <span class="pd">repo · Zig 无头浏览器 / 42,941 星</span>
+      </a>
+      <a class="plat-card" href="https://github.com/lightpanda-io/demo/blob/main/BENCHMARKS.md" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">基准原文</span>
+        <span class="pd">BENCHMARKS.md · 933 页的完整对照表</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E6%B5%8F%E8%A7%88%E5%99%A8">#浏览器</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：lightpanda-io/browser · GitHub · AGPL-3.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

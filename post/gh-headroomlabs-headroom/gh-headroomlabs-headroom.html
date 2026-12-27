@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8.2万星、180版：headroom省token不一定省钱 · EXPECTOPATRONUS</title>
+    <meta name="description" content="headroom 把工具输出、日志与 RAG 片段送进模型前先压缩，82,107 星、180 版。README 四场景省 21%–57%，重复 JSON 90%+；但默认档只压新字节、整请求比例低得多，压缩改字节还可能让缓存前缀失效——一次 miss 就能吃回省下的 token。" />
+    <meta name="keywords" content="Skill, 开源, 上下文" />
+    <meta property="og:title" content="8.2万星、180版：headroom省token不一定省钱" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="headroom 把工具输出、日志与 RAG 片段送进模型前先压缩，82,107 星、180 版。README 四场景省 21%–57%，重复 JSON 90%+；但默认档只压新字节、整请求比例低得多，压缩改字节还可能让缓存前缀失效——一次 miss 就能吃回省下的 token。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-headroomlabs-headroom/gh-headroomlabs-headroom.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-headroomlabs-headroom/gh-headroomlabs-headroom.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-headroomlabs-headroom/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"8.2万星、180版：headroom省token不一定省钱","description":"headroom 把工具输出、日志与 RAG 片段送进模型前先压缩，82,107 星、180 版。README 四场景省 21%–57%，重复 JSON 90%+；但默认档只压新字节、整请求比例低得多，压缩改字节还可能让缓存前缀失效——一次 miss 就能吃回省下的 token。","image":"https://expectopatronus00.github.io/post/gh-headroomlabs-headroom/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-headroomlabs-headroom/gh-headroomlabs-headroom.html"},"datePublished":"2026-12-15","dateModified":"2026-12-15"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>8.2万星、180版：headroom省token不一定省钱</h1>
+      <p>82,107 星、180 版，headroom 把压缩做进 agent 与模型之间：工具输出、日志、RAG 片段进模型前先变短，原文留在本地可回取。README 四场景省 21%–57%。但官方写着，压缩改字节就可能让缓存前缀失效。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-15</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="8.2万星、180版：headroom省token不一定省钱 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：8.2 万星、180 版，压缩发生在发出之前</h2>
+<p><strong>headroomlabs-ai/headroom 是一个装在本机的上下文压缩层：agent 读到的工具输出、日志、RAG 片段和代码，进模型前先被缩短一遍，<span class="hl">原文缓存在本地，模型要用可以再取回</span>。</strong></p>
+<p>它 2026-01-07 建仓，今天仍有推送（12-15），Apache-2.0，主语言 Python。</p>
+<p>它同时是 Python / TypeScript 库、本地代理、MCP server，以及一个能包住十几个编码 agent 的 CLI。选题 11-25 入池时记的是「编码场景省 20% token」，二十天里星标涨到 82,107。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork / 订阅</td><td>82,107 / 6,504 / 217</td><td>GitHub API</td></tr>
+<tr><td>未结项</td><td>354 = 126 issue + 228 PR</td><td>检索接口拆分</td></tr>
+<tr><td>提交 / Release</td><td>3,951 次 / 180 版</td><td>Link 头 + releases 两页</td></tr>
+<tr><td>建仓 / 最近推送</td><td>2026-01-07 / 12-15</td><td>GitHub API</td></tr>
+<tr><td>许可 / 主语言</td><td>Apache-2.0 / Python</td><td>GitHub API</td></tr>
+<tr><td>最新 Release</td><td>v0.46.0，12-09，8 个资产</td><td>Releases API</td></tr>
+</tbody>
+</table>
+<p>README 首页给的例子很直白：一条 55,957 token 的 agent 提示压到 24,340 再发出去，第 67 条的 FATAL 报错一个字节不差地留着。省输入、保关键信息，是它对「same answers」的基本承诺。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：内容先分类，再分路压缩</h2>
+<p><strong>Headroom 不是一个压缩器，是一个路由层：<span class="hl">先看内容是什么，再决定交给哪条路径，压缩过的原文留在本地可回取</span>。</strong></p>
+<p>一次请求进来，CacheAligner 先标出会让 provider 缓存前缀失效的易变内容（它只标记，不改提示词）；ContentRouter 判断类型，再把活派给对应的压缩器；CCR 把原文存本地，模型需要时按 <code>headroom_retrieve</code> 取回。</p>
+<ul>
+<li><strong>SmartCrusher</strong>：处理通用 JSON，按字段方差保留错误项、统计离群值和首尾边界，不靠关键词表。</li>
+<li><strong>CodeCompressor</strong>：对 Python、JS/TS、Go、Rust、Java、C/C++、C#、PHP 做 AST 级压缩。</li>
+<li><strong>Kompress-v2-base</strong>：自训的 ModernBERT 模型，处理散文与非结构化文本，可本地跑也可卸载到远端。</li>
+<li><strong>Live-zone 压缩</strong>：只压新字节，冻结前缀保持逐字节一致，provider 的 KV 缓存得以复用。</li>
+</ul>
+<p>四种入口共用一个生命周期：库函数 <code>compress()</code>、<code>headroom proxy</code> 代理、<code>headroom wrap</code> 包住 agent、以及 MCP server。</p>
+<p>wrap 一个命令就能接管 Claude Code、Codex、Cursor、Aider 等十几个工具，<code>headroom unwrap</code> 撤销。</p>
+<p>值得注意的是入口之间并不等价。README 自己写明：<code>headroom proxy</code> 默认开代码感知路由，而单函数的 <code>compress()</code> 与 <code>HeadroomClient</code> 里 <code>enable_code_aware</code> 默认是关的。</p>
+<p>检测到代码，也不会送进 AST 压缩器，散文压缩器 Kompress 又会丢关键字。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键数字：20% 只是四档里最低的一档</h2>
+<p><strong>「省 20% token」这个说法站得住，但它对应的是四个固定场景里最保守的一格；<span class="hl">换个内容类型，数字能到 90% 以上，散文又几乎不省</span>。</strong></p>
+<p>README 的 Proof 表用真实 MCP 输出格式、provider 分词器和默认配置测了四个场景，种子固定可离线复跑。这四档才是入门该看的账：</p>
+<table>
+<thead><tr><th>场景</th><th>发前 token</th><th>发后 token</th><th>省</th></tr></thead>
+<tbody>
+<tr><td>代码搜索（100 条结果）</td><td>17,199</td><td>13,597</td><td>21%</td></tr>
+<tr><td>SRE 故障排查</td><td>55,957</td><td>24,340</td><td>57%</td></tr>
+<tr><td>代码库探索</td><td>58,801</td><td>33,895</td><td>42%</td></tr>
+<tr><td>GitHub issue 分类</td><td>46,067</td><td>32,429</td><td>30%</td></tr>
+</tbody>
+</table>
+<p>同一个仓库里还有好几套口径，彼此不是一回事。API 描述写「编码 agent 省 20%、JSON 省 60–95%」；README 正文写「四场景 21–57%，重复 JSON 与日志 90%+」；文档类型表给 JSON / HTML 70–90%、表格 60–90%。</p>
+<table>
+<thead><tr><th>口径</th><th>数值</th><th>成立条件</th></tr></thead>
+<tbody>
+<tr><td>四场景（可复跑）</td><td>21%–57%</td><td>固定种子、默认配置、真实 MCP 格式</td></tr>
+<tr><td>重复 JSON / 日志</td><td>90%+</td><td><code>bench_latency.py</code> 的高重复载荷</td></tr>
+<tr><td>分类压缩表</td><td>70–90%</td><td>含 synthetic 合成语料，见下文</td></tr>
+<tr><td>默认 coding 档</td><td>约 50% 新输入</td><td>cache 模式；官方注明整请求比例低得多</td></tr>
+<tr><td>散文 / 短提示</td><td>几乎为 0</td><td>低于 <code>min_input_words</code> 原样返回</td></tr>
+</tbody>
+</table>
+<p>官方在 agent 档位表下补了一句更实在的话：默认 <code>coding</code> 档在 cache 模式下只压缩新输入字节，目标约 50%，但「整请求和全生命周期比例要低得多」。也就是说 headline 数字与长期账单之间，还隔着一个缓存命中率。</p>
+<p>准确性那一栏也要打折读。Tier 1 基准每个只测 100 条：GSM8K 0.870→0.870 没变，TruthfulQA 0.530→0.560 的 +0.03 被自己注明「落在置信区间内，是无显著差异，不是提升」。</p>
+<p>SQuAD v2 和 BFCL 只给压缩比下的分数，没有基线列。那几个 70–95% 的分类压缩实测，也大多标着 synthetic——合成语料上的成绩不等于你的真实流量。</p>
+<div class="info-box">
+<p><strong>数据核对（核对时间 2026-12-15）：</strong></p>
+<ul>
+<li>仓库身份：82,107 星 / 6,504 fork / 217 订阅，Apache-2.0，主语言 Python。</li>
+<li>版本：180 个 release，v0.2.15（01-20）至 v0.46.0（12-09）；3,951 次提交。</li>
+<li>体量：git tree 未截断，3,000 blob 共 76.15 MB；三张 gif 占 32%，tests 占 21.1%。仓库 size 字段 116,072 KB 是另一套算法，未混用。</li>
+<li>未结项：354 = 126 issue + 228 PR，PR 占 64%，不能当缺陷数。</li>
+<li>场景数字：21% / 57% / 42% / 30%，四场景固定种子可复跑；准确性 Tier 1 每档 N=100。</li>
+<li>边界：默认档只压新输入字节；90%+ 多为合成语料；遥测 beacon 默认开启且 fail-open。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先分清自己写不写提示词</h2>
+<p><strong>用法只有两条分岔：<span class="hl">自己拼提示词就用库函数，管不住的编码 agent 就用代理或 wrap</span>；短对话和散文则建议直接跳过。</strong></p>
+<p>Python 应用里装 <code>headroom-ai</code>，对消息列表调 <code>compress(messages, model=...)</code>，把返回的 <code>result.messages</code> 交给 SDK 即可，不需要 key、不下载模型、进程内完成。</p>
+<p>工具消息和 assistant 消息会被压，user 消息默认不动。</p>
+<ul>
+<li><strong>库模式</strong>：<code>pip install headroom-ai</code>，适合转发工具结果、日志、检索命中与长历史的 API。</li>
+<li><strong>代理模式</strong>：<code>headroom proxy --port 8787</code>，零改代码，覆盖任意语言的客户端。</li>
+<li><strong>包住 agent</strong>：<code>headroom wrap claude</code>，启动代理并改写 agent 配置；<code>unwrap</code> 还原。</li>
+<li><strong>自检</strong>：<code>headroom doctor</code> 看路由是否生效，<code>headroom savings</code> 看自己流量上的实际比例。</li>
+</ul>
+<p>TypeScript 这边要注意：npm 的 <code>headroom-ai</code> 只是 SDK，没有 <code>headroom</code> 命令，CLI 只在 PyPI 包里。</p>
+<p>第三方 OpenAI 兼容端点（DeepSeek、OpenRouter 等）必须传 <code>--openai-api-url</code>，否则 key 会被发到 OpenAI 官方地址再被 401 拒掉。</p>
+<p>多轮 agent loop 是最大的坑。官方原话是「默认对 agent loop 不安全」：压缩改了转发字节，provider 缓存的是转发版；下一轮若把原始消息重发，前缀对不上就得从头再读。</p>
+<p>Anthropic 缓存读取便宜约 90%，一次 prefix miss 可能比压缩省的还贵。</p>
+<p>正确做法是回传自己上一次转发过的消息，并用 <code>config.frozen_message_count</code> 或 <code>session_id</code> 固定已缓存的前缀。</p>
+<p>跳过压缩的边界也写得很清楚：短提示、散文、低于最小词数的块原样返回；若 provider 自带 compaction 且不需要回取与跨 agent 内存，其实不必装它。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：省的是 token，不一定是账单</h2>
+<p><strong>Headroom 把「少发 token」做得很扎实，但从少发到少花钱之间，还横着缓存、遥测和商业边界三道坎，<span class="hl">省下多少得看你在哪一端付费</span>。</strong></p>
+<p>第一道是缓存。Headroom 自己列出了反例：压缩改变了字节，前缀缓存可能失效；在 Anthropic 上缓存读取比新输入便宜 90%，一次失手就能把省下的 token 吃回去。</p>
+<p>所以默认档选了保守的 cache 模式，代价就是 headline 数字在整请求口径上明显缩水。</p>
+<p>第二道是遥测。README 说「压缩在本机跑，没有任何提示词或文件内容被送出去压缩」，这句话为真。</p>
+<p>但另一个开关 <code>HEADROOM_BEACON</code> 默认开启、opt-out，会上报 token 数、压缩比、provider 与 model id、OS 与 CPU 架构，一事件约 2 KB。它明确不发原文，且服务端有字段白名单。</p>
+<p>更细的一处：官方写明 <code>is_beacon_enabled()</code> 是 fail-open——无法识别的取值会选择上传而不是沉默。</p>
+<p>本地聚合开关 <code>HEADROOM_TELEMETRY</code> 倒是默认关闭，两个开关刻意分开，但「默认不传原文」和「默认不联网」是两件事。要彻底不出网，得设 <code>HEADROOM_OFFLINE=1</code>。</p>
+<p>第三道是商业边界。README 的 Teams 段直接说 OSS 是框架，「为的是展示一台开发笔记本上能做到什么，所以它省得比能做到的要少」，更强的省钱能力留给企业版。</p>
+<p>换句话说，开源版的天花板是产品策略，不是技术上限。</p>
+<p>再看仓库本身：3,951 次提交里作者 chopratejas 一人 1,470 次，占前 100 名贡献者合计的 42.1%；未结项里 PR 是 issue 的 1.8 倍，说明这是活跃维护而非问题堆积。</p>
+<p>但 76 MB 仓库里三张演示 gif 就占 32%，180 个版本全是 0.x——热度与体量都真实，只是焦点在压缩这件事本身，而不是稳定性承诺。</p>
+<p>判断落在这里：如果你的账单主要花在重复的、结构化的输入上，而且能认真处理缓存前缀，Headroom 值得装。</p>
+<p>如果成本主要来自模型写回的 token、又开着缓存命中，那它省下的那点输入费用，未必抵得上一次 prefix miss。先用 <code>headroom savings</code> 对着自己的流量量一遍，再决定要不要 wrap。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>本地运行的上下文压缩层，库、代理、MCP 三种入口，原文可回取</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 82,107 星，Apache-2.0，v0.46.0</span>
+      </a>
+      <a class="plat-card" href="https://docs.headroomlabs.ai/docs" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官方文档</span>
+        <span class="pd">docs · benchmark、缓存与 limitations 口径</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Skill">#Skill</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E4%B8%8A%E4%B8%8B%E6%96%87">#上下文</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases / git tree / search / contributors 接口，README 与 docs.headroomlabs.ai 的 llms-full.txt 聚合文档（benchmarks / limitations / cache-optimization / security-model 原文）；核对时间 2026-12-15。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

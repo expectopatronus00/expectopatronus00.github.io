@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>11.2万星、27套运行时：OpenDesign不发agent · EXPECTOPATRONUS</title>
+    <meta name="description" content="11.2万星的 OpenDesign 自称协作式 AI 设计工作台，README 却写明不自带 agent——引擎是你 PATH 上的 claude/codex/dsh。仓库有 100+ 技能、151 套设计系统、277 个插件，但 agent 数有 19/26/27 三套口径，遥测默认常开。" />
+    <meta name="keywords" content="Skill, 开源, 设计" />
+    <meta property="og:title" content="11.2万星、27套运行时：OpenDesign不发agent" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="11.2万星的 OpenDesign 自称协作式 AI 设计工作台，README 却写明不自带 agent——引擎是你 PATH 上的 claude/codex/dsh。仓库有 100+ 技能、151 套设计系统、277 个插件，但 agent 数有 19/26/27 三套口径，遥测默认常开。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-nexu-io-open-design/gh-nexu-io-open-design.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-nexu-io-open-design/gh-nexu-io-open-design.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-nexu-io-open-design/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"11.2万星、27套运行时：OpenDesign不发agent","description":"11.2万星的 OpenDesign 自称协作式 AI 设计工作台，README 却写明不自带 agent——引擎是你 PATH 上的 claude/codex/dsh。仓库有 100+ 技能、151 套设计系统、277 个插件，但 agent 数有 19/26/27 三套口径，遥测默认常开。","image":"https://expectopatronus00.github.io/post/gh-nexu-io-open-design/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-nexu-io-open-design/gh-nexu-io-open-design.html"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>11.2万星、27套运行时：OpenDesign不发agent</h1>
+      <p>112,434 星、12,613 fork，open-design 把设计工作台做成本地优先、BYOK 的编排层：brief 进、产物出，中间交给 PATH 上的编码 agent。README 一句话挑明——它自己不发 agent。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-16</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="11.2万星、27套运行时：OpenDesign不发agent 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：11.2 万星的工作台，README 却说「我们不发 agent」</h2>
+<p><strong>nexu-io/open-design 自称「第一个协作式 AI 设计 agent 工作台」，但它明确不附带 agent——你机器上 PATH 里的编码 agent 才是设计引擎。</strong></p>
+<p>它 2026-04-28 建仓，今天仍在推送（12-16），Apache-2.0，主语言 TypeScript。11-25 入池时记 86 分，二十多天涨到 112,434 星，热度没有衰减。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork / 订阅</td><td>112,434 / 12,613 / 311</td><td>GitHub API</td></tr>
+<tr><td>未结项</td><td>1,622 = 595 issue + 1,027 PR</td><td>检索接口拆分</td></tr>
+<tr><td>建仓 / 最近推送</td><td>2026-04-28 / 12-16</td><td>GitHub API</td></tr>
+<tr><td>许可 / 主语言</td><td>Apache-2.0 / TypeScript</td><td>GitHub API</td></tr>
+<tr><td>仓库 size 字段</td><td>3,663,812 KB</td><td>GitHub API</td></tr>
+</tbody>
+</table>
+<p>所谓「协作」是把 brief、设计系统、产物和反馈放进同一个项目：<span class="hl">agent 改完，团队在同一处评，再让 agent 接着改</span>。工作台本身负责状态、预览和交接。</p>
+<p>它的自我定位有一串限定词：agent-native、model-agnostic、local-first、BYOK。拆开看，每一条都对应一个具体设计决定，不是形容词。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：两种接入，工作台只负责编排</h2>
+<p><strong>它把 agent 分两类接进来：<span class="hl">能自己读 OD 的走 skills / CLI / MCP，由 OD 直接启动的走原生运行时</span>。</strong></p>
+<p>README 原话是「We don't ship an agent」：<code>claude</code>、<code>codex</code> 这些已在 PATH 上的命令就是设计引擎，一键切换。名单还包括 cursor-agent、copilot、hermes 与 kimi。</p>
+<p>原生运行时里，DeepSeek Harness 是一等公民。先装官方 <code>dsh</code> CLI，再跑 <code>od agent setup deepseek-harness</code>，拿到结构化流式输出、模型发现、取消与会话恢复。</p>
+<ul>
+<li><strong>工作流固定</strong>：brief → plugin → direction → design system → artifact → handoff → memory。</li>
+<li><strong>产物是真文件</strong>：CLI 跑法写 canonical 项目文件，预览跟随文件；BYOK 跑法返回单个 &lt;artifact&gt; 块。</li>
+<li><strong>导出多种格式</strong>：HTML、PDF、PPTX、ZIP、Markdown，视频走 HyperFrames 出 MP4。</li>
+</ul>
+<p>设计系统是这套流程的支点：每次渲染都读当前包的 <code>DESIGN.md</code> 当作品牌契约。151 个设计系统包随仓库一起发。</p>
+<p>没有品牌也能起步——从五个精选方向里挑一个；有品牌就丢一张截图或 URL，让 agent 连上 GitHub，把风格固化成可复用的 <code>DESIGN.md</code>。</p>
+<p>交接也直白：产物是真正的 HTML 和 CSS，可以拖进 Cursor、Codex 或 Claude Code 继续当代码写，也能直接导出给市场用。</p>
+<p>技术栈写明在架构段：前端 Next.js 16 + React 18，daemon 是 Node 24 + Express + SSE + better-sqlite3，桌面端用 Electron 壳。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键数字：四套 agent 数，两本插件账</h2>
+<p><strong>README 里的数量口径彼此对不上：<span class="hl">agent 有 19、26、27 三种说法，官方插件有 261 和 277 两个数字</span>。</strong></p>
+<p>它们未必指同一件事，却写在同一个页面上，读者很难自行对齐：</p>
+<table>
+<thead><tr><th>口径</th><th>数字</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td>兼容表逐条列出</td><td>19 个 agent / 平台</td><td>Platform Compatibility 表</td></tr>
+<tr><td>应用图注</td><td>26 个编码 agent CLI</td><td>README 图片 alt</td></tr>
+<tr><td>运行时注册表</td><td>27 条定义 / 26 个可执行文件</td><td>架构段，byok-opencode 共用 OpenCode</td></tr>
+<tr><td>一行安装命令</td><td>16+ CLI</td><td>od mcp install 段</td></tr>
+<tr><td>官方插件</td><td>261 个</td><td>0.8.0 路线图</td></tr>
+<tr><td>官方插件</td><td>277 个 + 183 示例</td><td>Plugins 段，分类相加</td></tr>
+</tbody>
+</table>
+<p>插件分类能加得回 277：design-systems 143、video-templates 63、image-templates 45、scenarios 13、atoms 13，另有 183 个可改写的参考示例。</p>
+<p>27 条运行时定义对应 26 个可执行文件，原因是 byok-opencode 与 OpenCode 共用一个二进制。这类细节 README 自己给了注释。</p>
+<p>资产还有几组独立口径：<code>skills/</code> 里 100+ 技能，15 套演示模板 × 36 主题 × 31 种页面布局，93 条提示词，另有 11 个 HyperFrames 模板 + 39 条 Seedance 提示词。</p>
+<p>演示稿导出是五种：单文件 HTML、浏览器打印的 PDF、agent 驱动的 PPTX、ZIP 归档和 Markdown。出片前还有一个五维自评的门槛。</p>
+<div class="info-box">
+<p><strong>数据核对（核对时间 2026-12-16）：</strong></p>
+<ul>
+<li>仓库身份：112,434 星 / 12,613 fork / 311 订阅，Apache-2.0，TypeScript。</li>
+<li>未结项：1,622 = 595 issue + 1,027 PR；PR 占 63%，不能当缺陷数。</li>
+<li>数量口径：agent 19 / 26 / 27，插件 261 / 277，均为 README 自述，未混用。</li>
+<li>体量：size 字段 3,663,812 KB 是仓库另一套算法，git tree 未做递归统计。</li>
+<li>平台：桌面版仅 macOS（Intel / Apple Silicon）与 Windows x64，Linux 无预构建。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：三种入口，BYOK 是兜底</h2>
+<p><strong>最省事的是桌面 app；没装 CLI 就走 BYOK proxy，<span class="hl">填 baseUrl、apiKey、model 三样即可</span>。</strong></p>
+<ul>
+<li><strong>桌面 app</strong>：macOS（Apple Silicon / Intel）与 Windows x64 有预构建，零配置。</li>
+<li><strong>MCP 一行装</strong>：<code>od mcp install claude</code>；<code>--print</code> 预演，<code>--uninstall</code> 移除。</li>
+<li><strong>源码</strong>：<code>corepack enable</code> 后 <code>pnpm install</code>，要求 Node ~24、pnpm 10.33.x。</li>
+</ul>
+<p>托管安装脚本 <code>install.sh</code> 只是 <code>od mcp install</code> 的一层薄壳，它会在 shell 解析到别家的 <code>od</code> 时快速失败。</p>
+<p>没装 CLI 时走 BYOK proxy：<code>POST /api/proxy/{anthropic,openai,azure,google,ollama,senseaudio}/stream</code>，同样不派生子进程。</p>
+<p>预设覆盖 OpenAI、Anthropic、Azure OpenAI、Google Gemini、Ollama、LM Studio、vLLM，以及任意 OpenAI 兼容端点，填 baseUrl 加 apiKey 就能用。</p>
+<p>自托管走 Docker：<code>cd deploy</code>，复制 <code>.env.example</code> 后用 openssl 生成 <code>OD_API_TOKEN</code>，<code>docker compose up -d</code>，浏览器用户名填 open-design。</p>
+<p>安全上默认只读，daemon 绑 <code>127.0.0.1</code>，代理边缘拦 SSRF。解析到内网段的 provider 地址会被挡掉，报「Internal IPs blocked」。</p>
+<p>要暴露到局域网得显式给 <code>OD_BIND_HOST</code> 加 <code>OD_ALLOWED_ORIGINS</code>；连接器凭据和产物预览路由无论如何都只在 loopback。</p>
+<p>内部网关白名单 <code>OD_ALLOWED_INTERNAL_HOSTS</code> 是精确主机名 opt-in，不支持 CIDR 与子域匹配；写错的条目会被丢弃并告警。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：开源的是工作台，模型账单归你</h2>
+<p><strong>「We don't ship an agent」让安装很轻，也把设计质量的责任推给了你：<span class="hl">换 agent、换模型、付 key 的钱都是自己的事</span>。</strong></p>
+<p>README 顶部在庆祝 10 万星，同时推 OpenDesign Go：首月 8 美元、最高 120 美元月度额度，覆盖 10+ 模型。路线图 0.9.0 要把官方模型服务做进 app。</p>
+<p>个人套餐据称都含 Codex、Claude Code、DSH、OpenCode 的 API 访问。也就是说，仓库开源的是编排层和资产，持续的模型供给是一门生意。</p>
+<p>「Local-first、BYOK at every layer」也有边界：产品分析与会话回放需同意，但脱敏后的 safety / reliability 遥测「always on」。本地优先不等于不联网。</p>
+<ul>
+<li><strong>环境缺口</strong>：Linux 无预构建，Claude Desktop 自动配置仅 macOS / Windows。</li>
+<li><strong>命令冲突</strong>：macOS 的 <code>/usr/bin/od</code> 会抢走同名命令。</li>
+<li><strong>版本约束</strong>：从源码跑要锁 Node ~24 与 pnpm 10.33.x。</li>
+</ul>
+<p>许可证还有脚注：主仓 Apache-2.0，但 guizang-ppt、html-ppt、web-clone 保留各自 MIT 许可，HyperFrames 目录缩略图版权归 HeyGen。</p>
+<p>数量口径一页三套、插件两本账，说明文档跑在版本前面；Figma 迁移仍标 alpha、插件 SDK 未发货，能力却已写进清单。</p>
+<p>判断落在这里：你若已用 Claude Code、Codex 或 DSH，又缺一套让 agent 照设计系统产出件的编排层，它值得装。</p>
+<p>若你想找开箱即用的「AI 设计师」，拿到手的只是一个工作台——引擎和账单都得另配。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>本地优先、BYOK 的协作式 AI 设计工作台，调用你已有的编码 agent</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/nexu-io/open-design" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/nexu-io/open-design" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 112,434 星，Apache-2.0，27 套运行时</span>
+      </a>
+      <a class="plat-card" href="https://open-design.ai" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官网</span>
+        <span class="pd">产品页 · 下载桌面版与定价</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Skill">#Skill</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E8%AE%BE%E8%AE%A1">#设计</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / 检索 / contents 接口，仓库 README.md；核对时间 2026-12-16。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

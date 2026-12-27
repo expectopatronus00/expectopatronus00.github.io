@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4.2万星 oh-my-pi：IDE 接线，默认全放行 · EXPECTOPATRONUS</title>
+    <meta name="description" content="can1357/oh-my-pi 是 Stencil Labs 基于 Pi 分支的编码 agent，42,053 星、MIT。它把 LSP、DAP、浏览器与桌面控制收进 30 项工具，但自述数字有多个分母，默认审批模式 yolo 自动放行读写与执行。" />
+    <meta name="keywords" content="Agent, TypeScript, Rust, 开源" />
+    <meta property="og:title" content="4.2万星 oh-my-pi：IDE 接线，默认全放行" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="can1357/oh-my-pi 是 Stencil Labs 基于 Pi 分支的编码 agent，42,053 星、MIT。它把 LSP、DAP、浏览器与桌面控制收进 30 项工具，但自述数字有多个分母，默认审批模式 yolo 自动放行读写与执行。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-can1357-oh-my-pi/gh-can1357-oh-my-pi.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-can1357-oh-my-pi/gh-can1357-oh-my-pi.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-can1357-oh-my-pi/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"4.2万星 oh-my-pi：IDE 接线，默认全放行","description":"can1357/oh-my-pi 是 Stencil Labs 基于 Pi 分支的编码 agent，42,053 星、MIT。它把 LSP、DAP、浏览器与桌面控制收进 30 项工具，但自述数字有多个分母，默认审批模式 yolo 自动放行读写与执行。","image":"https://expectopatronus00.github.io/post/gh-can1357-oh-my-pi/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-can1357-oh-my-pi/gh-can1357-oh-my-pi.html"},"datePublished":"2026-12-27","dateModified":"2026-12-27"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · AGENT HARNESS</div>
+      <h1>4.2万星 oh-my-pi：IDE 接线，默认全放行</h1>
+      <p>12 月 27 日复核，can1357/oh-my-pi 有 42,053 星、5,068 fork、2,420 个未结条目（744 issue + 1,676 PR）。它把 IDE 接进终端，默认审批却是 yolo 全放行。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-27</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 7 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="4.2万星 oh-my-pi：IDE 接线，默认全放行 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker">
+<h2>01 这件事：4.2 万星，把 IDE 接进终端</h2>
+<p><strong>oh-my-pi 把 IDE 能力直接塞进 coding agent，但默认审批是全放行。</strong>12 月 27 日复核，can1357/oh-my-pi 有 42,053 星、5,068 fork、105 订阅，MIT 许可，主语言 TypeScript，当日仍有推送。</p>
+<p>未结条目共 2,420 个，仓库同时提供英文与简体中文两份 README（各约 5 万字节）。</p>
+<p>星标比 11 月 27 日入池时的 40,016 又涨了两千多，热度没有衰减。它由 Stencil Labs 维护，README 自述是 Mario Zechner 的 Pi（badlogic/pi-mono）的分支。</p>
+<p>定位写成一句口号：<span class="hl">A coding agent with the IDE wired in</span>。官网是 omp.sh；仓库体积约 1,017,857 KB，完整 git 树 14,059 项、12,785 个 blob。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>42,053 / 5,068</td><td>订阅 / 未结</td><td>105 / 2,420</td></tr>
+<tr><td>建库 / 推送</td><td>2025-12-31 / 2026-12-27</td><td>许可 / 语言</td><td>MIT / TypeScript</td></tr>
+<tr><td>最新 Release</td><td>v19.8.14（12-24，12 资产）</td><td>未结拆分</td><td>744 issue + 1,676 PR</td></tr>
+</tbody>
+</table>
+<p>2,420 个未结不是 2,420 个 bug。按检索接口拆分，744 个是 issue，1,676 个是 PR。这个比例和 README「PR 暂时对所有人开放」的试验直接相关，第五节会回到它。</p>
+</div>
+
+<div class="section-marker">
+<h2>02 核心机制：四个入口，一张工具面</h2>
+<p><strong>它卖的不是更会聊天，而是把 LSP、调试器、浏览器和桌面控制收进同一套工具。</strong>入口分四种：交互式 TUI、一次性回答、Node SDK 嵌入，以及交给外部程序驱动。</p>
+<p>外部程序走两条路：<code>omp --mode rpc</code> 用 NDJSON 收发帧，<code>omp acp</code> 说 Agent Client Protocol。</p>
+<p>ACP 把 <code>bash</code> 映射到终端创建、<code>read</code> 与 <code>write</code> 映射到读写文件，写操作走 <code>session/request_permission</code>。Zed 这类编辑器因此能读当前缓冲区，并通过编辑器自己的保存路径写回。</p>
+<table>
+<thead><tr><th>工具分组</th><th>数量</th><th>代表工具</th></tr></thead>
+<tbody>
+<tr><td>Files &amp; search</td><td>7</td><td>read、edit、ast_edit、grep</td></tr>
+<tr><td>Runtime</td><td>2</td><td>bash、eval</td></tr>
+<tr><td>Code intelligence</td><td>3</td><td>lsp、debug、security_scan</td></tr>
+<tr><td>Coordination</td><td>4</td><td>task、wait、todo、ask</td></tr>
+<tr><td>Desktop &amp; web</td><td>6</td><td>browser、computer、web_search</td></tr>
+<tr><td>Memory &amp; skills</td><td>8</td><td>retain、recall、learn、manage_skill</td></tr>
+</tbody>
+</table>
+<p>这张清单逐条数是 <span class="hl">30 项</span>，与 README 开头「31 built-in tools」差一个。清单末尾还注明 10 项默认关闭、需设置打开：github、security_scan、generate_image、tts、checkpoint、rewind，加 4 个记忆工具。</p>
+<p>把默认关闭的扣掉，开箱即用的是 20 项。</p>
+<p>编辑环节用 Hashline：读文件时每行带 2–3 字符内容哈希，模型引用锚点而非重打原文；锚点不匹配就拒绝补丁。README 给出 LSP 14 种操作、DAP 28 种操作，配 60+ 服务商与 9 种模型角色。</p>
+<p>路由侧有四个旋钮：自定义兼容 provider、429 或配额耗尽时的回退链、按路径前缀限定模型集，以及同一家有网关时轮询多把 API Key。记忆引擎可在 local、Hindsight、Mnemopi 之间选，默认按项目隔离。</p>
+<p>还有一套只在正文触发的提示词开关：ultrathink 要求高强度推理，chillax 压低思考量，orchestrate 走并行子 agent，workflowz 建确定性工作流。它们不会在代码块或标识符里误触发。</p>
+<p>内部协议也被统一成路径：pr://、issue://、agent://、skill://、ssh:// 等 16 种 scheme 由普通读工具直接解析。</p>
+<p>合并冲突甚至写成 conflict://N，让 agent 写入 @theirs 或 @ours 解决。</p>
+</div>
+
+<div class="section-marker">
+<h2>03 关键细节：自述数字有多个分母</h2>
+<p><strong>仓库里的宣传数字分属不同统计口径，直接照抄会互相打架。</strong>下面五组差异都能在 README 与 Cargo.toml 里逐项对上，不是外部猜测。</p>
+<table>
+<thead><tr><th>项目</th><th>口径 A</th><th>口径 B</th></tr></thead>
+<tbody>
+<tr><td>内建工具</td><td>开头写 31</td><td>清单 30，默认开 20</td></tr>
+<tr><td>内建命令行工具</td><td>正文 46 / 58</td><td>crate 表 67 个加进程内建</td></tr>
+<tr><td>Rust crate</td><td>「Six crates」6 个</td><td>文末表 8 个，Cargo 20 成员</td></tr>
+<tr><td>web_search 后端</td><td>「Twenty-five backends」</td><td>表 26 行，含 auto 与 public</td></tr>
+<tr><td>模型服务商</td><td>「60+ providers」</td><td>三组具名条目 43+23+7=73</td></tr>
+</tbody>
+</table>
+<p>以 Rust 部分为例，README 一处写「Six crates, one platform-tagged N-API addon」，并列出 6 个 crate 约 81,600 行。文末 Rust Crates 表变成 8 个。</p>
+<p>Cargo.toml 工作区成员则有 20 个，其中 7 个在 crates/vendor 下。</p>
+<p>搜索后端同样是 26 行减去自动链与聚合入口，具体后端 24 个。面向网页结果的站点解析覆盖代码托管、包注册表、arXiv、Stack Overflow 与文档站，另接 NVD、OSV、CISA KEV 三个漏洞库。</p>
+<p>更值得拆开的是编辑格式实验。README 列了四组数字：Grok Code Fast 1 从 6.7% 到 68.3%、Gemini 3 Flash +5 个百分点、Grok 4 Fast 输出 token −61%、MiniMax 2.1 倍。</p>
+<p>出处是作者 2 月 12 日的博客，不是独立复测。</p>
+<table>
+<thead><tr><th>实验条件</th><th>原文口径</th></tr></thead>
+<tbody>
+<tr><td>题集</td><td>React 随机文件注入机械 bug，180 题 × 3 次</td></tr>
+<tr><td>会话与工具</td><td>每道题新开会话，工具限 read、edit、write</td></tr>
+<tr><td>结果边界</td><td>hashline 在 14/16 模型胜过 patch，DeepSeek V3.2 反而 −5 个百分点</td></tr>
+</tbody>
+</table>
+<p>博客末尾给出的 packages/react-edit-benchmark 路径，在当前仓库完整树里已找不到；现存的是 packages/typescript-edit-benchmark 与 packages/metaharness。</p>
+<p>所以这组数字更像编辑格式实验，不能当成端到端编码能力。</p>
+</div>
+
+<div class="section-marker">
+<h2>04 怎么用：先改默认审批，再谈开箱</h2>
+<p><strong>安装路径很齐，但真要放进日常开发环境，第一件事是把默认 yolo 审批换掉。</strong>脚本从 build.stencil.so 取预编译二进制并校验 SHA-256，--source 改走 bun，--ref v&lt;version&gt; 可钉版本。</p>
+<ul>
+<li>macOS / Linux：curl -fsSL https://omp.sh/install | sh</li>
+<li>Homebrew：brew install can1357/tap/omp</li>
+<li>Bun：bun install -g @oh-my-pi/pi-coding-agent</li>
+<li>Nix：nix profile add github:can1357/oh-my-pi/nix-release</li>
+<li>Windows PowerShell：irm https://omp.sh/install.ps1 | iex</li>
+</ul>
+<p>Alpine 的 musl 包动态链接 libstdc++ 与 libgcc，装之前要先 apk add libstdc++ libgcc。卸载默认保留 ~/.omp 里的会话、凭据与 worktree，加 --purge 才会删状态。</p>
+<p>从源码起要用 bun setup 装工作区并编译本地 N-API 插件，再跑 bun dev；工具链钉在 nightly-2026-12-14，Cargo.toml 写 rust-version 1.101，运行时要求 bun ≥ 1.4.4。</p>
+<p>docs/approval-mode.md 写明 tools.approvalMode 默认是 <span class="hl">yolo</span>：自动批准 read、write、exec，完全不弹窗。另有三档可选，启动时用 --approval-mode 覆盖。</p>
+<p>文档同时提醒，--auto-approve 与 --yolo 会强制回到 yolo，哪怕命令行已经显式指定了另一档模式。</p>
+<table>
+<thead><tr><th>模式</th><th>自动批准</th><th>弹窗询问</th></tr></thead>
+<tbody>
+<tr><td>always-ask</td><td>read</td><td>write、exec</td></tr>
+<tr><td>always-ask-cached</td><td>read 无文件目标、已授权文件与目录</td><td>文件读取、write、exec</td></tr>
+<tr><td>write</td><td>read、write</td><td>exec</td></tr>
+<tr><td>yolo（默认）</td><td>read、write、exec</td><td>无</td></tr>
+</tbody>
+</table>
+<p>收紧是组合动作：tools.restrictedFolders 里的目录即便在 yolo 下也每次询问；--no-extensions 跳过扩展发现，--trusted-extension 给绝对路径白名单。</p>
+<p>要排除项目 MCP，得用 --config 指向带嵌套 mcp.enableProjectConfig: false 的 YAML 覆盖层，扁平写法会被忽略。</p>
+<p>发版节奏也值得注意：12-19 到 12-24 六天发了 10 个版本，每版 12 个资产，8 个平台二进制各约 362–389 MB，附 SHA256SUMS.txt 与 p7s 签名。</p>
+<p>v19.8.14 把默认 OpenAI API 模型从 GPT-5.5 换成 GPT-6.1 Sol。</p>
+<p>同一版说明还写了：如果同时配了 OpenAI API Key 与 ChatGPT 登录，omp 会优先从 ChatGPT 订阅启动，而不是走付费 API；Baseten、Novita 与 ChatGPT Codex 的已退役默认模型也一并修正。</p>
+</div>
+
+<div class="section-marker">
+<h2>05 冷思考：全能来自放宽了信任边界</h2>
+<p><strong>「开箱即用」的代价是信任边界被默认放宽，这不是一个开关就能收回的。</strong>README 的「Project inputs and trust」写明：打开仓库就加载它的设置、扩展、钩子、工具、命令、技能、规则与项目 MCP 配置。</p>
+<p>docs/extension-loading.md 列出自动发现涵盖项目根 .omp 目录与用户目录，并直说 --trusted-extension 只是进程内模块白名单，不是沙箱。</p>
+<p>审批文档同样写明：<span class="hl">bash.patterns 只管审批，不是进程或文件系统隔离</span>，放行的命令仍持有完整文件、网络和子进程权限。</p>
+<p>还有一条容易被忽略的绕行：eval 也声明 exec 层，在 yolo 下经 eval 跑同一条命令，不会撞上 bash.patterns 的 deny 规则。想拦住这一侧，得另外配 tools.approval.eval。</p>
+<p>协作面则把密钥当作唯一边界：docs/collab.md 写明完整链接 48 字节，由 32 字节 AES-256-GCM 房间密钥加 16 字节写令牌组成；只读链接只有 32 字节密钥。中继只看得到房间号与密文，持有链接就能读甚至操控会话。</p>
+<table>
+<thead><tr><th>上手前该做</th><th>对应依据</th></tr></thead>
+<tbody>
+<tr><td>把审批模式切到 write 或 always-ask</td><td>默认 yolo 全放行</td></tr>
+<tr><td>给 eval 单独设 deny / prompt</td><td>bash.patterns 不覆盖 eval</td></tr>
+<tr><td>用 --no-extensions 与 --config 收窄项目输入</td><td>打开仓库即加载项目配置</td></tr>
+<tr><td>钉住 Release 版本</td><td>六天十个版本，资产近 390 MB</td></tr>
+</tbody>
+</table>
+<p>贡献门槛也处于试运行：README 与 CONTRIBUTING.md 都写 PR 此前需要担保人，现在暂时放开评估，随时可能恢复。大改动要先去 Discord 讨论，AI 生成的 PR 必须附本人写的一句话并逐文件复核。</p>
+<p>把 oh-my-pi 当成功能密度很高的本地工作台是合理的，尤其需要 LSP、DAP、多模型路由与编辑器接线时。</p>
+<p>但别按「IDE 管着它」来理解权限：默认 yolo 下，闸门是自己加的。1,676 个待合并 PR 和「担保人制度可能恢复」的提示，也说明贡献吞吐仍在试运行。</p>
+<div class="info-box">
+<p><strong>数据核对：</strong>以下字段来自官方接口与仓库原文，核对时间 2026-12-27。</p>
+<ul>
+<li>仓库身份：api.github.com/repos/can1357/oh-my-pi，42,053 星 / 5,068 fork / 105 订阅 / 2,420 未结（744 issue + 1,676 PR）/ MIT / 建库 2025-12-31 / pushed 12-27。</li>
+<li>版本与体量：v19.8.14（12-24、12 资产）、Cargo.toml 19.8.14；git tree 14,059 项、12,785 blob、truncated=false；近 10 个 Release 分布在 12-19 至 12-24。</li>
+<li>原文依据：README.md、CONTRIBUTING.md、docs/approval-mode.md、docs/extension-loading.md、docs/collab.md，及作者博客 2026-02-12《The harness problem》。</li>
+</ul>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把 IDE 能力接进编码 agent 的开源工作台，含 LSP、DAP、ACP 与 Rust 原生内核。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 42,053 星，MIT，TypeScript + Rust 编码 agent</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=TypeScript">#TypeScript</a>
+      <a href="../../home/home.html?q=Rust">#Rust</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases/latest / releases / contents / git tree / search/issues 接口，及 README.md、CONTRIBUTING.md、Cargo.toml、rust-toolchain.toml、about.toml、docs/approval-mode.md、docs/extension-loading.md、docs/collab.md 原文与作者博客 2026-02-12《The harness problem》；核对时间 2026-12-27。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1万星、33版对齐：DS Bot 把沙箱缺口写明 · EXPECTOPATRONUS</title>
+    <meta name="description" content="DS Bot 把 DeepSeek Harness 变成一支长驻 bot 团队：10,223 星、33 个正式版与变更日志逐条对齐。但安全文档写明插件层级不产生沙箱、私聊 bot 不是系统隔离，密钥注入只是暴露最小化。" />
+    <meta name="keywords" content="GitHub, 开源, Agent, DeepSeek" />
+    <meta property="og:title" content="1万星、33版对齐：DS Bot 把沙箱缺口写明" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="DS Bot 把 DeepSeek Harness 变成一支长驻 bot 团队：10,223 星、33 个正式版与变更日志逐条对齐。但安全文档写明插件层级不产生沙箱、私聊 bot 不是系统隔离，密钥注入只是暴露最小化。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-fei-craft-ds-bot/gh-fei-craft-ds-bot.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-fei-craft-ds-bot/gh-fei-craft-ds-bot.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-fei-craft-ds-bot/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1万星、33版对齐：DS Bot 把沙箱缺口写明","description":"DS Bot 把 DeepSeek Harness 变成一支长驻 bot 团队：10,223 星、33 个正式版与变更日志逐条对齐。但安全文档写明插件层级不产生沙箱、私聊 bot 不是系统隔离，密钥注入只是暴露最小化。","image":"https://expectopatronus00.github.io/post/gh-fei-craft-ds-bot/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-fei-craft-ds-bot/gh-fei-craft-ds-bot.html"},"datePublished":"2026-12-10","dateModified":"2026-12-10"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · Agent 编排</div>
+      <h1>1万星、33版对齐：DS Bot 把沙箱缺口写明</h1>
+      <p>10,223 星、33 个正式版本与变更日志逐条对齐，DS Bot 的版本账做得比多数项目干净。它把 DeepSeek Harness 变成一支会互发消息的长驻 bot 团队，也在安全文档里直说：三层插件声明不产生沙箱，私聊 bot 不是系统隔离。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-10</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1万星、33版对齐：DS Bot 把沙箱缺口写明 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>10,223 星、33 个正式版本对得严丝合缝，但它的安全文档直接写着「沙箱还不存在」。</strong></p>
+<p>Fei-Craft/DS-Bot 建库于 2026-10-07，12-10 复核时有 10,223 星、1,036 fork、Apache-2.0 许可，最近一次推送是当天 13:03 UTC。它把 DeepSeek Harness 变成一支长驻 bot 团队：有主 bot、bot 互发消息和群聊。</p>
+<p>README 首页挂着 v0.4.9 徽章，同时把上游依赖钉在 DSH 0.2.2-rc.5。它的定位写得很明白：独立社区项目，<span class="hl">不是 DeepSeek 官方产品</span>，也不由 DeepSeek 赞助。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>10,223 / 1,036</td><td>仓库接口，12-10</td></tr>
+<tr><td>未结条目</td><td>538 = 362 issue + 176 PR</td><td>仓库接口 + Search 分项</td></tr>
+<tr><td>发布</td><td>37 条：33 正式 + 4 预发布</td><td>Releases 接口</td></tr>
+<tr><td>正式版 / 变更日志</td><td>33 / 33，逐条一致</td><td>CHANGELOG.md</td></tr>
+<tr><td>仓库体量</td><td>2,011 文件 / 57,900,185 字节</td><td>git tree，未截断</td></tr>
+</tbody>
+</table>
+<p>版本号与文档的一致性，在这类项目里少见。37 条发布中唯一的预发布是三个 alpha 和一个 nightly；33 个正式版恰好对应 CHANGELOG 的 33 个小节，缺号 v0.4.4 两边都没有。</p>
+<p>37 条发布累计 481 个资产：首个 v0.1.0 只有 1 个，v0.4.9 带 21 个。桌面包与 Android APK 都走 Release 分发，README 也把未签名应用如何放行写进安装段。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 它规定了什么</h2>
+<p><strong>它的核心不是「多开几个 agent」，而是把身份、会话和权限都绑到 bot 这个长期单位上。</strong></p>
+<p>每个 bot 是一条不断线的对话，没有会话列表，也没有手动切换。上下文满了自动压缩或进入新 part，旧记录仍可搜索。主 bot 叫 Chief，只有它能创建和管理其他 bot、群聊与工作目录。</p>
+<p>群聊由管理员默认应答，@成员直接点名；自 0.4.3 起，群内派活改用 delegate_work，@名字只用于展示。多个成员被点名时并行执行，共享群记忆、任务板和待办清单。</p>
+<ul>
+<li><strong>私聊机器人</strong>：独立目录与记忆，其他 bot 读不到；但文档明确说它不是系统沙箱。</li>
+<li><strong>本地 agent</strong>：接入 10 款已装 CLI，共用它自己的登录、模型与工具。</li>
+<li><strong>新 part</strong>：没有「每次调用都开新 part」的开关，独立任务要分 bot 或手动发 /new-part。</li>
+<li><strong>跨群上下文</strong>：群历史分开，但新群首轮会带一份来自 bot 自己私聊的简报。</li>
+</ul>
+<table>
+<thead><tr><th>接入面</th><th>已核到的范围</th></tr></thead>
+<tbody>
+<tr><td>本地 CLI</td><td>Claude Code、Codex CLI、Cursor CLI、GitHub Copilot、Devin CLI、OpenCode、Gemini CLI、Antigravity、Kimi CLI、Kilo CLI，共 10 款具名</td></tr>
+<tr><td>IM 平台</td><td>微信、飞书、钉钉、企业微信、QQ、Telegram、Discord、Slack，共 8 个</td></tr>
+<tr><td>界面</td><td>8 种界面语言；设置页按 Domains 单页滚动，可用 Ctrl+K 直达任一 bot 或配置项</td></tr>
+</tbody>
+</table>
+<p>跨群上下文是设计上的取舍。README 举例说：关于项目 A 的私密笔记进了简报，同一个 bot 在项目 B 的群里就能看到它，尽管那条笔记从未出现在 B 的群历史里。</p>
+<p>安全模型列出六类信任边界：不可信内容到工具、普通 bot 到主 bot 权限、密钥脱敏、渲染层到宿主、HTML 组件到页面、bot 浏览器到应用。这些是写清楚的判断，不等于每一条都有强制手段。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>真正值得看的数字不是星标，而是「已强制」和「尚未强制」之间的那几行说明。</strong></p>
+<p>仓库 2,011 个文件、57,900,185 字节，其中 ds-bot/ 占 43,107,080 字节（74.45%），app/ 占 7,994,874 字节（13.8%）。文档 100 个文件、3,381,508 字节，CHANGELOG 单篇就有 208,563 字节。</p>
+<table>
+<thead><tr><th>机制</th><th>文档原话口径</th><th>现状</th></tr></thead>
+<tbody>
+<tr><td>插件执行层级</td><td>data / declarative / sandboxed-ui / trusted-worker</td><td>声明前三层不产生沙箱，实际运行的插件一律是宿主级信任</td></tr>
+<tr><td>同意指纹</td><td>版本、入口、SHA-256、槽位漂移即停用</td><td>已强制；覆盖安装、启用、更新与重启对账</td></tr>
+<tr><td>撤销名单</td><td>命中即卸载且拒绝再启用</td><td>已强制；名单本身不签名，权威来自注册表 HTTPS</td></tr>
+<tr><td>密钥注入</td><td>只识别命令里静态出现的变量名</td><td>是暴露最小化，不是沙箱；命令一旦拿到密钥，子进程都能读</td></tr>
+<tr><td>Docker</td><td>danger-full-access + approval never</td><td>容器内 bot 拥有完全权限是既定设计</td></tr>
+</tbody>
+</table>
+<p>遥测是少数「限制写得比功能细」的部分。设计稿列了零内容、私有 bot 全排除、每月轮换随机标识、每天最多一次聚合快照等红线，采集端只收 8 KiB 以内的白名单字段。</p>
+<p>但它不是全关：首次确认卡里「匿名使用统计」默认勾选，「匿名错误报告」默认不勾。设置里可查最近 20 条载荷，也可用环境变量硬关。数据留在本地，指的是聊天内容与密钥不外发，不是完全没有出站请求。</p>
+<div class="info-box">
+<p>数据核对（2026-12-10）：数字均取自仓库接口与 main 分支原始文档。</p>
+<ul>
+<li>身份：Fei-Craft/DS-Bot，10,223 星、1,036 fork，10-07 建库，12-10 推送，Apache-2.0。</li>
+<li>未结 538 拆分后为 362 issue + 176 PR，与仓库计数一致。</li>
+<li>37 条发布含 33 正式、4 预发布；正式版集合与 CHANGELOG 完全一致。</li>
+<li>git tree 未截断：2,011 blob / 57,900,185 字节；ds-bot/ 占 74.45%，仓库 size 字段未混用。</li>
+<li>文档依据：README、SECURITY_MODEL.md、CHANGELOG.md、known-issues.md 与遥测设计稿。</li>
+</ul>
+<p>核对时间：2026-12-10</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>按你已有什么来选入口：只想试团队编排用桌面版，已有 DSH 就装插件，要远程访问才碰 Docker。</strong></p>
+<table>
+<thead><tr><th>入口</th><th>前提</th><th>代价</th></tr></thead>
+<tbody>
+<tr><td>桌面应用</td><td>自带固定版本 DSH，无需另装</td><td>未签名应用需手动放行</td></tr>
+<tr><td>DSH 插件</td><td>先装 DSH 并配好模型；Web 端要 Node 22.19+ 与 pnpm</td><td>受上游版本与配置影响</td></tr>
+<tr><td>Docker</td><td>容器自身带 DSH，映射 13080 端口</td><td>默认 danger-full-access、approval never</td></tr>
+<tr><td>代码执行器</td><td>显式开启 code-mode，DSH 0.2.2-rc.1 以上</td><td>实验功能，默认关闭</td></tr>
+</tbody>
+</table>
+<p>本地 API 网关默认关闭，只在 127.0.0.1:17830 监听，需创建一次性显示的 Bearer 令牌。令牌按范围授权，私聊 bot 默认排除；改成非回环地址要显式确认。</p>
+<ul>
+<li>无关任务分给不同 bot，别指望一次调用自动换上下文。</li>
+<li>敏感目录交给私聊 bot，同时记住它的 shell 与网络权限没有被系统级隔离。</li>
+<li>浏览器远程预览只连可信 Relay：页面由服务端提供，浏览器端虽加密存储，仍执行那张页面。</li>
+<li>企业部署先看 SECURITY_MODEL.md，再决定要不要把目录和密钥另放进容器边界。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>这份文档最值得学的不是功能清单，而是它把「我们做到哪一步」写到了机制级别。</strong></p>
+<p>比如插件层级：data、declarative、sandboxed-ui 三个名字看起来像安全等级，文档却直说沙箱执行机制尚不存在，实际运行的插件一律按宿主信任处理。再比如密钥注入，静态扫描 shell 命令无法建模变量间接引用，拿到值的命令的所有子进程都能读它。</p>
+<p>依赖也是实打实的约束。README 把 Web 端安装命令钉在 DSH 0.2.2-rc.5；known-issues.md 里，等待态 @名字被画成文件、profile 里残留无包名插件行、glibc 2.27 缺失，都写明「插件改不了上游绘图」或「没有 glibc 2.17 构建」。</p>
+<table>
+<thead><tr><th>看起来</th><th>实际边界</th></tr></thead>
+<tbody>
+<tr><td>数据全在本机</td><td>隐私确认前不发遥测；确认后统计默认开、错误报告默认关；模型提供方仍收到对话</td></tr>
+<tr><td>私聊 bot 隔离</td><td>隔离的是团队内部读写，不是操作系统层；shell、网络与模型服务仍在</td></tr>
+<tr><td>群历史各自独立</td><td>首轮简报可能把私聊笔记带进另一个群</td></tr>
+<tr><td>注册表撤销名单</td><td>能拦已发版本，名单不签名，信任落在传输与注册表主机上</td></tr>
+</tbody>
+</table>
+<p>538 个未结条目中 176 个是 PR，不能当作缺陷数读。这个项目的迭代速度也快：2026-10-10 首个版本到 12-10 共 61 天，12-09 一天发了 v0.4.8 和 v0.4.9，12-09 起又连发三个 alpha。</p>
+<p>如果只想要一个能把任务派给多个 bot、并留下可读历史的工作台，它已经够用；如果需要真正的目录隔离、密钥隔离和跨租户安全，那得由容器与系统账号来做，团队编排层本身给不了。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把 DeepSeek Harness 变成一支长驻 bot 团队的插件与桌面应用。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/Fei-Craft/DS-Bot" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/Fei-Craft/DS-Bot" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 10,223 星 / Apache-2.0</span>
+      </a>
+      <a class="plat-card" href="https://dsbot.app" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官网</span>
+        <span class="pd">dsbot.app · 桌面版下载</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=DeepSeek">#DeepSeek</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：Fei-Craft/DS-Bot · GitHub · Apache-2.0 · 非 DeepSeek 官方产品</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

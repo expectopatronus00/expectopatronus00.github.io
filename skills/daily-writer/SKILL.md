@@ -69,7 +69,7 @@
 3. 运行（必须用这个 node 与 NODE_PATH，playwright 只装在隔离工作区）：
 
 ```
-NODE_PATH=C:/Users/Administrator/.workbuddy-ai/binaries/node/workspace/node_modules "C:/Users/Administrator/.workbuddy-ai/binaries/node/versions/22.22.2-6/node.exe" scripts/build-article.cjs --spec .tools/draft/<id>.json --cover --index --remember
+NODE_PATH=C:/Users/Administrator/.workbuddy-ai/binaries/node/workspace/node_modules "C:/Users/Administrator/.workbuddy-ai/binaries/node/versions/22.23.4-6/node.exe" scripts/build-article.cjs --spec .tools/draft/<id>.json --cover --index --remember
 ```
 
 4. 跑 `node scripts/readability.cjs --file post/<id>/<id>.html`，按第七节判定；再跑 `node scripts/repo-lint.cjs`，必须「全部通过」。不通过就修到通过；修不动就只回滚这一篇（`git checkout -- home/articles.js home/home.html index.html && rm -rf post/<id>`），**不要影响同一天其他窗口已经写好的稿子**，并在邮件里说明失败原因。

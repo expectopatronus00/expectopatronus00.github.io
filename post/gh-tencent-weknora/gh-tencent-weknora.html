@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>39,983星 WeKnora：MIT 代码，分发得带合规包 · EXPECTOPATRONUS</title>
+    <meta name="description" content="腾讯开源 WeKnora 把文档变成 RAG、推理 Agent 与自维护 Wiki，39,983 星、182 MB 工程。README 写 MIT，GitHub API 却给 NOASSERTION：主体 MIT，第三方 MPL-2.0 与 Apache-2.0 组件须连源码归档打包，另有脚本拦住 GPL 回流。" />
+    <meta name="keywords" content="RAG, Agent, 开源许可, 知识库" />
+    <meta property="og:title" content="39,983星 WeKnora：MIT 代码，分发得带合规包" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="腾讯开源 WeKnora 把文档变成 RAG、推理 Agent 与自维护 Wiki，39,983 星、182 MB 工程。README 写 MIT，GitHub API 却给 NOASSERTION：主体 MIT，第三方 MPL-2.0 与 Apache-2.0 组件须连源码归档打包，另有脚本拦住 GPL 回流。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-tencent-weknora/gh-tencent-weknora.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-tencent-weknora/gh-tencent-weknora.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-tencent-weknora/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"39,983星 WeKnora：MIT 代码，分发得带合规包","description":"腾讯开源 WeKnora 把文档变成 RAG、推理 Agent 与自维护 Wiki，39,983 星、182 MB 工程。README 写 MIT，GitHub API 却给 NOASSERTION：主体 MIT，第三方 MPL-2.0 与 Apache-2.0 组件须连源码归档打包，另有脚本拦住 GPL 回流。","image":"https://expectopatronus00.github.io/post/gh-tencent-weknora/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-tencent-weknora/gh-tencent-weknora.html"},"datePublished":"2026-12-24","dateModified":"2026-12-24"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · 企业知识底座</div>
+      <h1>39,983星 WeKnora：MIT 代码，分发得带合规包</h1>
+      <p>39,983 星、5,749 fork，Tencent/WeKnora 在 12 月 23 日仍有推送。README 徽章和许可章节都写 MIT，GitHub API 的 license 字段却返回 NOASSERTION。翻开源文件才看清：主体代码确实是 MIT，但发行包还得带上 Apache-2.0、MPL-2.0 与 BSD-3-Clause 的第三方声明和源码归档，并有一道脚本专门拦住 GPL 依赖回流。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-24</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="39,983星 WeKnora：MIT 代码，分发得带合规包 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：39,983 星 WeKnora，徽章写 MIT，许可字段却是 NOASSERTION</h2>
+<p><strong>12 月 24 日复核：Tencent/WeKnora 有 39,983 星、5,749 fork，README 徽章与许可章节都写 MIT，GitHub API 的 license 字段却返回 NOASSERTION。</strong></p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>39,983 / 5,749</td><td>订阅 / 未结</td><td>160 / 1,624</td></tr>
+<tr><td>建仓 / 推送</td><td>2025-07-22 / 2026-12-23</td><td>主语言 / 体积</td><td>Go / 268,842 KB</td></tr>
+<tr><td>许可证</td><td>NOASSERTION（主体 MIT）</td><td>最新 release</td><td>v0.9.1（2026-11-24）</td></tr>
+<tr><td>release / tag</td><td>43 / 48</td><td>默认分支</td><td>main</td></tr>
+</tbody>
+</table>
+<p>它把团队文档汇到同一底座上，提供 RAG 问答、推理 Agent 与自维护 Wiki 三种模式，三者共享同一批知识库。积压 28 天后重核热度：星标近 4 万、12 月 23 日仍有推送，未结 1,624，热度未衰减，保留 84 分照写。</p>
+<p>三种模式各有分工：RAG 走关键词与向量混合搜索、rerank 并给出来源引用；Agent 用 ReAct 规划多步任务，可调知识库、MCP 工具、技能与本地浏览器；Wiki 从文档提取人物、产品与概念，生成带引用的页面与知识图谱，每次改动可回滚。</p>
+<p>真正值得拆的不是功能清单，而是那句「MIT」到底覆盖到哪一层。README 用一行徽章概括许可，仓库里却另有一整套为合规分发维护的文件与脚本。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：主体 MIT，第三方许可要连源码一起打包</h2>
+<p><strong><span class="hl">主体代码确实是 MIT，但发行包不是一份 MIT 文件就能装下，API 的 NOASSERTION 来自一套刻意维护的复合许可。</span></strong></p>
+<p>LICENSE 共 15,291 字节，开头写「Copyright (C) 2026 Tencent」，并声明主体 MIT，但不含下面列出的第三方组件。</p>
+<ul>
+<li>Apache-2.0：longbridgeapp 的 opencc。</li>
+<li>MIT：anydoc，注明含 Tencent Modifications。</li>
+<li>MIT：github.com/wailsapp/wails/v2。</li>
+</ul>
+<p>THIRD_PARTY_NOTICES.md 共 8,314 字节，明说自家 MIT 不替代第三方许可，重分发后端与桌面包须连 LICENSE、该声明与 licenses/ 一起带走。该目录 12 个文件，覆盖 MPL-2.0、Apache-2.0、BSD-3-Clause 与 MIT。</p>
+<table>
+<thead><tr><th>层级</th><th>组件举例</th><th>许可要求</th></tr></thead>
+<tbody>
+<tr><td>WeKnora 主体</td><td>Go / Vue 自有代码</td><td>MIT，保留版权与许可声明</td></tr>
+<tr><td>两个 MPL-2.0 Go 模块</td><td>go-sql-driver/mysql v1.10.0、go-m1cpu v0.1.6</td><td>随包提供对应源码归档，SHA-256 锁定</td></tr>
+<tr><td>docreader Python 组件</td><td>numpy 2.3.4、rapidocr 3.10.0、onnxruntime 1.23.2 等</td><td>BSD-3-Clause / Apache-2.0 / MIT，随容器镜像分发</td></tr>
+</tbody>
+</table>
+<ul>
+<li>版本锁定：<code>scripts/check-license-bundle.sh</code> 校验 <code>licenses/sources/modules.tsv</code> 里两个 MPL 模块的版本与 SHA-256。</li>
+<li>依赖拦截：拦住 opencc、liuzl/da、cedar-go 重回 go.mod / go.sum；注释写明，残留的构建图依赖会把 GPL 转换器带回来。</li>
+</ul>
+<p>打包环节另有 <code>scripts/copy-licenses.sh</code>：按 modules.tsv 的 SHA-256 从 Go 模块缓存取对应源码归档，随容器镜像的 /app、macOS 应用的 Contents/Resources 或 Windows 安装包一起分发。上游 OpenCC 只留了两份词典数据，自研标准库查表实现，没带走 GPL 转换器。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据：182 MB 工程，近一个月未发新版</h2>
+<p><strong>三层许可背后是一个 6,890 个文件的工程，星标体量与未结清单都带着大厂项目的特征，贡献也高度集中。</strong></p>
+<table>
+<thead><tr><th>维度</th><th>核对值</th><th>维度</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>完整树</td><td>7,363 项 / 6,890 blob</td><td>总字节</td><td>182,242,734（约 182.2 MB）</td></tr>
+<tr><td>主要扩展名</td><td>4,125 .go / 769 .ts / 424 .sql</td><td>前端扩展名</td><td>280 .vue / 168 .md</td></tr>
+<tr><td>贡献者提交</td><td>lyingbug 2,263 次，第二 136 次</td><td>未结拆分</td><td>707 issue + 914 PR（search 口径）</td></tr>
+<tr><td>topics</td><td>20 个，含 rag / wiki / dsh-plugin</td><td>首页</td><td>weknora.weixin.qq.com</td></tr>
+</tbody>
+</table>
+<p>search 口径的 707 + 914 = 1,621 与仓库接口的 1,624 差 3，属索引延迟，未强行对齐。README 自述 31 家内置模型厂商（v0.8.2 时还是 27 家）、8 种向量库、8 种对象存储，以及约 360 个 API 与约 150 个环境变量。</p>
+<p>版本节奏值得留意：v0.9.1 发布于 11 月 24 日，main 分支 12 月 23 日仍在推送，中间近一个月没有新 release。根目录 <code>.env.example</code> 有 970 行，按行统计出现 383 个键名，其中 36 个未注释激活。</p>
+<div class="info-box">
+<p><strong>数据核对：Tencent/WeKnora（核对时间 2026-12-24）</strong></p>
+<ul>
+<li>仓库身份：39,983 星 / 5,749 fork / 160 订阅 / 1,624 未结（repo 接口）。</li>
+<li>时间与许可：2025-07-22 建仓 / 2026-12-23 推送 / API 字段 NOASSERTION / Go。</li>
+<li>体量：完整树 truncated=false，7,363 项 / 6,890 blob / 182,242,734 字节。</li>
+<li>发布：43 release / 48 tag，最新 v0.9.1（2026-11-24）发布，main 仍在提交。</li>
+<li>边界：README 提到 recall / BLEU / ROUGE 评估指标，但未公开具体跑分表；许可分层核对自 LICENSE、THIRD_PARTY_NOTICES.md 与 licenses/ 原文。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：四行命令起步，六个默认服务只是底座</h2>
+<p><strong>Quick Start 只有四行命令，但真正决定能否落地的是 compose 的 24 个服务、六个默认启动项和内网部署建议。</strong></p>
+<ul>
+<li>克隆：<code>git clone https://github.com/Tencent/WeKnora.git</code>。</li>
+<li>配置：<code>cp .env.example .env</code>，按注释填占位符与必填项。</li>
+<li>拉取：<code>docker compose pull</code>，需要 Docker、Docker Compose 与 Git。</li>
+<li>启动：<code>docker compose up -d</code>，打开 http://localhost。</li>
+</ul>
+<ul>
+<li>默认六个：frontend、app、docreader、docreader-auth-init、postgres、redis。</li>
+<li>24 个服务里 18 个带 profiles，neo4j、minio、langfuse、milvus 靠开关加入，full 一次开齐。</li>
+<li>端口：Web UI 80，后端 API 8080，Langfuse 3000。</li>
+</ul>
+<p>接入侧给得也全：CLI <code>weknora</code>、内置 MCP Server（每个 workspace 的 /mcp/&lt;endpoint_id&gt; 端点各有独立 token）、Chrome 扩展、微信小程序，以及企业微信、飞书、Slack、Telegram 等 IM 渠道。权限上提供四角色 RBAC、OIDC 与 AES-256-GCM 凭证加密，出网可设为仅白名单。</p>
+<p>资源紧张时可选 Lite 单二进制（SQLite + 内存队列）或 Helm 部署。升级要先把 <code>WEKNORA_VERSION</code> 设成目标 tag 再 pull 与 up -d；README 提醒只跑 up -d 会复用本地缓存镜像，UI 可能与下载的 release 不一致，升级前还要备份数据库、文件存储和加密密钥。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：MIT 是代码自由，合规包与自维护才是账</h2>
+<p><strong><span class="hl">把「MIT」当免检通行证，是读这个仓库最容易犯的错；真正的成本在合规打包与长期自维护。</span></strong></p>
+<table>
+<thead><tr><th>具体质疑</th><th>可核对依据</th><th>对使用者的含义</th></tr></thead>
+<tbody>
+<tr><td>MIT 徽章是否等于分发零负担</td><td>两个 MPL-2.0 模块需随包提供对应源码归档；THIRD_PARTY_NOTICES.md 要求整包携带</td><td>改代码自由，发二进制要带合规包</td></tr>
+<tr><td>社区维护是否分散</td><td>首位贡献者 2,263 次提交，第二仅 136 次；1,624 未结</td><td>路线与响应速度高度依赖核心团队</td></tr>
+<tr><td>沙箱与暴露面是否省心</td><td>v0.8.2 破坏性变更写明 sandbox commands run as root；README 建议只部署内网</td><td>不适合直接裸奔公网，要自己划边界</td></tr>
+<tr><td>功能广度有无效果背书</td><td>31 厂商 / 24 服务 / 约 150 环境变量，评估只列指标名无分数</td><td>能力清单长，落地效果得自己验</td></tr>
+</tbody>
+</table>
+<p>贡献门槛也指向同一件事：CONTRIBUTING.md 限定每人每 24 小时最多 3 个 PR、同时最多 20 个未结 PR，要求 gofmt 与 Conventional Commits，并说明部分完整测试依赖本地基础设施。个人随手提个补丁不难，跟长期维护是两回事。</p>
+<p>SECURITY.md 要求漏洞不要走公开 issue，承诺 48 小时内确认收到；这与「生产建议部署在内网、避免直接暴露公网」的警告一起，勾勒出它的定位：面向团队私有环境的企业级知识底座，而非个人开箱即用的轻量问答工具。</p>
+<p>39,983 星给的是一套完整工程与合规样板，不是一句「MIT 免费」。愿意按清单带齐第三方归档、把服务放进内网、接受沙箱以 root 运行，就能拿到 RAG、Agent、Wiki 共享底座的能力；只想要一个本地文档问答，这 24 个服务反倒会先成为负担。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>腾讯开源的企业级知识框架，RAG、推理 Agent 与自维护 Wiki 共享一套知识流水线，主体 MIT、附第三方许可包。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/Tencent/WeKnora" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/Tencent/WeKnora" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 39,983 星，Go 写的开源 LLM 知识平台</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=RAG">#RAG</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90%E8%AE%B8%E5%8F%AF">#开源许可</a>
+      <a href="../../home/home.html?q=%E7%9F%A5%E8%AF%86%E5%BA%93">#知识库</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases / tags / contributors / search 接口，及 README、LICENSE、THIRD_PARTY_NOTICES.md、SECURITY.md、docker-compose.yml、.env.example、scripts/check-license-bundle.sh 原文；核对时间 2026-12-24。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

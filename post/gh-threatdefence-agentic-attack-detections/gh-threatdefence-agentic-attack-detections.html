@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2271星、85个攻击框架：这套检测库没验过一条规则 · EXPECTOPATRONUS</title>
+    <meta name="description" content="ThreatDefence 的开源仓库给 CISA 点名的五个攻击框架写检测规则，产出 85 个框架目录、2017 条指标、七种格式。但 README 自己写明：多数规则读源码而来，没有一条在捕获的入侵上测过。暴露控制台数字也带着蜜罐与 Shodan 口径折扣。" />
+    <meta name="keywords" content="AI安全, 威胁检测, 开源" />
+    <meta property="og:title" content="2271星、85个攻击框架：这套检测库没验过一条规则" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="ThreatDefence 的开源仓库给 CISA 点名的五个攻击框架写检测规则，产出 85 个框架目录、2017 条指标、七种格式。但 README 自己写明：多数规则读源码而来，没有一条在捕获的入侵上测过。暴露控制台数字也带着蜜罐与 Shodan 口径折扣。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-threatdefence-agentic-attack-detections/gh-threatdefence-agentic-attack-detections.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-threatdefence-agentic-attack-detections/gh-threatdefence-agentic-attack-detections.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-threatdefence-agentic-attack-detections/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2271星、85个攻击框架：这套检测库没验过一条规则","description":"ThreatDefence 的开源仓库给 CISA 点名的五个攻击框架写检测规则，产出 85 个框架目录、2017 条指标、七种格式。但 README 自己写明：多数规则读源码而来，没有一条在捕获的入侵上测过。暴露控制台数字也带着蜜罐与 Shodan 口径折扣。","image":"https://expectopatronus00.github.io/post/gh-threatdefence-agentic-attack-detections/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-threatdefence-agentic-attack-detections/gh-threatdefence-agentic-attack-detections.html"},"datePublished":"2026-12-18","dateModified":"2026-12-18"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>2271星、85个攻击框架：这套检测库没验过一条规则</h1>
+      <p>11 月 30 日 CISA 点名五个攻击框架，ThreatDefence 给它们各写了一套检测规则，到 12 月 18 日有 2271 星、85 个框架目录、2017 条指标。规则出处能追到源码行号，但仓库承认：没有一条在真实入侵上验过。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-18</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2271星、85个攻击框架：这套检测库没验过一条规则 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：CISA 点名五个攻击框架，一个仓库给它们全写了规则</h2>
+<p><strong>12 月 18 日复核：ThreatDefence/agentic-attack-detections 有 2,271 星、389 fork，最后推送就在今天。</strong></p>
+<p>11 月 30 日，CISA 发了一份告警《Defending Against Malicious Use of Agentic Offensive Frameworks》，点名 ARTEX、Cairn、PentAGI、HexStrike、CyberStrikeAI 五个攻击框架。这五个项目在这个仓库里各有一个文件夹，规则、狩猎查询和指标齐全。</p>
+<table>
+<thead><tr><th>框架</th><th>是什么</th><th>报告里见过</th></tr></thead>
+<tbody>
+<tr><td>ARTEX</td><td>Go 写的规划器与执行器，带 Web 控制台</td><td>微软 365、Okta、AWS、Azure 入侵</td></tr>
+<tr><td>Cairn</td><td>Python 引擎，驱动 Claude Code、Codex、Pi 在 Kali 容器里干活</td><td>在线零售、支付站点、WSUS 服务器</td></tr>
+<tr><td>PentAGI</td><td>Go 多智能体平台，每个任务起一个 Kali 容器跑工具</td><td>GTIG 与 Mandiant 报告的入侵</td></tr>
+<tr><td>HexStrike</td><td>Python MCP 服务，约 150 个安全工具走无鉴权 API</td><td>NetScaler 利用讨论与入侵</td></tr>
+<tr><td>CyberStrikeAI</td><td>Go 控制台，约 90 个工具，自带植入体和 C2</td><td>FortiGate 大规模利用设施</td></tr>
+</tbody>
+</table>
+<p>它 2026 年 11 月 20 日建仓，原名 artex-detections，后来才改成现在这个名字。仓库 22 MB，14 个贡献者，提交最多的一位有 157 次。最新一版的说明写着：来自真实 AWS 与 Azure 入侵的检测、CLPZ、Splunk 调优宏和 OpenSearch 蜜罐。</p>
+<p>它不做攻击框架，做的是这些框架被人用过之后留下的痕迹：user agent、路径、命令行、提示词串、证书和 C2 地址。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：规则从源码读出来，不靠跑框架</h2>
+<p><strong><span class="hl">规则不是跑出来的，是读源码读出来的</span>——这是理解这套仓库的第一把钥匙。</strong></p>
+<p>每个框架目录都有一份 source-code-signals.md，写清每条特征来自哪个文件的哪一行，或者出自哪份公开报告。规则按来源分几种：</p>
+<ul>
+<li><strong>源码</strong>：在某个具名 commit 上取字符串，给出文件和行号。</li>
+<li><strong>报告</strong>：每条指标标出出处，逐条对过原文。</li>
+<li><strong>实测</strong>：TLS 指纹量了但没做规则，因为只识别库不识别框架。</li>
+<li><strong>回放</strong>：计数类规则从 nmap、ffuf、sqlmap 的录制里定阈值。</li>
+</ul>
+<p>七种格式同时产出：KQL 给 Sentinel 和 Defender XDR，Sigma 给任意支持的 SIEM，Suricata 看流量，Zeek 出脚本和 Intel，YARA 扫文件，STIX 2.1 给情报平台，WAF 在 Cloudflare、AWS、Azure 边缘拦。</p>
+<p>一次 Sigma 转换同步生成 Splunk、Sentinel、Elastic 和 CloudWatch 四个后端。Splunk 一个 app 覆盖全部框架，Elastic 一个 ndjson 导入也全包，规则默认都关着。</p>
+<p>它还在云里埋随机蜜罐：Entra ID 蜜用户、SharePoint 凭证文档、Key Vault、SQL Server、AWS 蜜 key。每次安装自己生成一套，没有固定诱饵可背。</p>
+<p>规则写完要过几道测试，这部分比规则本身更能说明它能不能用：</p>
+<ul>
+<li><strong>validate.py</strong>：校验 Sigma、KQL、ES|QL、TOML、Splunk、Suricata SID、YARA、Zeek、osquery 与 feeds。</li>
+<li><strong>Suricata</strong>：每条规则配一个测试流和一个近似误报流，CI 在 7.0.3 和 8.0.8 两版都跑。</li>
+<li><strong>Sigma / KQL</strong>：对测试事件跑，KQL 还要在微软 Kusto 模拟器里过一遍列检查。</li>
+<li><strong>回放</strong>：计数阈值来自 lab/probing 里 nmap、ffuf、gobuster、dirb、nikto、sqlmap 的录制。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：85 个框架目录、2,017 条指标、4,699 台控制台</h2>
+<p><strong><span class="hl">这三个数字都带着前提</span>，README 自己写在表里，也写在脚注里。</strong></p>
+<p>完整 git 树 9,175 条、5,574 个文件，frameworks/ 下有 85 个目录、1,311 个文件。覆盖表列了 76 行，其中 68 行是主流框架，另外 8 行是 behaviors、general、CLPZ、提示词包等。</p>
+<table>
+<thead><tr><th>文件类型</th><th>数量</th></tr></thead>
+<tbody>
+<tr><td>.txt（规则与狩猎查询）</td><td>2,758</td></tr>
+<tr><td>.yml（Sigma / 配置）</td><td>868</td></tr>
+<tr><td>.jsonl（测试事件）</td><td>400</td></tr>
+<tr><td>.kql</td><td>280</td></tr>
+<tr><td>.rules / .yar</td><td>161 / 144</td></tr>
+</tbody>
+</table>
+<p>指标文件 indicators.csv 有 2,017 行数据，每行带来源、置信度、复核日期和所属框架，README 说「超过 1,800」是保守说法。暴露控制台按 12 月 14 日快照统计：4,699 台活跃、6,982 台 30 天内见过、513 台蜜罐被排除。</p>
+<table>
+<thead><tr><th>框架</th><th>活跃</th><th>30 天</th><th>排除蜜罐</th></tr></thead>
+<tbody>
+<tr><td>ARTEX / AntiFox</td><td>2,478</td><td>3,273</td><td>0</td></tr>
+<tr><td>Hermes Agent</td><td>1,220</td><td>2,226</td><td>0</td></tr>
+<tr><td>CyberStrikeAI</td><td>492</td><td>669</td><td>513</td></tr>
+<tr><td>PentAGI</td><td>309</td><td>493</td><td>0</td></tr>
+<tr><td>合计（每台计一次）</td><td>4,699</td><td>6,982</td><td>513</td></tr>
+</tbody>
+</table>
+<p>这里有三道折扣：数据只来自 Shodan，未扫端口不算；CyberStrikeAI 过半标题页是蜜罐；一个未被标记的网络占了 CyberStrikeAI 和 PentAGI 剩余主机的三分之一，更像一次批量部署。ARTEX 的 2,478 台里有 229 台靠 Basic auth 域名认出，仓库标为「可能」——Artex 也是一家公司的名字。</p>
+<p>仓库还特意区分两类数字：Hermes Agent 和 Agent Zero 是通用 agent，它们的数字算「暴露的 agent」，不是攻击控制台；Hermes 只按默认端口计。按主机名提供、或端口没被扫到的控制台，都不进统计。</p>
+<p>另有一个 retired/ 目录，放两套已经不值得跑的规则：MAPTA 的公开版本缺了能跑起来的部件，MCP for Security 被作者在 2026 年 3 月弃用。它们的规则、狩猎和指标留在仓库里，编号不变，语法照查，但不进 release 文件、feed、Sentinel 模板和 Splunk、Elastic 内容。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：按手上的系统选入口，规则默认全关</h2>
+<p><strong><span class="hl">入口按已有系统选，不用整套部署；所有规则默认关闭，开了才算数。</span></strong></p>
+<table>
+<thead><tr><th>你手上有</th><th>做法</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Sentinel</td><td>Azure 模板一键建全部规则，默认禁用</td></tr>
+<tr><td>Defender XDR</td><td>跑各框架 hunting/ 目录的查询</td></tr>
+<tr><td>Suricata</td><td>下 release 的 .rules，或用 suricata-update 订阅</td></tr>
+<tr><td>Zeek</td><td>zkg install 仓库地址，配 server_nets</td></tr>
+<tr><td>Splunk / Elastic</td><td>装 app 包 / 导入 ndjson</td></tr>
+<tr><td>任意 Sigma SIEM</td><td>sigma convert 转换现有规则</td></tr>
+</tbody>
+</table>
+<p>一分钟试跑：克隆后对自带 pcap 跑 ARTEX 规则，看 fast.log 出三条告警，形如 [1:3800001:1] 的 user agent 命中、占位路径探测和 alg none 的 JWT。这段流量是按框架源码写的测试包，不是真实入侵记录。</p>
+<p>规则分 High、Medium、Low 三档，含义和用途写在 README 的置信度表里：</p>
+<table>
+<thead><tr><th>档位</th><th>命中什么</th><th>怎么用</th></tr></thead>
+<tbody>
+<tr><td>High</td><td>框架专属的 user agent、命令行、提示词串、上报的 C2</td><td>告警；内联可评估丢包</td></tr>
+<tr><td>Medium</td><td>上报地址、通用 agent user agent、相似工具共用的提示词</td><td>先基线再告警，或用于狩猎</td></tr>
+<tr><td>Low</td><td>模型 API、托管 ASN、代理服务、agent CLI 标识</td><td>只当上下文，永不丢包</td></tr>
+</tbody>
+</table>
+<p>真要内联丢包，只从 High 档开始，先在 alert 模式看过自己的流量。suricata-update 的 drop.conf 里可以用一条正则只放 High：re:msg:"TD [^"]*".*confidence High。地址类指标 180 天复核，过期就从普通列表剔除；数据集和地址文件二选一，两个一起开会对同一地址报两次警。</p>
+<p>部署的坑也记在 issue 里。#52 说这套规则还没进 suricata-update 的官方索引，OPNsense 要自己写一份小的 XML 元数据；有用户在 OPNsense 26.7.10 配 Suricata 8.0.8 内联跑过，288 条规则没和 ET Open、Snort 撞 SID，但仓库写明「这里没测过」。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：命中是线索，不是判决</h2>
+<p><strong>这套仓库最诚实也最要命的一句写在 README 末尾：<span class="hl">没有一条规则在捕获的入侵上测过</span>。</strong></p>
+<p>大部分规则来自读源码，框架本身没跑过，规则也就没在它的真实流量上验证过。唯一一次真数据验证是 v2.7.0（11 月 22 日）：拿 30 天生产遥测跑过，删掉触发不了的、压掉太吵的，当时 280 条 Suricata、64 条 Sigma、69 条狩猎。今天多数规则是那之后加的，还没上过生产数据。</p>
+<p>免责声明写得更直白：命中是线索不是判决，没命中也不代表没被入侵。一个 user agent 匹配，可能是攻击框架，也可能是安全研究员、学生，或者你自己的红队；README 反复提醒，合法测试者也在用这些框架，一条 drop 规则可能拦住你自己的渗透测试。</p>
+<div class="info-box">
+<p>数据核对（2026-12-18）：</p>
+<ul>
+<li>仓库：2,271★ / 389 fork / 22 订阅 / 3 未结（全 issue）/ MIT。</li>
+<li>时间线：11-20 建仓，12-18 推送；v2.16.0 于 12-11 发布、20 资产。</li>
+<li>体量：git tree 9,175 条、5,574 blob；frameworks/ 85 目录、1,311 文件。</li>
+<li>覆盖：覆盖表 76 行（68 主框架 + 8 特殊）；指标 2,017 行；贡献者 14 人。</li>
+<li>暴露（12-14）：4,699 活跃 / 6,982 可见 / 513 蜜罐排除，仅 Shodan 来源。</li>
+<li>边界：无规则在真实入侵上验过；v2.7.0 曾在 30 天生产遥测跑过一次。</li>
+</ul>
+<p>核对时间：2026-12-18。</p>
+</div>
+<p>判断落在这里：把它当狩猎起点和规则底稿，比当「已检出」的证据靠谱。2,271 星买不到一条经过真实入侵验证的规则，但买得到从源码到信号的完整追溯链——对一个蓝队来说，后者更值钱，前提是肯自己喂数据。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>给主流攻击性 agent 框架写检测规则、狩猎查询与随机云蜜罐的开源库。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/ThreatDefence/agentic-attack-detections" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/ThreatDefence/agentic-attack-detections" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 攻击框架的检测规则与蜜罐库</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=AI%E5%AE%89%E5%85%A8">#AI安全</a>
+      <a href="../../home/home.html?q=%E5%A8%81%E8%83%81%E6%A3%80%E6%B5%8B">#威胁检测</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">本文数据来源：github.com/ThreatDefence/agentic-attack-detections 的 README、Release 与仓库文件树，核对时间 2026-12-18。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

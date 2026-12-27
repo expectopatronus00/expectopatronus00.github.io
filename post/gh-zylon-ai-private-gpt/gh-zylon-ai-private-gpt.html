@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5.8万星、22个月空窗：PrivateGPT 不跑模型 · EXPECTOPATRONUS</title>
+    <meta name="description" content="PrivateGPT 把本地推理服务器包成一层 Claude API 形状的开源应用 API：57,680 星、1.0.1 版，支持带引用检索、MCP 与内置数据库工具。但 Skills 仍标 basic，prompt caching 与 OAuth 不支持，默认不开鉴权。" />
+    <meta name="keywords" content="GitHub, 开源, RAG, MCP, 本地推理" />
+    <meta property="og:title" content="5.8万星、22个月空窗：PrivateGPT 不跑模型" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="PrivateGPT 把本地推理服务器包成一层 Claude API 形状的开源应用 API：57,680 星、1.0.1 版，支持带引用检索、MCP 与内置数据库工具。但 Skills 仍标 basic，prompt caching 与 OAuth 不支持，默认不开鉴权。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-zylon-ai-private-gpt/gh-zylon-ai-private-gpt.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-zylon-ai-private-gpt/gh-zylon-ai-private-gpt.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-zylon-ai-private-gpt/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"5.8万星、22个月空窗：PrivateGPT 不跑模型","description":"PrivateGPT 把本地推理服务器包成一层 Claude API 形状的开源应用 API：57,680 星、1.0.1 版，支持带引用检索、MCP 与内置数据库工具。但 Skills 仍标 basic，prompt caching 与 OAuth 不支持，默认不开鉴权。","image":"https://expectopatronus00.github.io/post/gh-zylon-ai-private-gpt/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-zylon-ai-private-gpt/gh-zylon-ai-private-gpt.html"},"datePublished":"2026-12-11","dateModified":"2026-12-11"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 本地 AI 应用层</div>
+      <h1>5.8万星、22个月空窗：PrivateGPT 不跑模型</h1>
+      <p>57,680 星、近 22 个月没有正式版：PrivateGPT 1.0 是重建而非续版。它不跑模型，只在兼容推理服务之上做一层 API；描述写满 RAG 与 text-to-sql，兼容性表却把 Skills 标为 basic。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-11</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="5.8万星、22个月空窗：PrivateGPT 不跑模型 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>57,680 星、22 个月没有正式版：PrivateGPT 1.0 是一次重建，不是续版。</strong></p>
+<p>这个仓库 2023-05-02 建库，最初是「离线跟自己的文档聊天」的脚本，README 自述当年 crossing 50K stars。12-11 复核时有 57,680 星、7,633 fork，最近一次推送是 12-08。</p>
+<p>但你现在看到的 1.0，被作者称作 <span class="hl">rebuilt from the ground up</span>：从前那个聊天脚本换成了一套面向应用的 API 层，仓库描述列满了 RAG、skills、tools、MCP、text-to-sql。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>57,680 / 7,633</td><td>仓库接口，12-11</td></tr>
+<tr><td>建库 / 最近推送</td><td>2023-05-02 / 2026-12-08</td><td>仓库接口</td></tr>
+<tr><td>当前版本</td><td>1.0.1（version.txt 与 pyproject.toml 一致）</td><td>仓库原始文件</td></tr>
+<tr><td>发布</td><td>14 条：12 正式 + 2 预发布</td><td>Releases 接口</td></tr>
+<tr><td>未结条目</td><td>46 = 2 issue + 44 PR</td><td>仓库接口 + Search 分项</td></tr>
+</tbody>
+</table>
+<p>版本账上有一道明显的断层。上一个正式版 v0.6.2 停在 2024-08-08，下一批 rc 到 2026-06-02 才出现，中间空了近 22 个月；v1.0.0 于 06-03 发布，v1.0.1 在 06-18。</p>
+<p>CHANGELOG 把 v1.0.0 的全部破坏性变更写成一行：<code>PrivateGPT revamp v1</code>。它没有迁移步骤，也没列被删掉的功能，升级的人得自己读代码。</p>
+<p>v1.0.1 是四个修复：补 Docker 数据库依赖、让本地引擎的嵌入 key 可选、改用 PGPT_HOME 管理路径，以及用日期级 current_date 保住提示词前缀缓存。</p>
+<p>这 14 条发布累计只有 8 个资产，25 个 tag 里混着 rc1 到 rc7。<span class="hl">tag 数不等于版本数</span>，正文一律以 release 接口的正式/预发布标记为口径。</p>
+<p>星标也不是这版的成绩。README 的历史段明说：早期脚本 2023 年就 viral 并过了 50K stars，1.0 是后来从零重建的。把 57,680 星当成新 API 层的口碑，会看错对象。</p>
+<p>仓库由 Zylon 团队维护。README 把「开源 API 层」和「商业平台 Zylon」分得很清：前者只给开发者能力，后者才打包部署与治理。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它不跑模型，只在推理服务器和你的应用之间做一层 API。</strong></p>
+<p>README 写得很直白：<em>PrivateGPT does not run models itself</em>。它通过 <code>OPENAI_API_BASE</code> 连任何兼容推理服务，对方只要实现 <code>/v1/chat/completions</code> 和 <code>/v1/models</code> 就能接。</p>
+<p>方向是反的：上游接口是 OpenAI 兼容，对应用暴露的却是 Claude API 形状。README 说它以 Claude API 为参照，目标是「在本地层说得通的地方做到full coverage」。</p>
+<table>
+<thead><tr><th>层</th><th>由谁提供</th><th>PrivateGPT 的角色</th></tr></thead>
+<tbody>
+<tr><td>应用 / agent / UI</td><td>你自己的代码，或 Claude Code、n8n 等</td><td>接收请求</td></tr>
+<tr><td>API 层</td><td>PrivateGPT</td><td>消息、摄入、工具、检索、引用</td></tr>
+<tr><td>推理层</td><td>Ollama / llama.cpp / vLLM 等</td><td>不提供，指过去即可</td></tr>
+</tbody>
+</table>
+<p>内置 UI 在 <code>/ui</code>，配置里 <code>server.ui.enabled</code> 默认为 true。但 README 反复强调它是 demonstrator，<span class="hl">API 才是产品</span>——UI 只是给演示和内部试点看的。</p>
+<p>官方给出的能力清单覆盖消息、文件与工件摄入、带引用的检索与 agentic RAG、镜像 Claude API 的内置工具，以及自定义工具与 MCP 连接器。</p>
+<p>README 列了四个官方集成入口：Claude Code、Claude Desktop 与 Cowork、微软 365 的 Word / Excel 插件，以及 OpenCode。n8n、Cline、VS Code 等通过兼容 provider 接入。</p>
+<p>推荐的配置组合很具体：一个约 24 GB 的模型加一个约 670 MB 的嵌入模型，两个端口分别填进环境变量。这不是「装完就能聊」的本地应用。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>兼容性表把能力分成三档：Skills 只是 basic，prompt caching 和 OAuth 直接不支持。</strong></p>
+<p>README 那张 Claude API 对照表比 description 诚实。数据库查询、CSV 分析、MCP、远程 MCP、token 鉴权都标成内置支持；Skills 标着 ⚙️ basic，prompt caching 和 OAuth / organizations 标着 ❌。</p>
+<table>
+<thead><tr><th>能力</th><th>表中标记</th><th>附带条件</th></tr></thead>
+<tbody>
+<tr><td>数据库查询 / CSV 分析</td><td>✅ 内置</td><td>需装对应 extra</td></tr>
+<tr><td>MCP / 远程 MCP</td><td>✅</td><td>tool-mcp extra</td></tr>
+<tr><td>Skills</td><td>⚙️ basic</td><td>仍在推进</td></tr>
+<tr><td>结构化输出 / 视觉</td><td>✅</td><td>取决于模型</td></tr>
+<tr><td>Prompt caching / OAuth</td><td>❌</td><td>不支持</td></tr>
+</tbody>
+</table>
+<p>Skills 的实现倒是具体：一份 <code>SKILL.md</code> 就是技能，用 <code>POST /v1/skills</code> 创建，创建后不可改，只能加新版本。加载方式默认 lazy，也可设 eager。</p>
+<p>但默认配置把加载数压得很低：<code>skills.maximum_loaded_skills</code> 默认 1，注入模式是 system_prompt，存储用 sqlite，文件系统命名空间挂成只读。来源为 anthropic 或 zylon 的技能不允许删除。</p>
+<p>技能按版本管理：更新要新建版本而不能覆盖旧版，这样把版本号钉死的集成不会被破坏。README 把这块标成在推进中。</p>
+<p>text-to-SQL 走的是内置工具 <code>database_query_v1</code>，也提供 <code>/v1/tools/database-query</code> 端点。它没有全局 enabled 开关，连接在请求里以 <code>sql_database</code> 工件传入。</p>
+<table>
+<thead><tr><th>数据库查询参数</th><th>默认值</th></tr></thead>
+<tbody>
+<tr><td>timeout_seconds</td><td>1000</td></tr>
+<tr><td>batch_size</td><td>1000</td></tr>
+<tr><td>max_mb_result</td><td>150 MB 后截断</td></tr>
+</tbody>
+</table>
+<table>
+<thead><tr><th>数据库</th><th>需要装的 extra</th><th>额外约束</th></tr></thead>
+<tbody>
+<tr><td>PostgreSQL</td><td>private-gpt[database-postgres]</td><td>psycopg2-binary、asyncpg</td></tr>
+<tr><td>MySQL</td><td>private-gpt[database-mysql]</td><td>需系统客户端库</td></tr>
+<tr><td>SQL Server</td><td>private-gpt[database-mssql]</td><td>需 msodbcsql18</td></tr>
+<tr><td>DB2</td><td>private-gpt[database-db2]</td><td>aarch64 上装不了</td></tr>
+</tbody>
+</table>
+<div class="info-box">
+<p><strong>数据核对</strong>（核对时间 2026-12-11，来自 api.github.com 与仓库原始文件）：</p>
+<ul>
+<li>仓库：zylon-ai/private-gpt，57,680 星 / 7,633 fork，Apache-2.0，pushed 12-08。</li>
+<li>版本：1.0.1；14 条 release（12 正式 + 2 预发布），25 个 tag，累计 8 资产。</li>
+<li>体量：git tree 未截断，1,174 文件 / 38,891,993 字节；tests 占 56.3%，单个 file.eml 占全仓 45.7%。</li>
+<li>条目：46 未结 = 2 issue + 44 PR；前 100 贡献者合计 463 次提交。</li>
+<li>边界：Skills 仅 basic、prompt caching 与 OAuth 不支持；仓库 size 字段与逐文件累加不同算法，未混用。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>先起一个兼容推理服务，再把地址指给它，顺序反了就什么都跑不起来。</strong></p>
+<p>README 的 Quickstart 把这一步放在安装之前：你需要一个跑着 OpenAI-compatible LLM 的服务，Ollama 是最省事的起点。官方示例同时拉模型和嵌入模型。</p>
+<table>
+<thead><tr><th>平台</th><th>安装命令</th></tr></thead>
+<tbody>
+<tr><td>macOS</td><td><code>brew tap zylon-ai/tap</code> 后 <code>brew install private-gpt</code></td></tr>
+<tr><td>Linux</td><td><code>uv tool install --python 3.11 --find-links https://wheels.privategpt.dev/packages/ "private-gpt[core]"</code></td></tr>
+<tr><td>Windows</td><td>同用 uv，命令换成 PowerShell 的环境变量写法</td></tr>
+</tbody>
+</table>
+<p><code>core</code> 是个组合 extra，打包了 model-openai、model-openai-compatible、tokenizer、vectorstore-qdrant、ingest 和 tools。真正要数据库或媒体处理，得另外加 <code>tool-database</code>、<code>media</code> 这些。</p>
+<p>推理服务起来后，设好 <code>OPENAI_API_BASE</code> 和 <code>OPENAI_EMBEDDING_API_BASE</code>，执行 <code>private-gpt serve</code>，再打开 <code>http://localhost:8080/ui</code>。Python 版本被钉在 3.11，其它小版本装不上。</p>
+<table>
+<thead><tr><th>默认项</th><th>值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>server.auth.enabled</td><td>false</td><td>默认不开鉴权</td></tr>
+<tr><td>web_fetch / web_search</td><td>false</td><td>两个网络工具默认关</td></tr>
+<tr><td>code_execution.internet_enabled</td><td>false</td><td>代码执行不联网</td></tr>
+<tr><td>code_execution.tools.bash</td><td>true</td><td>但 bash 工具默认开</td></tr>
+<tr><td>observability.mode</td><td>none</td><td>遥测默认关</td></tr>
+</tbody>
+</table>
+<p>代码执行预装了一长串数据科学包：pandas、numpy、scipy、scikit-learn、statsmodels，到 openpyxl、xlsxwriter、tabula-py 等。它面向表格与文档分析，不是通用沙箱。</p>
+<p>这份默认组合值得停一下：鉴权、联网搜索和抓取都关着，代码执行的 bash 却开着。放本机演示没问题，直接当团队服务用之前，这几行得逐项过。</p>
+<p>SECURITY.md 要求漏洞私报，不开发公开 issue；安全更新只承诺覆盖 main 和最近的发布。</p>
+<p>体量也说明它偏基础设施：git tree 未截断，1,174 个文件、38,891,993 字节。其中 <code>private_gpt/</code> 只有 715 个 py 文件、3,758,522 字节。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>description 里的「全家桶」和兼容性表里的三档标记不是一回事，缺的恰好是生产环境要用的东西。</strong></p>
+<p>仓库描述一口气列了 RAG、skills、tools、MCP、text-to-sql。但对照表告诉你：Skills 还是 basic，prompt caching 没有，OAuth 也没有。把这三项当成已有能力去排期，会在集成阶段撞墙。</p>
+<p>另一个分界线写在 README 的「vs Zylon」里。开源仓只给应用 API 层；并发、批处理、Kubernetes 部署、RBAC、审计日志、气隙运行，全在商业平台 Zylon 那边。</p>
+<p>README 逐一列出商家多出来的东西：基于 Triton 加 vLLM 的推理服务、20 多个生产服务、LDAP/AD 与 RBAC、SIEM 审计、SharePoint 与 Confluence 连接器，以及气隙部署。</p>
+<p>还有一条常被忽略的账单：官方 Quickstart 的模型本身要 24 GB，嵌入模型 670 MB。API 层免费不等于跑起来的成本低，硬件得自己备。</p>
+<ul>
+<li><strong>体量错觉</strong>：tests 占全仓 56.3%，其中单个 <code>file.eml</code> 就占 45.7%，源码层 <code>private_gpt/</code> 只占 9.9%。</li>
+<li><strong>维护带宽</strong>：前 100 贡献者合计 463 次提交，头两位 123 和 100 次；44 个 PR 开着，只有 2 个 issue。</li>
+<li><strong>验证不足</strong>：0.6.2 到 1.0 之间近 22 个月没有正式版，重建后的 API 层还缺生产级鉴权与缓存。</li>
+</ul>
+<p>SECURITY.md 要求漏洞私报、不开发公开 issue，并说安全更新只覆盖 main 和最近的发布。结合上面那条发布断层看，<span class="hl">「有重大更新」和「有可追踪的安全维护」不是同一句话</span>。</p>
+<p>所以更合理的用法是：把它当本地推理服务器之上的一层应用 API，用来接消息、摄入、检索和工具；别把它当现成的私有 ChatGPT。需要的生产能力，要么自己补，要么承认那部分本就在 Zylon 的收费边界里。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把本地推理服务器包成一层应用 API 的开源项目。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/zylon-ai/private-gpt" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/zylon-ai/private-gpt" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 57,680 星 / Apache-2.0</span>
+      </a>
+      <a class="plat-card" href="https://docs.privategpt.dev/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">文档</span>
+        <span class="pd">docs.privategpt.dev · API 与集成指南</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=RAG">#RAG</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86">#本地推理</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：zylon-ai/private-gpt · GitHub · Apache-2.0 · API 层，不含推理服务</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8.9万星求职agent：帮你改简历，却拒绝替你按提交 · EXPECTOPATRONUS</title>
+    <meta name="description" content="career-ops 有 8.9 万星、40 个版本，把简历改写、ATS 检查、求职信和追踪收在一个本地工作台。四条硬承诺写进 README：不代投、不发邮件、不擅自共享、不劝投低分岗；12 月 16 日的 2.0 加了共建招聘地图，只发搜索过滤器、不发简历。但事实闸挡得住编数字，挡不住改措辞。" />
+    <meta name="keywords" content="Agent, 求职, Agent Skills, MCP, 开源" />
+    <meta property="og:title" content="8.9万星求职agent：帮你改简历，却拒绝替你按提交" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="career-ops 有 8.9 万星、40 个版本，把简历改写、ATS 检查、求职信和追踪收在一个本地工作台。四条硬承诺写进 README：不代投、不发邮件、不擅自共享、不劝投低分岗；12 月 16 日的 2.0 加了共建招聘地图，只发搜索过滤器、不发简历。但事实闸挡得住编数字，挡不住改措辞。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-career-ops-hq-career-ops/gh-career-ops-hq-career-ops.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-career-ops-hq-career-ops/gh-career-ops-hq-career-ops.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-career-ops-hq-career-ops/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"8.9万星求职agent：帮你改简历，却拒绝替你按提交","description":"career-ops 有 8.9 万星、40 个版本，把简历改写、ATS 检查、求职信和追踪收在一个本地工作台。四条硬承诺写进 README：不代投、不发邮件、不擅自共享、不劝投低分岗；12 月 16 日的 2.0 加了共建招聘地图，只发搜索过滤器、不发简历。但事实闸挡得住编数字，挡不住改措辞。","image":"https://expectopatronus00.github.io/post/gh-career-ops-hq-career-ops/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-career-ops-hq-career-ops/gh-career-ops-hq-career-ops.html"},"datePublished":"2026-12-17","dateModified":"2026-12-17"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 本地求职 Agent</div>
+      <h1>8.9万星求职agent：帮你改简历，却拒绝替你按提交</h1>
+      <p>12 月 17 日复核：career-ops-hq/career-ops 有 89,109 星、16,173 fork、784 个未结项。它把「你按 Submit」写成边界：AI 改简历、填表单，却不替你点提交。2.0 起多了共建招聘地图。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-17</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="8.9万星求职agent：帮你改简历，却拒绝替你按提交 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：8.9 万星的求职 agent，把提交键留给人</h2>
+<p><strong>12 月 17 日复核：career-ops-hq/career-ops 有 89,109 星、16,173 fork、244 订阅，最后推送停在 12 月 16 日。</strong></p>
+<p>它 2026 年 4 月 4 日建仓，MIT 许可，主语言 JavaScript，官网 career-ops.org。README 给自己的定位是「开源的 AI 求职 agent」，跑在你已有的 Claude Code、Codex 这类命令行里。</p>
+<p>作者 Santiago Fernández de Valderrama（@santifer）把动机写得很直白：公司用 AI 筛人，他给求职者一套 AI 来挑公司，而不是把简历撒出去。</p>
+<p>他自述筛过 740 条招聘、投了 68 份、拿到 12 次面试和 1 个 offer，拿到岗位后把工具开源；六个月后离开那份工作，全职做这个项目。</p>
+<p>这组漏斗数字反复出现在 README 顶部，是整套产品的叙事起点，也是全站最需要单独标注来源的一组数。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值（2026-12-17）</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork / 订阅</td><td>89,109 / 16,173 / 244</td></tr>
+<tr><td>未结项</td><td>784（446 issue + 338 PR）</td></tr>
+<tr><td>建仓 / 推送</td><td>2026-04-04 / 2026-12-16</td></tr>
+<tr><td>版本条目</td><td>40（2.0.0 → 1.4.0）</td></tr>
+<tr><td>宣言签署</td><td>219（SIGNATURES.md 序号）</td></tr>
+<tr><td>许可证 / 主语言</td><td>MIT / JavaScript</td></tr>
+</tbody>
+</table>
+<p>README 另有一句版权声明：这些求职数字是作者本人的，他未同意被用于推广其他产品。引用时要连人一起引。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：它把「不代投」写成代码边界</h2>
+<p><strong>这个 agent 最硬的承诺不是帮你投，而是<span class="hl">替你做完一切、停在提交按钮之前</span>。</strong></p>
+<p>README 单列一节「What career-ops will not do」，四条否决写得很具体，都是可以拿源码对照的行为，不是态度。</p>
+<ul>
+<li><strong>不自动提交</strong>：脚本从不 POST，prepare-application.mjs 只负责把表单填好。</li>
+<li><strong>不发邮件</strong>：只出草稿，代码库里没有邮件发送通道。</li>
+<li><strong>不擅自共享</strong>：搜索共享地图前先询问，可设 <code>index: off</code> 关闭。</li>
+<li><strong>不劝投低分岗</strong>：低于 4.0/5 会明说别投，但你仍可以覆盖它。</li>
+</ul>
+<p>所有 CLI 共用同一个路由文件 <code>.agents/skills/career-ops/SKILL.md</code> 和同一批 <code>modes/*.md</code>，换命令行工具不换逻辑。</p>
+<p>调用方式因 CLI 而异，README 给了对照表，核心是把「扫描」这个动作翻译给不同前端。</p>
+<table>
+<thead><tr><th>CLI</th><th>触发 scan 的方式</th></tr></thead>
+<tbody>
+<tr><td>Claude Code / OpenCode / agy / Grok Build</td><td><code>/career-ops scan</code></td></tr>
+<tr><td>Pi</td><td><code>/skill:career-ops scan</code></td></tr>
+<tr><td>Codex / Qwen / Cursor 等</td><td>自然语言「Run the career-ops scan mode」</td></tr>
+<tr><td>无头批处理</td><td><code>codex exec "Evaluate this JD …"</code></td></tr>
+</tbody>
+</table>
+<p>README 特意提醒 Codex 不保证斜杠命令可用，改用自然语言更稳。这类降级提示比功能清单更能说明它真跑过多个 CLI。</p>
+<p>「人留在环里」也是免责声明的一部分：AI 可能幻觉出技能或经历，模型行为不可预测，改动提示词或换模型自行承担风险。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：2.0 的共享地图与一道没关死的事实闸</h2>
+<p><strong>12 月 16 日发布的 2.0.0 加了「career-ops Map」：<span class="hl">把「谁在招人」变成一份共建名单</span>。</strong></p>
+<p>地图的数据来自 <code>employers/</code> 注册表，任何人都可从网页或 PR 添加公司，README 说每条都会先审核再入库。</p>
+<p>README 自述注册表有 5 万家以上公司，个人清单预置 180 多家、40 多条搜索查询，另有 55 个以上的招聘站点适配模块。这是自述口径，不等于实测。</p>
+<ul>
+<li><strong>opt-in</strong>：首次扫描时询问是否查地图，也可预设 <code>index: on</code>。</li>
+<li><strong>只发过滤器</strong>：职位标题关键词、工作类型、国家、起始日期；不发简历、档案和投递记录。</li>
+<li><strong>不存搜索词</strong>：服务端按每日更换的随机指纹计次，计数每天删除。</li>
+<li><strong>可离线核对</strong>：<code>node scan.mjs --index-debug</code> 只打印请求不发送。</li>
+</ul>
+<p>另一处细节更值得盯：README 说改写的简历「必须不造假」，<code>generate-pdf</code> 会拦住来源里找不到数字或事实的 PDF，除非加 <code>--skip-fact-check</code>。</p>
+<p>但同一段 FAQ 承认，没有任何东西能判断措辞层面的改写是否走样；README 把「fail-closed 事实校验」挂到 issue #1411，状态是未完成。</p>
+<p>换句话说，事实闸只挡得住「凭空多出的数字」，挡不住「把一句话换个说法」。README 的结论是先自己读一遍再投。</p>
+<p>2.0.0 的更新日志里，招聘板块的扩容是可数的：多批公司招聘板被逐一核活后并入注册表。</p>
+<table>
+<thead><tr><th>本批并入的招聘板</th><th>数量</th></tr></thead>
+<tbody>
+<tr><td>Paylocity（12-11 批次）</td><td>1,957</td></tr>
+<tr><td>Oracle Recruiting Cloud</td><td>412 + 191</td></tr>
+<tr><td>Teamtailor / Taleez</td><td>183</td></tr>
+<tr><td>SuccessFactors</td><td>37</td></tr>
+<tr><td>从 jobcrawl 移植的 ATS 供应商</td><td>34</td></tr>
+</tbody>
+</table>
+<p>这些是 2.0.0 单个版本的增量，不是注册表总量，两者别相加。README 另写地图 Jobs 每条形都链回原始招聘页。</p>
+<p>40 个版本条目从 1.4.0（4 月 13 日）排到 2.0.0（12 月 16 日），发布日期连续，没有长期空窗。2.0 之前一个版本是 1.41.0（12 月 1 日）。</p>
+<div class="info-box">
+<p><strong>数据核对（核对时间 2026-12-17）：</strong></p>
+<ul>
+<li>仓库身份：89,109 星 / 16,173 fork / 244 订阅，MIT，JavaScript。</li>
+<li>未结项：784 = 446 issue + 338 PR，PR 占 43%，不能当缺陷数。</li>
+<li>版本：CHANGELOG 40 条，2.0.0（12-16）→ 1.4.0（04-13）。</li>
+<li>体量：size 字段 181,128 KB 属仓库另一套算法，未用于体量统计。</li>
+<li>5 万家公司、180+ 预置、55+ 模块均为 README 自述，未逐个实测。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：三条命令起步，先算清 token 账</h2>
+<p><strong>最省事的路径只有三步：<span class="hl">装、进目录、打开你已有的 CLI</span>。</strong></p>
+<p><code>npx @santifer/career-ops init</code> 会克隆最新发布版并装好依赖；<code>cd career-ops</code> 后运行 <code>claude</code> 或 <code>codex</code>，首次启动用对话完成简历和档案设置，不用手改配置。</p>
+<p>日常只用到少数几个动作：贴一个 URL 或 JD 走完整流程，其余按名字要模式。</p>
+<table>
+<thead><tr><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>贴 URL / JD</td><td>存活检查 + 评分 + 报告 + 定制简历 + 追踪行</td></tr>
+<tr><td><code>scan</code> / <code>pipeline</code></td><td>扫门户收件箱 / 处理待评链接</td></tr>
+<tr><td><code>apply</code></td><td>逐字段填表，停在 Submit 前</td></tr>
+<tr><td>tracker / followup</td><td>看进度 / 生成催办草稿</td></tr>
+<tr><td>ats / cover</td><td>简历 ATS 检查 / 求职信草稿</td></tr>
+</tbody>
+</table>
+<p>成本一栏 README 也写明了：工具本身对求职者永久免费，但模型 token 自付，可以接 OpenRouter 免费模型、Ollama 或任意 OpenAI 兼容端点。</p>
+<p>一个高频坑：环境里若有 <code>ANTHROPIC_API_KEY</code>，它会盖过已登录的订阅，按 token 计费。README 建议 <code>echo $ANTHROPIC_API_KEY</code> 检查，有值就从 shell 配置里删掉再重启终端。</p>
+<p>批处理是例外，<code>claude -p</code> 的工作进程不走交互登录，需先 <code>claude setup-token</code> 再导出成 <code>CLAUDE_CODE_OAUTH_TOKEN</code>。</p>
+<p>生成 PDF 需要 Playwright 的 Chromium；非 Debian/Ubuntu 发行版的系统库要自己装，这是 README 明确点出的边界。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：免费的是工具，不免费的是判断</h2>
+<p><strong>「永久免费」和「绝不代投」都成立，但它们把三件事悄悄留给了你。</strong></p>
+<ul>
+<li><strong>token 账</strong>：工具不收费，模型调用收费；有订阅又设了 API key，会双重花钱。</li>
+<li><strong>事实责任</strong>：事实闸只挡来源里没有的数字，措辞改写无人把关，README 让你逐份读。</li>
+<li><strong>数据共建</strong>：地图名单靠社区添加与审核，你享受的是别人贡献的注册表。</li>
+</ul>
+<p>赞助商只有 SerpApi，README 承诺「赞助买到的是标注过的曝光，不是影响力」，且赞助商不进入评估和排名。这是文本承诺，不是可执行的校验。</p>
+<p>219 条宣言签署被做成 README 的实时徽章，每条都能点回原始讨论。它更像社区规模的证据，而不是求职效果的证据。</p>
+<p>真正要打折的是那组漏斗数字：740 条筛出 1 个 offer，是作者一个人的经历，README 自己声明不许拿去推广别的产品。拿它估计自己的成功率，等于把个例当基准。</p>
+<p>我的判断是：把 career-ops 当成一个本地的求职工作台更准确。它值得装，是因为它把筛选、改写和追踪收在一处、并且克制地不代你按提交；它不值得信的地方，恰恰是它会写出一份读起来很像你、但需要你逐字确认的简历。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>一个本地运行、做完准备却把提交键留给你的开源 AI 求职 agent。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/career-ops-hq/career-ops" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/career-ops-hq/career-ops" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">career-ops</span>
+        <span class="pd">repo · MIT / 89,109 星 / JavaScript</span>
+      </a>
+      <a class="plat-card" href="https://career-ops.org" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官网</span>
+        <span class="pd">product · 共享地图与宣言入口</span>
+      </a>
+      <a class="plat-card" href="https://career-ops.org/manifesto" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">宣言</span>
+        <span class="pd">manifesto · 219 条可审计签署</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E6%B1%82%E8%81%8C">#求职</a>
+      <a href="../../home/home.html?q=Agent%20Skills">#Agent Skills</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">资料来源：GitHub 仓库 career-ops-hq/career-ops 的 API 元数据、README、CHANGELOG、SIGNATURES.md 与 employers/ 目录（核对时间 2026-12-17）。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

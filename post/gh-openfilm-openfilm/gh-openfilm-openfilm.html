@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.05万星、24版：OpenFilm 的技能只有581字节 · EXPECTOPATRONUS</title>
+    <meta name="description" content="OpenFilm 把一部片子定义成文件夹和 film.html，每个镜头都是网页，任何编码 Agent 都能写。10,553 星、65 天 24 个版本，但装进 Agent 的 SKILL.md 只有 581 字节，真正的 31,819 字节要跑一次命令行才打印出来；格式规范还标着 0.1 draft。" />
+    <meta name="keywords" content="GitHub, 开源, 视频, Agent" />
+    <meta property="og:title" content="1.05万星、24版：OpenFilm 的技能只有581字节" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="OpenFilm 把一部片子定义成文件夹和 film.html，每个镜头都是网页，任何编码 Agent 都能写。10,553 星、65 天 24 个版本，但装进 Agent 的 SKILL.md 只有 581 字节，真正的 31,819 字节要跑一次命令行才打印出来；格式规范还标着 0.1 draft。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-openfilm-openfilm/gh-openfilm-openfilm.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-openfilm-openfilm/gh-openfilm-openfilm.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-openfilm-openfilm/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.05万星、24版：OpenFilm 的技能只有581字节","description":"OpenFilm 把一部片子定义成文件夹和 film.html，每个镜头都是网页，任何编码 Agent 都能写。10,553 星、65 天 24 个版本，但装进 Agent 的 SKILL.md 只有 581 字节，真正的 31,819 字节要跑一次命令行才打印出来；格式规范还标着 0.1 draft。","image":"https://expectopatronus00.github.io/post/gh-openfilm-openfilm/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-openfilm-openfilm/gh-openfilm-openfilm.html"},"datePublished":"2026-12-08","dateModified":"2026-12-08"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>1.05万星、24版：OpenFilm 的技能只有581字节</h1>
+      <p>10,553 星、1,064 个 fork，OpenFilm 建仓 65 天。它把片子定义成一个文件夹和 film.html，每一帧都是 t 的函数。但把技能装进 Agent 的那一步，只有 581 字节。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-08</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 4 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.05万星、24版：OpenFilm 的技能只有581字节 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>10,553 星、65 天、24 个版本：一个把片子写成网页的框架。</strong></p>
+<p>OpenFilm 2026-10-04 建仓，2026-12-08 当天还在推送。仓库挂在 openfilm 组织下，语言标 TypeScript，许可 MIT，官网 openfilm.dev。</p>
+<p>它做的事一句话说完：把片子拆成网页，让编码 Agent 去写，你在 Studio 里手改。官方描述是「turns any coding agent into a video agent」。</p>
+<table>
+<thead><tr><th>字段</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>创建 / 最后推送</td><td>2026-10-04 / 2026-12-08</td></tr>
+<tr><td>星标 / fork</td><td>10,553 / 1,064</td></tr>
+<tr><td>语言 / 许可</td><td>TypeScript / MIT</td></tr>
+<tr><td>发布 / 提交 / 贡献者</td><td>24 / 335 / 46</td></tr>
+<tr><td>未结</td><td>17（9 issue + 8 PR）</td></tr>
+<tr><td>仓库体量</td><td>2,793 个文件 / 75,610,397 字节</td></tr>
+</tbody>
+</table>
+<p>它不是在线剪辑站。片子是磁盘上的文件夹，渲染在本机跑；官网 FAQ 明写做片、剪片、渲染都不需要账号。</p>
+<p>仓库的力气很大一部分花在分发上：21 份翻译 README，docs/buttons 里备好了 B 站、抖音、微信、小红书的按钮。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 一帧是 t 的函数</h2>
+<p><strong>整套设计只有一条硬规则：同一个 t，必须画出同一张图。</strong></p>
+<p><code>film.html</code> 就是剪辑本身。body 里每个 section 是一条轨道，轨道里放 clip，只有 iframe、video、img、audio 四种，<code>at</code> 决定它从第几秒开始。</p>
+<p>每个镜头是一个网页，只暴露一个对象，必须实现的只有一个函数：<code>frame(t)</code>，画出第 t 秒的完整画面。用 three.js、WebGL、canvas、SVG、CSS 都行。</p>
+<p>因为这条规则，宿主才敢做四件事：</p>
+<ul>
+<li>拖动时间轴预览，任意跳帧</li>
+<li>多帧并行渲染，最高 4K</li>
+<li>只重渲一个镜头，不动全片</li>
+<li>一帧拆成多次采样，做运动模糊</li>
+</ul>
+<p>手改也有位置。你在镜头里改字、改色、改位置，OpenFilm 存进这个 clip 的 <code>overrides</code>，不写进页面代码。Agent 之后重写页面，你的改动还在。</p>
+<p>难的地方在「网页能动」和「网页可复现」是两回事。SPEC 第 3 节点了几处具体的坑：GSAP 的 to/from 会记住第一次运行时的起始值，要改成 fromTo。</p>
+<p>自己带时钟的库要改成按 t 驱动，<code>timeline.seek(t)</code> 或 <code>animation.currentTime</code>。DOM 文字每帧改字号到百分之一像素也会出事：Chromium 把相邻的 9.72 与 9.73 px 归成同一款字体，先画的那次决定两行都多宽。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 581 字节的入口</h2>
+<p><strong>装进 Agent 的那份技能只有 <span class="hl">581 字节</span>，真正的说明书在命令行输出里。</strong></p>
+<p><code>npx skills add openfilm/openfilm</code> 装的是仓库里的 skills/openfilm/SKILL.md，581 字节。正文就一句：跑 <code>npx -y openfilm@latest</code>，照它打印的内容做。</p>
+<p>仓库里另有 7 份插件技能，合计 31,819 字节，最长一份 15,400 字节，讲怎么把 film.html 写对。入口占全部技能的 1.8%。</p>
+<table>
+<thead><tr><th>技能文件</th><th>字节</th></tr></thead>
+<tbody>
+<tr><td>skills/openfilm（安装入口）</td><td>581</td></tr>
+<tr><td>plugins/film</td><td>15,400</td></tr>
+<tr><td>plugins/blender</td><td>3,494</td></tr>
+<tr><td>plugins/media</td><td>3,102</td></tr>
+<tr><td>plugins/davinci-resolve</td><td>2,972</td></tr>
+<tr><td>plugins/canvas</td><td>2,781</td></tr>
+<tr><td>plugins/cut</td><td>2,209</td></tr>
+<tr><td>plugins/browser</td><td>1,861</td></tr>
+</tbody>
+</table>
+<p>也就是说，Agent 先拿到的是一张取件单，不是手册。手册在 npm 包里，要联网取。包也不小：最新 0.5.4 解包 75,789,123 字节、1,866 个文件，运行时依赖只有 3 个。</p>
+<table>
+<thead><tr><th>版本口径</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>GitHub release</td><td>24 个，全 0.x，最新 v0.5.5（12-08 07:38）</td></tr>
+<tr><td>npm latest</td><td>0.5.4（12-08 03:04）</td></tr>
+<tr><td>npm 发布记录</td><td>26 条，现存 22 个版本</td></tr>
+<tr><td>已撤版本</td><td>0.0.1 到 0.1.2 四个</td></tr>
+</tbody>
+</table>
+<p>版本对不齐是常态，不用解释成事故：GitHub 的 v0.5.5 比 npm 的 0.5.4 晚了四个多小时，发版顺序本来就不一样。</p>
+<p>插件目录 54 个，其中 31 个只放一份 mcp.json，接 Dropbox、Frame.io、Notion、Figma 这类第三方 MCP 服务器。packages 占仓库 51.0%，plugins 占 31.3%。</p>
+<p>docs 目录里几乎只有一张图：7,125,832 字节的演示 webp，一个文件占全仓 9.4%。文档本体不在仓库里，在官网。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>三条装法，门槛不在许可，在 Node 与 ffmpeg。</strong></p>
+<ul>
+<li>桌面应用：macOS / Windows 安装包，自带 Agent 与编辑器</li>
+<li>给自己的 Agent 装技能：<code>npx skills add openfilm/openfilm</code>，要 Node 22.2+ 与 ffmpeg</li>
+<li>当插件装：Codex 用 <code>codex plugin add openfilm@openfilm</code>，Claude Code 用 <code>/plugin install openfilm</code></li>
+</ul>
+<p>版本要求有两套，别混。README 与 npm 包的 engines 写 Node 22.2+，这是给用的人；仓库根 package.json 与 CONTRIBUTING 写 22.18+，这是给自己编译、跑测试的人。</p>
+<p>免费的边界在素材。做片、剪片、渲染都在本机，不花钱；配音、配乐、图片、视频要接 ElevenLabs、OpenAI、Google 这类服务，用你自己的 key 直接付给它们。</p>
+<p>不想挨个配 key，就登 OpenFilm 账号按积分走，官网说每个模型的价格会和官方价并排显示在账号的定价页。</p>
+<p>交付不止 mp4。时间线可以带走，Final Cut Pro、Premiere Pro、DaVinci Resolve 都能接；仓库里还有一个 OpenTimelineIO 导出的提交。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>免费的是软件，账单在素材那一步；真正的风险在规范还叫 0.1 draft。</strong></p>
+<p>第一处要打折的是「任何 agent」。技能只有 581 字节，前提是那个 agent 能跑命令、能联网、机器上有 Node 22.2 与 ffmpeg。三条缺一条，装上的就是个空壳。</p>
+<p>第二处是格式。SPEC 抬头写 Protocol 0.1 (draft)，第 5 节只承诺「属性可以加，缺省时含义不变」，没承诺怎么变。</p>
+<p>手改存在 overrides 里，等于把用户的编辑绑在规范的字段上。规范一动，最贵的那部分资产——已经剪好的片子——要跟着迁移。24 个版本 65 天全在 0.x，这个节奏不会慢下来。</p>
+<p>第三处是人。335 次提交、46 位贡献者，头名 144 次占 <span class="hl">43%</span>；最近 30 次提交里 18 次带 Co-Authored-By，其中 12 次是 Claude Opus 5.5。这个项目自己就是「Agent 写代码」的样本。</p>
+<p>所以判断分两种。你已经在用 Claude Code 或 Codex，想试试「片子是文件夹」这个思路，OpenFilm 值得花一个下午，出片慢一点，但改得动。</p>
+<p>你要的是能交给客户的稳定产线，就等 0.1 定稿。现在装的是 draft，这和它 10,553 星的热度不是同一件事。</p>
+<div class="info-box">
+<strong>数据核对</strong>
+<ul>
+<li>仓库：openfilm/openfilm，2026-10-04 建仓，2026-12-08 推送，MIT，TypeScript</li>
+<li>规模：10,553 星 / 1,064 fork；335 次提交 / 46 位贡献者；未结 17 = 9 issue + 8 PR</li>
+<li>发布：GitHub 24 个 release（v0.1.3 起，全 0.x）；npm latest 0.5.4，现存 22 个版本</li>
+<li>体量：git tree 2,793 blob / 75,610,397 字节，truncated=false；仓库 size 字段 136,012 KB 是另一套算法，不相加</li>
+<li>技能：入口 581 字节，全仓 8 份 SKILL.md 合计 32,400 字节</li>
+</ul>
+核对时间 2026-12-08，数据取自 GitHub API、npm registry 与 openfilm.dev。
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把片子写成网页的视频 Agent 框架，MIT 许可。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/openfilm/openfilm" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/openfilm/openfilm" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">OpenFilm</span>
+        <span class="pd">repo · 视频 Agent 框架 / 10,553 星</span>
+      </a>
+      <a class="plat-card" href="https://openfilm.dev/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官网</span>
+        <span class="pd">openfilm.dev · 文档与示例片</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E8%A7%86%E9%A2%91">#视频</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：openfilm/openfilm · GitHub · MIT</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>12.3万星Paperclip：agent有岗位，沙箱不是默认 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Paperclip 把 agent 接进组织图、预算和审批流，10,124 次提交、8,252 个合并 PR、12.3 万星。但威胁模型写明插件 worker 不是硬沙箱，预算硬停按已记录开销执行，遥测默认开启。" />
+    <meta name="keywords" content="Agent编排, 开源, 治理" />
+    <meta property="og:title" content="12.3万星Paperclip：agent有岗位，沙箱不是默认" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Paperclip 把 agent 接进组织图、预算和审批流，10,124 次提交、8,252 个合并 PR、12.3 万星。但威胁模型写明插件 worker 不是硬沙箱，预算硬停按已记录开销执行，遥测默认开启。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-paperclipai-paperclip/gh-paperclipai-paperclip.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-paperclipai-paperclip/gh-paperclipai-paperclip.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-paperclipai-paperclip/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"12.3万星Paperclip：agent有岗位，沙箱不是默认","description":"Paperclip 把 agent 接进组织图、预算和审批流，10,124 次提交、8,252 个合并 PR、12.3 万星。但威胁模型写明插件 worker 不是硬沙箱，预算硬停按已记录开销执行，遥测默认开启。","image":"https://expectopatronus00.github.io/post/gh-paperclipai-paperclip/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-paperclipai-paperclip/gh-paperclipai-paperclip.html"},"datePublished":"2026-12-18","dateModified":"2026-12-18"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>12.3万星Paperclip：agent有岗位，沙箱不是默认</h1>
+      <p>12 月 18 日，Paperclip 有 122,805 星、20,520 fork，推送就在当天。它不发 agent，只发一套公司制度：岗位、审批、预算和心跳。README 列着沙箱，威胁模型却写明插件 worker 不是硬沙箱。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-18</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="12.3万星Paperclip：agent有岗位，沙箱不是默认 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：12.3 万星的项目，把 agent 装进了公司架构</h2>
+<p><strong>12 月 18 日复核：paperclipai/paperclip 有 122,805 星、20,520 fork、543 订阅，最后一次推送就在当天。</strong></p>
+<p>它 2026 年 3 月 2 日建仓，十个月不到做到 12.3 万星，用 TypeScript 写成 MIT 许可的 Node.js 服务加 React 界面。仓库描述只有一句：大家用来管理工作里 agent 的开源应用。</p>
+<p>README 把定位讲得更直接：如果 OpenClaw 是一名员工，Paperclip 就是那家公司。你要带自己的 agent 进来，给它们岗位、目标、预算和审批，然后在同一个面板里看任务和成本。</p>
+<table>
+<thead><tr><th>账本字段</th><th>12-18 实测</th><th>怎么读</th></tr></thead>
+<tbody>
+<tr><td>Stars / Forks</td><td>122,805 / 20,520</td><td>组织化调度方向的热度</td></tr>
+<tr><td>订阅 / 未结项</td><td>543 / 6,832</td><td>未结项不是缺陷数</td></tr>
+<tr><td>建仓 / 最近推送</td><td>2026-03-02 / 12-18</td><td>仍在高频迭代</td></tr>
+<tr><td>许可证 / 主语言</td><td>MIT / TypeScript</td><td>自托管无账号要求</td></tr>
+</tbody>
+</table>
+<p>6,832 个未结项用搜索接口拆开看，是 4,395 个 issue 加 2,437 个 PR，两项与仓库字段精确对齐。PR 占了三分之一以上，把它整包当成「待修 bug」会看错方向。</p>
+<p>它在选题台账里积压了 22 天，这次按规则重新核对星标与推送时间。热度没有衰减，92 分的入池评分保留，不当作过期候选处理。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：它不管 agent 怎么造，只管它们怎么上班</h2>
+<p><strong><span class="hl">Paperclip 不发 agent，它发的是一套组织制度</span>：任务、汇报线、审批、预算和会话都留在服务端，agent 只是被接进来的执行者。</strong></p>
+<p>README 列了四根支柱，分工是按使用者角色切开的，不是按技术模块：</p>
+<table>
+<thead><tr><th>支柱</th><th>面向谁</th><th>管什么</th></tr></thead>
+<tbody>
+<tr><td>Agentic Task Manager</td><td>日常所有人</td><td>任务、审批门、可审计例行工作、用 diff 与截图验收</td></tr>
+<tr><td>Org Chart for Agents</td><td>管理者</td><td>人与 agent 混编组织图、职责与授权、密钥作用域</td></tr>
+<tr><td>Agent Employee Training</td><td>配置者</td><td>共享技能、评测与保存的测试输入、技能版本回滚</td></tr>
+<tr><td>Agentic OS</td><td>平台与 IT</td><td>跨 provider 运行时、沙箱、SSO、RBAC、成本与审计</td></tr>
+</tbody>
+</table>
+<p>心跳执行是整套系统的发动机。文档写的是一条数据库支持的唤醒队列，依次做合并、预算检查、工作区解析、密钥注入、技能加载和适配器调用。</p>
+<ol>
+<li><strong>合并唤醒</strong>：同一 agent 的多次触发先并队。</li>
+<li><strong>预算检查</strong>：按公司、项目、agent 的额度拦一道。</li>
+<li><strong>工作区解析</strong>：落到项目仓库或独立 worktree。</li>
+<li><strong>注入与调用</strong>：密钥引用、技能加载，再调用适配器。</li>
+</ol>
+<p>每次运行留下日志、用量记录和适配器自己的会话状态，支持的失败会被有界恢复接住，其余浮到人工处理。任务领取用单一负责人加执行锁，避免两个 agent 抢同一个工单。</p>
+<p>可接的运行时看 adapter 目录最准：<code>packages/adapters/</code> 下有 12 个实现目录，覆盖本地 CLI、网关和云端三类。</p>
+<table>
+<thead><tr><th>类别</th><th>适配器目录</th></tr></thead>
+<tbody>
+<tr><td>本地 CLI</td><td>claude-local / codex-local / cursor-local / gemini-local / grok-local / kimi-local / opencode-local / pi-local</td></tr>
+<tr><td>网关</td><td>openclaw-gateway / hermes-gateway</td></tr>
+<tr><td>云端与独立</td><td>cursor-cloud / hermes</td></tr>
+</tbody>
+</table>
+<p>README 的门槛写成一句话：只要能接收心跳，就算录用。它还带 11 个自有技能目录，包括 agentmail、slack、para-memory-files 和 paperclip-create-agent。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：提交、PR、release 和 tag 是四本不同的账</h2>
+<p><strong>把 10,124 次提交、8,252 个合并 PR、35 个 release 和 3,155 个 tag 分开看，才不会得出错的发版节奏。</strong></p>
+<table>
+<thead><tr><th>口径</th><th>数量</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>提交</td><td>10,124</td><td>commits 分页 Link 的末页页码</td></tr>
+<tr><td>贡献者</td><td>347</td><td>contributors 分页 Link 的末页页码</td></tr>
+<tr><td>已合并 PR</td><td>8,252</td><td>search/issues 的 is:merged 总数</td></tr>
+<tr><td>Release / tag</td><td>35 / 3,155</td><td>release 列表长度 / tag 分页累加</td></tr>
+</tbody>
+</table>
+<p>FAQ 说「已合并超过 7,500 个 PR」，实际数是 8,252，属于保守表述。35 个 release 从 3 月 9 日的 v0.3.0 排到 12 月 14 日的 v2026.1214.0，全部是正式版，累计只有 16 个资产。</p>
+<table>
+<thead><tr><th>版本</th><th>发布日期</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>v0.3.0</td><td>2026-03-09</td><td>列表中最早的 release</td></tr>
+<tr><td>v2026.916.0</td><td>2026-09-16</td><td>版本号改成日期制之后</td></tr>
+<tr><td>v2026.1117.0</td><td>2026-11-18</td><td>11 月两个发版之一</td></tr>
+<tr><td>v2026.1214.0</td><td>2026-12-14</td><td>当前最新 release</td></tr>
+</tbody>
+</table>
+<p>tag 有 3,155 个而 release 只有 35 个，两者不是一回事。仓库 size 字段写 632,333 KB，那是一套算法；完整 git 树给出 19,441 个 blob、279,854,897 字节（约 267 MiB），两套数不能相加。</p>
+<table>
+<thead><tr><th>目录</th><th>体积</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td>server/</td><td>98.51 MB</td><td>约 35%</td></tr>
+<tr><td>packages/</td><td>57.95 MB</td><td>约 21%</td></tr>
+<tr><td>ui/</td><td>38.62 MB</td><td>约 14%</td></tr>
+<tr><td>tests/</td><td>23.90 MB</td><td>约 9%</td></tr>
+<tr><td>doc/ + docs/</td><td>31.46 MB</td><td>约 11%</td></tr>
+</tbody>
+</table>
+<p>代码重心在服务端和包，不在界面。本地起一个实例是一个 Node 进程带嵌入式 Postgres 和本地文件存储，生产环境再换成自己的 Postgres。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：一条命令起步，三个开关决定边界</h2>
+<p><strong>起步只是一条 npx 命令，真正需要你动手的是绑定模式、连接权限和遥测开关。</strong></p>
+<table>
+<thead><tr><th>场景</th><th>命令</th></tr></thead>
+<tbody>
+<tr><td>装上并引导</td><td><code>npx paperclipai@latest onboard --yes</code></td></tr>
+<tr><td>隔离试跑</td><td><code>ANTHROPIC_API_KEY=... npx paperclipai test-drive</code></td></tr>
+<tr><td>换 Codex 引擎</td><td><code>npx paperclipai test-drive --harness codex</code></td></tr>
+<tr><td>认证模式</td><td><code>onboard --yes --bind lan</code> 或 <code>--bind tailnet</code></td></tr>
+<tr><td>源码开发</td><td><code>pnpm dev</code> / <code>pnpm test</code> / <code>pnpm test:e2e</code></td></tr>
+</tbody>
+</table>
+<p>门槛是 Node.js 24.11+ 和 pnpm 9.15+。本地用订阅账号登录 Claude 或 Codex，还要 Python 3 和对应 provider CLI；源码开发默认会编译原生 Runner，需要 Rust 工具链或预编译二进制。</p>
+<p><code>test-drive</code> 每次不给 data-dir 就开一个独立临时目录，预置一个 CEO agent，只在前台跑，不装服务也不建首个任务。它适合先看制度长什么样，再决定要不要正式装。</p>
+<p>连接权限是三层分开的：谁能用这个连接、哪些 agent 能用、网关动作给什么权限。动作可以设 Allowed、Ask first 或 Off；新连接默认不给 agent 可见权限，GitHub、Slack、Drive 这类宽 provider 还要先划仓库、频道或目录边界。</p>
+<p>三个默认值值得先改再跑：</p>
+<ul>
+<li><strong>绑定</strong>：快速上手默认 trusted local loopback，远程访问要显式选 lan 或 tailnet。</li>
+<li><strong>遥测</strong>：默认开启，可用 <code>PAPERCLIP_TELEMETRY_DISABLED=1</code>、<code>DO_NOT_TRACK=1</code>、<code>CI=true</code> 或配置关闭。</li>
+<li><strong>写动作</strong>：新连接的活动写动作默认 Allowed，高风险动作才进隔离审查。</li>
+</ul>
+<p>导出公司包会略掉引用型密钥值，但普通环境变量和本地路径可能留在包里，分享前要自己看一遍。完整实例恢复靠备份，不靠这个包。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：它把制度做进产品，却没把制度变成默认值</h2>
+<p><strong>README 写着沙箱与 capability-gated 主机服务，威胁模型却写明：插件 worker 今天仍是受信任的运行时代码，不是硬沙箱。</strong></p>
+<p>这两句不矛盾，但差着一个部署前提。README 自己也说沙箱 provider 的可用性取决于配置环境和适配器；威胁模型的残留风险清单则要求把授权留在核心服务端，不要把判断权交给插件。</p>
+<p>预算也一样。它能按公司、agent、项目、目标、工单、provider 和模型记账，有警告阈值和硬停，但执行用的是已记录的开销——用量上报延迟和在途任务都会让停手变晚。</p>
+<table>
+<thead><tr><th>宣传里的能力</th><th>文档写出的前提</th></tr></thead>
+<tbody>
+<tr><td>沙箱执行</td><td>插件 worker 不是硬沙箱，provider 可用性依赖环境</td></tr>
+<tr><td>预算硬停</td><td>按已记录开销执行，在途任务会延后</td></tr>
+<tr><td>匿名遥测</td><td>默认开启，私人仓库引用按安装盐值哈希后发送</td></tr>
+<tr><td>公司导出</td><td>略掉密钥引用，普通环境变量与本地路径可能保留</td></tr>
+</tbody>
+</table>
+<p>遥测这条尤其容易被读成「不传原文」。官方说不收个人信息、工单内容、提示词、路径和密钥，_private repository references_ 会先哈希；但默认确实联网，退出要自己找四个开关之一。</p>
+<div class="info-box">
+<p>数据核对（2026-12-18）：</p>
+<ul>
+<li>仓库：122,805★ / 20,520 fork / 543 订阅 / MIT / TypeScript；3-02 建仓，12-18 推送。</li>
+<li>未结：4,395 issue + 2,437 PR = 6,832，与仓库字段一致。</li>
+<li>活动：10,124 提交 / 347 贡献者 / 8,252 合并 PR / 35 release / 3,155 tag。</li>
+<li>体量：git tree 19,441 blob、279,854,897 字节；size 字段 632,333 KB 为另一算法。</li>
+<li>边界：插件 worker 非硬沙箱；预算按已记录开销执行；遥测默认开启。</li>
+</ul>
+<p>核对时间：2026-12-18。</p>
+</div>
+<p>判断落在这里：它适合愿意把治理当代码配置的团队。把「12.3 万星的组织化 agent」当成开箱即用的自动化，会把审批、预算和沙箱这三件事同时高估；星标买来的是制度骨架，不是默认值替你兜底。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把多个 agent 接进同一张组织图、审批流与预算表的开源控制平面。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · agent 组织的开源控制平面</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Agent%E7%BC%96%E6%8E%92">#Agent编排</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E6%B2%BB%E7%90%86">#治理</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">本文数据来源：github.com/paperclipai/paperclip 的 README、GitHub API 与 Connections Security Threat Model，核对时间 2026-12-18。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

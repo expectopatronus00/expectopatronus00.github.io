@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5.1万星 nanobot：轻量的是网关，不是默认闸门 · EXPECTOPATRONUS</title>
+    <meta name="description" content="HKUDS/nanobot 是 51,030 星的自托管个人 agent，MIT、Python、25 个正式版。单网关加 WebUI 的轻量有实物支撑，但 shell 沙箱默认关着、Windows 无 OS 沙箱，安全文档停在 7 月。" />
+    <meta name="keywords" content="Agent, Python, MCP, 开源" />
+    <meta property="og:title" content="5.1万星 nanobot：轻量的是网关，不是默认闸门" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="HKUDS/nanobot 是 51,030 星的自托管个人 agent，MIT、Python、25 个正式版。单网关加 WebUI 的轻量有实物支撑，但 shell 沙箱默认关着、Windows 无 OS 沙箱，安全文档停在 7 月。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-hkuds-nanobot/gh-hkuds-nanobot.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-hkuds-nanobot/gh-hkuds-nanobot.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-hkuds-nanobot/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"5.1万星 nanobot：轻量的是网关，不是默认闸门","description":"HKUDS/nanobot 是 51,030 星的自托管个人 agent，MIT、Python、25 个正式版。单网关加 WebUI 的轻量有实物支撑，但 shell 沙箱默认关着、Windows 无 OS 沙箱，安全文档停在 7 月。","image":"https://expectopatronus00.github.io/post/gh-hkuds-nanobot/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-hkuds-nanobot/gh-hkuds-nanobot.html"},"datePublished":"2026-12-27","dateModified":"2026-12-27"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · PERSONAL AGENT</div>
+      <h1>5.1万星 nanobot：轻量的是网关，不是默认闸门</h1>
+      <p>12 月 27 日复核，HKUDS/nanobot 有 51,030 星、8,855 fork、621 未结（221 issue + 398 PR）。它把 WebUI、TUI 与 18 个聊天频道收进一个网关，shell 沙箱默认却是关的。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-27</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="5.1万星 nanobot：轻量的是网关，不是默认闸门 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker">
+<h2>01 这件事：5.1 万星，轻量的是网关</h2>
+<p><strong>nanobot 的「轻量」指的是单进程网关架构，不是默认权限收紧。</strong>12 月 27 日复核，HKUDS/nanobot 有 51,030 星、8,855 fork、213 订阅，MIT 许可，主语言 Python，当日仍有推送。</p>
+<p>它建于 2026 年 2 月 1 日，比 11 月 27 日入池时的 50,389 星又涨了 641 星，30 天里热度没有衰减。仓库描述是「Your lightweight open-source personal agent.」。</p>
+<p>README 把定位说得更具体：一个自托管工作区，围绕单个轻量 Python 网关与 WebUI 搭起来，让你不用重型桌面运行时，也能在浏览器、终端和常用聊天软件里并行对话。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>51,030 / 8,855</td><td>订阅 / 未结</td><td>213 / 621</td></tr>
+<tr><td>建库 / 推送</td><td>2026-02-01 / 2026-12-27</td><td>许可 / 语言</td><td>MIT / Python</td></tr>
+<tr><td>最新版本</td><td>v0.5.1（12-14，17 资产）</td><td>未结拆分</td><td>221 issue + 398 PR</td></tr>
+</tbody>
+</table>
+<p>未结 621 项里，检索接口拆出 221 个 issue 与 398 个 PR，合计 619，与仓库字段差 2，这里不强行解释。PR 占大头这件事，第五节会回到它。</p>
+<p>能力面并不小：源码树里有 18 个聊天频道目录，另有 1 个 tests 目录；内置 134 个 MCP 预设；WebUI 国际化配置列了 15 种语言，而 README 顶部只挂了 10 个语言链接。</p>
+</div>
+
+<div class="section-marker">
+<h2>02 核心机制：一条网关，四个入口</h2>
+<p><strong>所有入口共用同一个 Python 网关和同一份会话历史，配对码是聊天频道的默认门。</strong>安装包把 WebUI 与终端 UI 一起打进 nanobot-ai，不需要单独构建前端。</p>
+<p>首次运行 nanobot webui 会在 127.0.0.1:8765 打开已登录的浏览器窗口，并在 18790 留健康检查端口。模型要先到 Settings → Models 里选，支持 OpenRouter、Anthropic、OpenAI、Gemini、DeepSeek、本地 Ollama 等。</p>
+<table>
+<thead><tr><th>入口</th><th>命令 / 方式</th><th>边界</th></tr></thead>
+<tbody>
+<tr><td>WebUI</td><td><code>nanobot webui</code></td><td>默认 127.0.0.1:8765，本机免密码</td></tr>
+<tr><td>终端 TUI</td><td><code>nanobot onboard --wizard</code></td><td>与 WebUI 共享网关和历史</td></tr>
+<tr><td>一次性 CLI</td><td><code>nanobot agent -m "Hello!"</code></td><td>单次问答，走同一条网关</td></tr>
+<tr><td>后台网关</td><td><code>nanobot gateway --background</code></td><td>status / logs / restart / stop</td></tr>
+<tr><td>远程浏览器</td><td>SSH 本地转发 8765</td><td>需带 # 后完整登录链接</td></tr>
+</tbody>
+</table>
+<p>WebUI 支持把最多四个话题放进可拖动分栏，用 @@ 跨会话拉上下文，生成回答时还能排队追加后续消息。聊天软件侧的模型与频道则走同一个网关分发。</p>
+<p>频道接入默认用配对，而不是直接放行：未授权用户私聊机器人会收到 ABCD-EFGH 这样的配对码，管理员用 /pairing approve ABCD-EFGH 批准。</p>
+<ul>
+<li>省略 <code>allowFrom</code>：Telegram、Discord 等要求配对，空列表默认拒绝。</li>
+<li>设为 <code>["*"]</code>：显式对所有人开放，文档要求只在沙箱里这么配。</li>
+<li>Slack / Mattermost 例外：私聊默认开放，须设 <code>dm.policy: "allowlist"</code> 才进入配对。</li>
+<li>群聊单独授权：<code>groupPolicy: "mention"</code> 允许提及触发，批准某个私聊用户不会收紧群。</li>
+</ul>
+</div>
+
+<div class="section-marker">
+<h2>03 关键细节：README 近九成是头像，沙箱默认关着</h2>
+<p><strong>这个仓库的「轻量」在架构上说得通，但 README 的体积和安全默认项要分开看。</strong>git tree 未截断，3,250 个节点里有 2,966 个 blob，合计 36,033,119 字节，约 34.36 MiB。</p>
+<table>
+<thead><tr><th>顶层目录</th><th>文件数</th><th>字节</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td>webui</td><td>1,287</td><td>15,748,943</td><td>43.7%</td></tr>
+<tr><td>nanobot</td><td>959</td><td>9,351,874</td><td>26.0%</td></tr>
+<tr><td>tests</td><td>314</td><td>6,869,575</td><td>19.1%</td></tr>
+<tr><td>tui</td><td>123</td><td>1,262,015</td><td>3.5%</td></tr>
+<tr><td>desktop</td><td>139</td><td>1,121,923</td><td>3.1%</td></tr>
+<tr><td>docs</td><td>55</td><td>661,219</td><td>1.8%</td></tr>
+</tbody>
+</table>
+<p>WebUI 一个目录就占了 43.7%，前端是体量大头。README.md 单文件 83,615 字节，但贡献者列表之前只有 9,865 字节；后面是 483 张头像图，占整份 README 的 88.2%。</p>
+<p>包装层也谈不上极简：pyproject.toml 声明 Python ≥3.11、46 个运行时依赖，且分类器仍写着 <span class="hl">Development Status :: 3 - Alpha</span>，尽管已经发到 v0.5.1。</p>
+<p>发布节奏是 25 个正式版，从 2026-02-04 的 v0.1.3.post4 到 12-14 的 v0.5.1，没有预发布和草稿，累计 95 个资产；提交总数按接口末页算是 6,049 次。</p>
+<p>版本迁移有硬门槛。v0.5.1 发布说明写明：历史已迁到 SQLite，新版本不再读取旧 JSONL 文件，旧的分功能代理 URL 会被静默忽略。还留在 JSONL 的实例必须先经过 0.5.0 在备份副本上过渡。</p>
+<table>
+<thead><tr><th>安全选项</th><th>默认值</th><th>实际含义</th></tr></thead>
+<tbody>
+<tr><td>tools.exec.sandbox</td><td><code>""</code></td><td>shell 沙箱默认不开</td></tr>
+<tr><td>tools.exec.enable</td><td><code>true</code></td><td>shell 执行工具默认注册</td></tr>
+<tr><td>tools.restrictToWorkspace</td><td>安装引导写 true，否则 false</td><td>应用级路径检查，不是 OS 沙箱</td></tr>
+<tr><td><code>tools.exec.maxRuntime</code></td><td><code>3600</code></td><td>命令硬运行时限 1 小时</td></tr>
+<tr><td><code>tools.maxSessionMessagesPerMinute</code></td><td><code>6</code></td><td>单会话每分钟限 6 条</td></tr>
+</tbody>
+</table>
+<div class="info-box">
+<p><strong>数据核对：</strong>官方接口与仓库原文，2026-12-27 核对。</p>
+<ul>
+<li>身份：HKUDS/nanobot（api.github.com），51,030 星 / 8,855 fork / 213 订阅 / 621 未结（221 issue + 398 PR）/ MIT / Python / pushed 12-27。</li>
+<li>体量：git tree truncated=false，3,250 节点 / 2,966 blob / 36,033,119 字节；25 版 / 95 资产 / 6,049 提交；v0.5.1（12-14）。</li>
+<li>核心原文：README、SECURITY、AGENTS、pyproject、docs/configuration、deployment、webui、release-archive。</li>
+<li>补充：quick-start、chat-app-ai-agent、mcp_presets.json、i18n/config.ts；size 163,313 KB 属另一算法，未相加。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker">
+<h2>04 怎么用：把闸门一层层配齐</h2>
+<p><strong>开箱能干活，但真正隔离要在配置里手动打开，而且各平台能力不对等。</strong>SECURITY.md 给出两条内核级后端：Linux 用 bwrap，macOS 用 seatbelt。</p>
+<table>
+<thead><tr><th>场景</th><th>配置动作</th><th>边界</th></tr></thead>
+<tbody>
+<tr><td>Linux shell 隔离</td><td><code>tools.exec.sandbox: "bwrap"</code></td><td>工作区可写，其余路径只读或拒绝</td></tr>
+<tr><td>macOS shell 隔离</td><td><code>tools.exec.sandbox: "seatbelt"</code></td><td>HOME 与 TMPDIR 指向工作区</td></tr>
+<tr><td>Docker 内开 bwrap</td><td>叠加 <code>docker-compose.bwrap.yml</code></td><td>宿主机须允许非特权用户命名空间</td></tr>
+<tr><td>Windows</td><td>无 OS shell 沙箱</td><td>仅告警后直跑，需关掉 exec</td></tr>
+<tr><td>公网暴露 WebUI</td><td>设 tokenIssueSecret</td><td>本机 localhost 默认免密码</td></tr>
+</tbody>
+</table>
+<p>文档把边界写得很直白：两套后端只隔离文件系统，<span class="hl">不限制网络访问</span>；沙箱也不覆盖插件进程与 stdio MCP 服务。要让这些进程收敛，得靠容器或宿主机出网策略。</p>
+<p>内置拒绝规则和内部 URL、路径检查只在开启工作区限制或 shell 沙箱时生效；它们匹配的是命令文本，文档明说这类文本检查「不隔离文件或网络访问」。</p>
+<p>官方 Docker 镜像以非 root 用户 nanobot（UID 1000）运行，默认只保留 CHOWN、SETGID、SETUID 三个引导能力，并开启 no-new-privileges。Compose 首启会随机生成 WebUI 密码打印在日志里。</p>
+<ol>
+<li>先配模型与频道 <code>allowFrom</code> 或配对，别用 <code>["*"]</code> 图省事。</li>
+<li>再开 <code>tools.exec.sandbox</code>，并用 Settings → Advanced 的 Check sandbox 验证启动器。</li>
+<li>暴露 8765 前设置 <code>tokenIssueSecret</code> 与 <code>websocketRequiresToken</code>，或走 SSH 隧道。</li>
+<li>用非 root 账户、容器网络策略与 API 提供方限额兜住 MCP 和模型出网。</li>
+</ol>
+</div>
+
+<div class="section-marker">
+<h2>05 冷思考：开放贡献有门槛，安全文档已过期</h2>
+<p><strong>5.1 万星与 483 张贡献者头像，不等于这是一条开放的社区贡献通道。</strong>仓库接口把 pull_request_creation_policy 设为 collaborators_only，README 也写明 PR 只限仓库协作者提交。</p>
+<p>未结 398 个 PR 里，最近按时间倒序的前 30 条有 27 条由两位维护者 chengyongru 与 Re-bin 开出，其余 3 条各来自一位外部账号。贡献者接口首页 100 人合计 5,394 次提交，这两人占 4,401 次，即 81.5%。</p>
+<p>另一处时间差在安全文档。SECURITY.md 的「Last Updated」停在 2026-07-21，比 v0.5.1 早了近五个月；同一份文件的 Known Limitations 仍列着五条：无限流、明文配置、无会话过期、命令过滤有限、无审计轨迹。</p>
+<table>
+<thead><tr><th>口径</th><th>README / 自述</th><th>仓库实查</th></tr></thead>
+<tbody>
+<tr><td>轻量</td><td>单网关、无重型桌面运行时</td><td>46 依赖、34.36 MiB、WebUI 占 43.7%</td></tr>
+<tr><td>语言支持</td><td>顶部 10 个语言链接</td><td>i18n 配置 15 种 locale</td></tr>
+<tr><td>频道数量</td><td>文档写「15+ Chat Apps」</td><td>channels 下 18 个频道目录 + 1 个 tests</td></tr>
+<tr><td>安全状态</td><td>最佳实践中列出沙箱与白名单</td><td>exec.sandbox 默认空，Windows 无沙箱</td></tr>
+<tr><td>成熟度</td><td>已发到 v0.5.1、25 个正式版</td><td>pyproject 仍标 Alpha</td></tr>
+</tbody>
+</table>
+<p>这些口径差不是造假，而是「架构轻量」「功能覆盖广」「默认安全」三件事被放在同一句宣传里。前两件有实物支撑，第三件要用户自己补。</p>
+<p>我的判断是：可以把它当作自托管的个人 agent 网关来用，它把 WebUI、TUI、18 个频道和 134 个 MCP 预设收进了一条进程链；但默认状态是能干活、闸门没关。</p>
+<p>尤其在 Windows 上，或者要把 8765 暴露到公网时，先把 shell 执行与 WebUI 密码这两道补齐，再谈轻量，顺序不能反。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>围绕单个轻量 Python 网关与 WebUI 搭起来的自托管个人 agent，支持 18 个聊天频道与 134 个 MCP 预设。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/HKUDS/nanobot" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/HKUDS/nanobot" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 51,030 星，MIT，Python 自托管个人 agent</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=Python">#Python</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / git tree / releases / commits / contributors / search/issues 接口，及 README.md、SECURITY.md、AGENTS.md、pyproject.toml、docs/configuration.md、docs/deployment.md、docs/webui.md、docs/release-archive.md、docs/quick-start.md、docs/guides/chat-app-ai-agent.md、webui/src/i18n/config.ts、nanobot/webui/mcp_presets.json 原文；核对时间 2026-12-27。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8,575 星对 5,205 星：省钱的数字，分母不一样 · EXPECTOPATRONUS</title>
+    <meta name="description" content="一个把仓库事实、工具裁剪与卡死干预做成插件，按缓存价格和自身调用计费；另一个把搜索、编辑、检查打包成本地 MCP 工具，按自定义动作估算配额。两份省钱数字不能直接相减。" />
+    <meta name="keywords" content="GitHub, 开源, Agent, 成本控制" />
+    <meta property="og:title" content="8,575 星对 5,205 星：省钱的数字，分母不一样" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="一个把仓库事实、工具裁剪与卡死干预做成插件，按缓存价格和自身调用计费；另一个把搜索、编辑、检查打包成本地 MCP 工具，按自定义动作估算配额。两份省钱数字不能直接相减。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-token-cost-duo/gh-token-cost-duo.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-token-cost-duo/gh-token-cost-duo.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-token-cost-duo/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"8,575 星对 5,205 星：省钱的数字，分母不一样","description":"一个把仓库事实、工具裁剪与卡死干预做成插件，按缓存价格和自身调用计费；另一个把搜索、编辑、检查打包成本地 MCP 工具，按自定义动作估算配额。两份省钱数字不能直接相减。","image":"https://expectopatronus00.github.io/post/gh-token-cost-duo/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-token-cost-duo/gh-token-cost-duo.html"},"datePublished":"2026-12-10","dateModified":"2026-12-10"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>8,575 星对 5,205 星：省钱的数字，分母不一样</h1>
+      <p>8,575 星的 TokenEconomizer 在 277 个任务上把平均成本压低 18.4%–30.9%，5,205 星的 agy-fast 称计费配额少 31.5%。两个数字都来自自家文档，一个按缓存账单算，一个按自定义动作算。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-10</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="8,575 星对 5,205 星：省钱的数字，分母不一样 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>两个项目都在替编码 agent 省钱，但它们嘴里的「省」<span class="hl">不是同一把尺子</span>。</strong></p>
+<p>TokenEconomizer 2026-10-13 建仓，10-26 发出 v0.1.0，最后推送停在 12-01。作者来自 UC Berkeley、Microsoft Research 与 Microsoft Security，配套论文 arXiv 2610.22732 在 10-15 提交。</p>
+<p>它不改 agent 模型，只在仓库会话之间学习。</p>
+<p>agy-fast 2026-11-19 建仓，12-08 发布 v0.3.5，最后推送 12-09。它只服务 Google Antigravity 的 CLI、Desktop 2.0 与 IDE，靠一个本地 MCP 服务和五个工具减少轮次。两者都是 MIT，都自称不侵入 agent 本体。</p>
+<p>两条候选同属 agent-cost 族，11-23 同日入池，今天是第 17 天。实时复核后星标仍在、推送都在十天内，没有降到 75 分以下，按积压最久加同族合并不消耗当日新增池。</p>
+<table>
+<thead><tr><th>字段</th><th>TokenEconomizer</th><th>agy-fast</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>8,575 / 622</td><td>5,205 / 256</td></tr>
+<tr><td>建仓 / 最后推送</td><td>10-13 / 12-01</td><td>11-19 / 12-09</td></tr>
+<tr><td>语言 / 许可</td><td>Python / MIT</td><td>TypeScript / MIT</td></tr>
+<tr><td>版本 / 未结</td><td>v0.1.0 / 44（17 issue + 27 PR）</td><td>v0.3.5 / 9（8 issue + 1 PR）</td></tr>
+<tr><td>完整树</td><td>298 文件 / 7.23 MB</td><td>108 文件 / 5.87 MB</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 一个从历史里学，一个把动作打包</h2>
+<p><strong>干预的位置决定了数字的单位：一个对外按账单算，一个对内按动作算。</strong></p>
+<p>TokenEconomizer 有三套机制。micro-skills 从已结束的会话里提取「这里要用 <code>python -m pytest</code>」这类事实，三次会话确认后才注入；后续会话反驳就撤回。默认关闭，因为它要额外调用模型。</p>
+<p>tool pruning 统计长期没被用到的工具：10 个 prompt 且跨 2 个会话，或任意 5 个会话，就写进 agent 自己的设置文件；闲置 60 分钟才落盘。loop guard 先学 5 个正常轮次，再用 0.7 置信度的裁判判断是否卡住，每轮最多提醒 1 次。</p>
+<p>agy-fast 换了一条路。它把搜索、大纲、切片、多文件编辑和检查压成五个本地 MCP 工具：单次最多 20 条查询、50 个文件编辑、12 条并发命令；会话启动时注入不超过 1.5 KB 的仓库快照，单次返回硬顶 8.8 KB。</p>
+<table>
+<thead><tr><th>对照项</th><th>TokenEconomizer</th><th>agy-fast</th></tr></thead>
+<tbody>
+<tr><td>学习对象</td><td>同一仓库的跨会话历史</td><td>单个会话里的高频操作</td></tr>
+<tr><td>干预点</td><td>上下文、工具清单、卡住轮次</td><td>工具调用粒度与启动上下文</td></tr>
+<tr><td>默认状态</td><td>裁剪与循环守卫开，micro-skills 关</td><td>五工具 eager 加载，更新只提醒</td></tr>
+<tr><td>停止权</td><td>只提醒，不替你中断轮次</td><td>不拦截安全审查，只合并调用</td></tr>
+</tbody>
+</table>
+<p>「不侵入」<span class="hl">边界不同</span>。TokenEconomizer 会改 Claude Code、Codex 或 Copilot CLI 的本地设置来藏工具，并提供一条命令还原；agy-fast 通过外部 MCP 进程写盘，因此不再挂到原生 edit_file 的逐步 diff 与检查点上。</p>
+<p>两边都有固定开销。TokenEconomizer 的裁判与提案走用户自己的 agent 额度，但计入报告；agy-fast 的常驻规则加五个 schema 约 3k token，README 的算法是省下一轮约 44k 等价 token 就能回本十倍以上。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 30 个格子与 31.5% 的估算</h2>
+<p><strong>论文给的是配对单元格，插件给的是<span class="hl">加权估算</span>，两者不能直接相减。</strong></p>
+<p>TokenEconomizer 在 277 个 SWE-Bench 任务上跑五组 agent 与模型组合，覆盖六个仓库，也就是 30 个「仓库 × 组合」格子。每个格子成本都下降，平均降幅 18.4%–30.9%；Pass@1 在 4 组里上升，Opus 4.8 那组下降 1.0。</p>
+<table>
+<thead><tr><th>组合</th><th>成本变化</th><th>Pass@1</th></tr></thead>
+<tbody>
+<tr><td>Claude Code + Sonnet 5</td><td>−23.6%</td><td>+1.3</td></tr>
+<tr><td>Claude Code + Opus 4.8</td><td>−30.9%</td><td>−1.0</td></tr>
+<tr><td>Codex + GPT-5.6 Terra</td><td>−24.7%</td><td>+0.9</td></tr>
+<tr><td>Codex + GPT-5.6 Sol</td><td>−26.1%</td><td>+1.6</td></tr>
+<tr><td>Copilot CLI + Sonnet 5</td><td>−18.4%</td><td>+2.6</td></tr>
+</tbody>
+</table>
+<p>成本按缓存价格折算成有效 token，并包含插件自己的模型调用。实验目录里还有三个单机制消融臂，以及 102 个 Web-Bench 任务；README 写 Web-Bench 降 16%–21%，论文摘要把多个领域合并写成 6.4%–21.2%，安全审计另写 6%–20%。这是三种分组口径。</p>
+<p>agy-fast 的分析报告样本是 55 个真实会话、8,446 个轮次、17,302 次工具调用和 55.25 小时单 agent 活跃时间。103 个多轮任务的中位数是 19 轮、40 次调用、8.9 分钟，均值则到 39.4 轮、79.2 次、17.6 分钟。</p>
+<p>README 的实测对照来自十天脱敏记录：14 个基线主会话共 5,771 轮，7 个启用后的主会话共 901 轮，另有 104 对 4 个子代理会话。它把「逻辑动作」当分母，再按 <code>1:0.1:5</code> 的输入、缓存、输出权重估算计费额度。</p>
+<table>
+<thead><tr><th>每个逻辑动作</th><th>基线</th><th>启用后</th><th>变化</th></tr></thead>
+<tbody>
+<tr><td>LLM 轮次 / 10 动作</td><td>5.23</td><td>3.47</td><td>−33.7%</td></tr>
+<tr><td>估算计费额度</td><td>22,458 eq</td><td>15,387 eq</td><td>−31.5%</td></tr>
+<tr><td>未缓存新输入</td><td>10,413 tok</td><td>4,822 tok</td><td>−53.7%</td></tr>
+<tr><td>工具返回上传</td><td>5.06 KB</td><td>3.05 KB</td><td>−39.7%</td></tr>
+</tbody>
+</table>
+<p>分析报告把「轮次降 35%–50%」列为 Expected Impact 与 Target Direction，属于观察性拆解加推断，没有同一任务的配对前后结果。README 的配额权重也做了敏感性表：换成 1:0.25:4 是 −25.8%，换成 1:0.1:8 是 −29.4%。</p>
+<p>更有意思的是 628 个会话、27,423 个连续轮次的缓存审计。启用后前缀对齐率 99.1%，高于未启用的 97.9%，但响应 P50 / P90 是 14.0 / 65.0 秒，反而高于对照组的 10.0 / 34.0 秒。<span class="hl">缓存更整齐不等于尾延迟更低</span>。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 按重复的对象来选</h2>
+<p><strong>你重复的是仓库，还是动作，决定了该装哪一个。</strong></p>
+<p>TokenEconomizer 需要 Python 3.10 以上，clone 后通过各 agent 的插件市场安装，不需要自己的 API key。Claude Code 和 Copilot CLI 装完先跑 <code>status</code>；Codex 要在 hooks 审核时选信任并重启一次会话。</p>
+<p>历史导入默认关闭，要用 <code>config set history_import=on --global</code> 打开；不打开的话，第一个会话仍从零开始学。</p>
+<p>agy-fast 需要 Node.js 20 以上，自带预构建 ESM 包，不必 <code>npm install</code>。安装脚本会启用插件；只读场景可以只暴露三个工具：<code>batch_search</code>、<code>quick_outline</code>、<code>read_slices</code>。更新默认 notify，不静默覆盖本地文件。</p>
+<p>版本窗口必须自己核。TokenEconomizer 的 README 支持 Claude Code 2.1.300–2.1.329、Codex 0.153.1–0.171.0、Copilot CLI 1.0.83–1.0.114，而 v0.1.0 的发布说明仍写着更窄的区间。</p>
+<p>实验宿主之外的支持都标了 experimental，部分宿主还缺掉整类机制：Antigravity CLI 只做免模型调用的事实提取，Factory Droid 没有工具裁剪。</p>
+<p>agy-fast 的安全文档适用于 Desktop v2.35–v2.36 与 CLI v1.5.x。它把 Antigravity 的三层审查说得很清楚：内置读文件走本地白名单，MCP 与修改类工具升级到云端审查；989 次 MCP 审查里 965 次在二层直接放行，24 次进三层。</p>
+<table>
+<thead><tr><th>你的场景</th><th>选谁</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>长期维护同一个仓库</td><td>TokenEconomizer</td><td>跨会话事实与工具裁剪才有累计效应</td></tr>
+<tr><td>单次多文件改造</td><td>agy-fast</td><td>合并搜索、编辑与检查，减少串行等待</td></tr>
+<tr><td>要核对真实账单</td><td>TokenEconomizer</td><td>按缓存价格算，且把自身调用计入</td></tr>
+<tr><td>要保留原生逐步 checkpoint</td><td>TokenEconomizer</td><td>agy-fast 的写入走外部 MCP 进程</td></tr>
+<tr><td>偶尔问答或极小任务</td><td>都别装</td><td>固定规则与初始化开销吃掉了收益</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 数字成立，口径不通用</h2>
+<p><strong>把两个百分比摆在一起比较，本身就是一次<span class="hl">口径误用</span>。</strong></p>
+<p>TokenEconomizer 的 30 个格子全部更便宜，这是很硬的结果；但 Pass@1 有一格下降，而且收益从第一次会话开始积累，新仓库里没有历史可学。复现还要 Docker、200 GB 镜像和钉死版本的 CLI。</p>
+<p>agy-fast 的 31.5% 是估算额度，不是账单。它自己的缓存审计里，启用后的 P50 与 P90 都高于对照组；并行图像加文本的 74 个轮次里，P90 到 125 秒，样本量也小。轮次变少与尾延迟变好不是一回事。</p>
+<p>12-08 的开放 issue #194 给出了更尖锐的反例：外部测试者在三个代码库、两种语言、32 轮独立运行中发现，v0.3.5 自带规则在超过 850 行的文件上触发盲读，有效输入高 47%–69%、耗时长 12%–25%。这是<span class="hl">未获维护者确认</span>的用户报告，状态仍在 Backlog，不能当定论。</p>
+<ul>
+<li>该报告同时确认 v0.3.5 的新参数让有效输入降约 20%，正负两面出自同一组测试。</li>
+<li>未合并的 PR #143 提议把常驻规则从 6,555 字节压到 1,231 字节，降幅 81.2%。</li>
+<li>治理节奏也不同：TokenEconomizer 60 人提交 466 次、只有 1 个 release；agy-fast 29 人提交 338 次、17 个 release。</li>
+</ul>
+<p>我的判断是：把 TokenEconomizer 当成长期仓库的成本控制器，接受它按账单算的保守与配置门槛；把 agy-fast 当成 Antigravity 多文件会话的批处理层，先用自己的 transcript 跑一次前后对照，再决定要不要信那个百分比。</p>
+<p>两者都证明了「浪费可以砍」，都没有证明「砍法可以互换」。</p>
+</div>
+
+<div class="info-box">
+<p><strong>数据核对</strong>：以下字段取自 GitHub API、arXiv 摘要与仓库文档，核对时间 2026-12-10。</p>
+<ul>
+<li>身份：8,575★/622 fork、5,205★/256 fork；建仓 10-13 / 11-19，推送 12-01 / 12-09；MIT。</li>
+<li>版本：v0.1.0（10-26）与 v0.3.5（12-08）；未结 17+27=44、8+1=9。</li>
+<li>树：298 文件 7.23 MB 与 108 文件 5.87 MB，均 truncated=false。</li>
+<li>论文：277 个 SWE-Bench 任务，5 组合 × 6 仓库 = 30 格，降 18.4%–30.9%，Pass@1 四升一降。</li>
+<li>插件：55 会话 / 8,446 轮 / 17,302 次调用；对照 14 对 7 主会话，10,413→4,822 tok。</li>
+<li>反例：628 会话缓存审计 P50/P90 14.0/65.0 对 10.0/34.0 秒；#194 为外部报告。</li>
+<li>贡献：60 人 / 466 次（首位 210）与 29 人 / 338 次（首位 220）。</li>
+</ul>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>一个做跨会话成本控制，一个做本地 MCP 批处理。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/microsoft/TokenEconomizer" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/microsoft/TokenEconomizer" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">TokenEconomizer</span>
+        <span class="pd">repo · 跨会话成本控制 / 8,575 星</span>
+      </a>
+      <a class="plat-card" href="https://github.com/INK-Q/agy-fast" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">agy-fast</span>
+        <span class="pd">repo · Antigravity 本地 MCP 批处理 / 5,205 星</span>
+      </a>
+      <a class="plat-card" href="https://arxiv.org/abs/2610.22732" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">论文</span>
+        <span class="pd">arXiv 2610.22732 · 实验方法与结果</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E6%88%90%E6%9C%AC%E6%8E%A7%E5%88%B6">#成本控制</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">事实核对：GitHub API、arXiv 2610.22732 与两仓库文档，2026-12-10。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

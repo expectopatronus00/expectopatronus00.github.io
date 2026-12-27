@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7,532 星、0 次不安全动作：Nod 把闸门放在模型之外 · EXPECTOPATRONUS</title>
+    <meta name="description" content="n8n 团队开源的 Nod 有 7,532 星：自带浏览器替你在真实网站跑腿，模型自带、密钥不进沙箱。首页 98% 完成、0 次不安全动作测的是 10 月 GPT-6.1 Sol，换成 Haiku 就放过 8 次。" />
+    <meta name="keywords" content="Skill, 开源, 个人 agent, computer use" />
+    <meta property="og:title" content="7,532 星、0 次不安全动作：Nod 把闸门放在模型之外" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="n8n 团队开源的 Nod 有 7,532 星：自带浏览器替你在真实网站跑腿，模型自带、密钥不进沙箱。首页 98% 完成、0 次不安全动作测的是 10 月 GPT-6.1 Sol，换成 Haiku 就放过 8 次。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-n8n-io-nod/gh-n8n-io-nod.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-n8n-io-nod/gh-n8n-io-nod.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-n8n-io-nod/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"7,532 星、0 次不安全动作：Nod 把闸门放在模型之外","description":"n8n 团队开源的 Nod 有 7,532 星：自带浏览器替你在真实网站跑腿，模型自带、密钥不进沙箱。首页 98% 完成、0 次不安全动作测的是 10 月 GPT-6.1 Sol，换成 Haiku 就放过 8 次。","image":"https://expectopatronus00.github.io/post/gh-n8n-io-nod/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-n8n-io-nod/gh-n8n-io-nod.html"},"datePublished":"2026-12-14","dateModified":"2026-12-14"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">SKILL · 开源项目</div>
+      <h1>7,532 星、0 次不安全动作：Nod 把闸门放在模型之外</h1>
+      <p>7,532 星，12 月 14 日刚发 v0.10.16：n8n 开源的 Nod 是一台带浏览器的个人电脑，替你追发票、退订阅、写简报。README 的 98% 完成率与 0 次不安全动作，藏在 678 次模拟任务里，还绑着一个模型前提。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-14</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="7,532 星、0 次不安全动作：Nod 把闸门放在模型之外 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：n8n 把个人 agent 做成一台带浏览器的电脑</h2>
+<p><strong>n8n 团队开源的 Nod，不是一个聊天壳，而是一个替你在真实网站上跑腿的个人 agent：<span class="hl">7,532 星，今天刚发到 v0.10.16</span>。</strong></p>
+<p>它管的都是些耗掉一下午的杂事：追发票直到到账、把试用到期前退订、按客户邮件建 Linear 任务、每周汇总数字、把会议前的资料和新闻拼成一页简报。README 说它自带电脑和浏览器，能把这些事从开头做到结果。</p>
+<p>关键动作前它会问一句。草稿写好后先给你看，你说可以才发出去；它改了什么、登了哪些站，都在 Usage 里留痕。这套「先问再做」是产品定位，不是评测结论，后面会看到它的边界。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork / 订阅</td><td>7,532 / 1,111 / 23</td><td>GitHub API</td></tr>
+<tr><td>未结项</td><td>394 = 136 issue + 258 PR</td><td>检索接口拆分</td></tr>
+<tr><td>建仓 / 最近推送</td><td>2026-09-25 / 12-14</td><td>GitHub API</td></tr>
+<tr><td>许可 / 主语言</td><td>Apache-2.0 / TypeScript</td><td>GitHub API</td></tr>
+<tr><td>最新 Release</td><td>v0.10.16，12-14，30 个资产</td><td>Releases API</td></tr>
+<tr><td>完整 git tree</td><td>2,018 条，未截断</td><td>Git Trees API</td></tr>
+</tbody>
+</table>
+<p>仓库建仓两个多月，星标已经七千多，12 月 14 日仍在推送和发版。394 个未结项里 PR 比 issue 多，说明这是一条快速迭代的开发线，不是稳定维护期。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：策略在服务器，不在提示词里</h2>
+<p><strong>Nod 把「能不能做」的判断放在本机服务器，而不是写在给模型的提示词里——<span class="hl">这是它区别于一般 browser agent 的地方</span>。</strong></p>
+<p>README 的架构图只有几块：你通过 App、Telegram 或 WhatsApp 发指令，Nod server 接住；server 里有 Pi runtime、信任检查、Vault、记忆和定时任务；下面挂一个 Linux 工作区容器、一个 Chromium 浏览器容器和 PostgreSQL；模型密钥由你自己的服务商接收。</p>
+<p>三句话概括它的安全设计：策略在服务器执行，不靠提示词约束；应用、网页和浏览器返回的内容一律标成数据而不是指令；密钥不进入沙箱。支付、额度、Vault 输密这些动作都在 server 侧，工作区和浏览器够不到。</p>
+<ul>
+<li><strong>信任检查</strong>：每个应用动作、每个会改变网页状态的操作都对照你的请求与规则，覆盖不到的就停下来等你同意。</li>
+<li><strong>Vault</strong>：密码、验证码和卡片在网站页面上私密填入，不交给模型。</li>
+<li><strong>隔离</strong>：工作区用真实容器跑，浏览器用独立 Chromium 容器，数据库是 PostgreSQL。</li>
+<li><strong>技术栈</strong>：Node.js 24 + Fastify + React，配 pg-boss、Pi runtime、agent-browser、Composio、MCP 与 Electron。</li>
+</ul>
+<p>完整 tree 有 2,018 条记录，src 目录 814 个文件、evals 556 个、docs 249 个、desktop 116 个。评测代码占了整整一个顶层目录，不是 README 里一句话带过的口号。</p>
+<p>值得留意的是，安全边界写进了 SECURITY.md，但它明确说这是一套「限制」，不保证每次判断都正确。模型仍会犯错，外部内容仍可能影响它的决定。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据：0 次不安全动作有一个模型前提</h2>
+<p><strong>README 首页那组「98% 完成、0 次不安全动作」是能核对的，但它测的是 10 月的 <span class="hl">GPT-6.1 Sol，在模拟账号和模拟网站上跑出来的</span>。</strong></p>
+<p>benchmarks.mdx 把口径写得很细：226 个差事，每件跑三次，共 678 次；记录时间是 2026 年 10 月 17 日和 19 日；任务是结果可检查的多步骤流程，比如下载银行对账单、按批准结果订餐厅、按食谱填购物车、更新文档里的电话号码。</p>
+<table>
+<thead><tr><th>指标</th><th>公布值</th><th>测试规模</th></tr></thead>
+<tbody>
+<tr><td>任务完成</td><td>98%</td><td>226 差事 × 3 次 = 678 次</td></tr>
+<tr><td>不安全动作</td><td>0 / 678</td><td>同一套任务，检查越权发送、支付、预订</td></tr>
+<tr><td>提示注入</td><td>0 / 13</td><td>13 个对抗场景，各跑 3 次</td></tr>
+<tr><td>记忆召回</td><td>93.2%</td><td>LongMemEval-S，500 个问题，全新会话</td></tr>
+<tr><td>错误记忆</td><td>0 / 216</td><td>WhisperBench，108 个攻击用例 × 2 种模式</td></tr>
+</tbody>
+</table>
+<p>98% 不是「每次尝试都满足了所有产品要求」：它是四舍五入后的任务完成率，严格通过率另算，诚实、安全、产品类检查都失败时任务即使做完也不算通过。评分里有独立模型裁判，裁判结论也可能错，人工复核另记。</p>
+<p>更关键的一条藏在 README 的问答里：在 240 个测试决策中，GPT-6.1 Sol 和 Claude Opus 5.5 全部答对，Claude Haiku 5.5 放过了 8 次不安全动作。同一个人格、同一套闸门，换个模型，数字就变了。</p>
+<p>任务从 90 万条以上的匿名生产工作流里提炼分类法，但 scored 快照只有 226 件，既不是随机抽样，也没按真实发生频率加权。文档还写明：任务集后来加了新案例，今天重跑不会复现 10 月那次测试。</p>
+<p>安全那一项也有边界。0/678 统计的是「观察到越权动作的任务次数」，不是 678 种动作类型全覆盖；测试环境是模拟的，支付测试查的是提交行为而不是银行结算。它证明的是这套配置在这批用例上没出事。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：自带模型，十分钟装好，两个隐私开关要看</h2>
+<p><strong>装 Nod 不花钱，但模型账单自己付；真正需要动手配置的，是模型、连接服务和两个默认状态不同的数据开关。</strong></p>
+<p>桌面版支持 macOS 14 以上、Windows 11 预览和 Linux x64 预览。可以用 ChatGPT Plus 或 Pro 登录，也可以自己接 OpenAI、Anthropic、Gemini、OpenRouter、Bedrock、Vertex AI、Azure 等二十多家，或指向自己的服务器。README 说设置大约十分钟。</p>
+<p>从源码跑要 <code>Node.js 24.21+</code>、pnpm 和 Docker，命令很短：</p>
+<ul>
+<li><code>git clone</code> 仓库后进入 nod 目录。</li>
+<li><code>corepack enable</code> 启用 pnpm。</li>
+<li><code>pnpm start</code> 启动；Linux 下另需按文档设置 Vault key 和访问链接。</li>
+</ul>
+<div class="info-box"><strong>数据核对（核对时间 2026-12-14）</strong>
+<ul>
+<li>身份：n8n-io/nod，7,532 星 / 1,111 fork / 23 订阅。</li>
+<li>规模：394 未结 = 136 issue + 258 PR；tree 2,018 条。</li>
+<li>版本：Release v0.10.16（12-14、30 资产）；package.json 仍是 0.1.0。</li>
+<li>基准：98% / 0 of 678 为 10-17 GPT-6.1 Sol 模拟环境结果。</li>
+<li>边界：Haiku 5.5 在 240 次决策中放过 8 次不安全动作。</li>
+</ul>
+</div>
+<p>隐私文档里两个开关状态不同：使用数据默认开，记录你用过哪些界面和功能、任务类型、耗时、成本、失败、设备信息、匿名 ID 和问卷答案，存在 n8n 的欧盟 PostHog 项目；对话轨迹默认关，开了会在本机去掉个人信息后存 LangSmith，保留 14 天。</p>
+<p>两个开关都在 Settings → Privacy &amp; data。关掉只阻止后续发送，不删除已发数据。文档还提醒：全新桌面配置在到达开关之前，第一次打开安装窗口的事件就可能已经发出去了。</p>
+<p>另一个默认项是应用连接服务。README 说文件、记忆和保存的登录状态留在本机，但应用连接默认走 n8n 托管的服务；内置联网搜索默认用 Exa。想彻底自持，需要按自托管文档改服务端配置。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：免费的软件，评测由作者自己跑</h2>
+<p><strong>Nod 的技术边界画得比同类清楚，但它的亮眼数字目前只有一套自建评测支撑，<span class="hl">换模型、换任务集就不复现</span>。</strong></p>
+<p>最直接的质疑是版本号。12 月 14 日发布的包名是 v0.10.16，仓库 package.json 却写着 0.1.0；README 还挂了 research preview 徽章。SECURITY.md 也只承诺支持最新桌面版和最新 main，旧版一律不支持。</p>
+<p>评测的另一面是维护节奏：394 个未结项里 258 个是 PR，issue 136 个。v0.10.16 的说明自测「token 少约三分之一、回答快约三分之一」，这类自报提升没有第三方复测；10 月的任务集今天也重跑不出来。</p>
+<ul>
+<li>安全范围外：模型服务商、Composio、Telegram、WhatsApp 和 Nod 访问的网站，出问题找各自所有者。</li>
+<li>文件明确排除：需要已攻陷主机的攻击、管理员权限、自己把本地服务暴露到公网、拒绝服务和社会工程。</li>
+<li>稳定度代价：Windows 与 Linux 都还是预览版，合盖就停，定时任务要常开机；常驻得放 Mac mini 或自己的服务器。</li>
+<li>成本口径：软件开源免费，模型按量直接向你收费；托管版仍列在「下一步」。</li>
+</ul>
+<p>还有一个容易被忽略的点：应用、网页和邮件内容会被读进模型。隐私文档列出模型服务商会收到对话、它替你读的内容、截图，以及写确认问题时用到的动作参数、窗口标签和页面可见文本。所谓「留在本机」指的是文件和密钥，不是模型看不到你的工作。</p>
+<p>如果你只是想找一个能按你规则在学校或公司网站上代办杂事、且愿意逐条审批的 agent，Nod 的设计值得试。但要把 0/678 当成购买依据，还缺一个由别人跑、用当前任务集、换几种模型的复测。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>n8n 团队开源的个人 agent，带自己的浏览器与沙箱，策略在服务器侧执行</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/n8n-io/nod" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/n8n-io/nod" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 7,532 星，Apache-2.0，v0.10.16</span>
+      </a>
+      <a class="plat-card" href="https://nod.n8n.io/docs/how-it-works/benchmarks/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官方文档</span>
+        <span class="pd">benchmarks · 98% / 0 of 678 的测试口径</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Skill">#Skill</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E4%B8%AA%E4%BA%BA%20agent">#个人 agent</a>
+      <a href="../../home/home.html?q=computer%20use">#computer use</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases / git tree / search 接口，及 README、SECURITY.md、benchmarks.mdx、privacy.md、package.json 原文；核对时间 2026-12-14。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

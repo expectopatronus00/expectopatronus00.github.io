@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.2万星、39天：5.41倍里3秒是IDM的启动 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Mister Download Manager 建库 39 天收下 22,120 星：纯 Rust 重写 IDM 版式，8 个 release、85 万次下载。README 挂的 5.41 倍测在本地回环，68.9% 的差距来自 IDM 启动那 3 秒，限速后传输只剩 1.12 倍。" />
+    <meta name="keywords" content="GitHub, 开源, Rust, 下载器, Claude" />
+    <meta property="og:title" content="2.2万星、39天：5.41倍里3秒是IDM的启动" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Mister Download Manager 建库 39 天收下 22,120 星：纯 Rust 重写 IDM 版式，8 个 release、85 万次下载。README 挂的 5.41 倍测在本地回环，68.9% 的差距来自 IDM 启动那 3 秒，限速后传输只剩 1.12 倍。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-anefzaoui-misterdownloadmanager/gh-anefzaoui-misterdownloadmanager.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-anefzaoui-misterdownloadmanager/gh-anefzaoui-misterdownloadmanager.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-anefzaoui-misterdownloadmanager/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2.2万星、39天：5.41倍里3秒是IDM的启动","description":"Mister Download Manager 建库 39 天收下 22,120 星：纯 Rust 重写 IDM 版式，8 个 release、85 万次下载。README 挂的 5.41 倍测在本地回环，68.9% 的差距来自 IDM 启动那 3 秒，限速后传输只剩 1.12 倍。","image":"https://expectopatronus00.github.io/post/gh-anefzaoui-misterdownloadmanager/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-anefzaoui-misterdownloadmanager/gh-anefzaoui-misterdownloadmanager.html"},"datePublished":"2026-12-07","dateModified":"2026-12-07"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · RUST 下载器</div>
+      <h1>2.2万星、39天：5.41倍里3秒是IDM的启动</h1>
+      <p>建库 39 天、22,120 星、85 万次下载。一个用 Rust 重写的 IDM，官方基准测出 5.41 倍——但 4,447 毫秒的差距里，3,062 毫秒是 IDM 的启动开销。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-07</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · 工具</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2.2万星、39天：5.41倍里3秒是IDM的启动 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>39 天、22,120 星、85 万次下载，这不是演示仓库，是已经装进别人电脑的程序。</strong></p>
+<p>anefzaoui/misterdownloadmanager 建库于 2026-10-29，到 12-07 收下 22,120 星和 1,894 个 fork。仓库描述写得很直白：纯 Rust 从零写的下载器，照着 Internet Download Manager 的版式做。</p>
+<p>作者 Ahmed Nefzaoui 一个人提交了 824 次，占贡献者合计的 76.9%；剩下 75 人分摊。最近 100 次提交全部带 <code>Co-Authored-By: Claude 5.5</code> 尾注，这件事后面还会说到。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>22,120 / 1,894</td><td>仓库接口，12-07</td></tr>
+<tr><td>创建 / 最近推送</td><td>2026-10-29 / 2026-12-07</td><td>仓库接口</td></tr>
+<tr><td>提交 / 贡献者</td><td>1,073 次 / 76 人</td><td>commits、contributors</td></tr>
+<tr><td>未结</td><td>64 = 36 issue + 28 PR</td><td>search 接口</td></tr>
+<tr><td>Release</td><td>8 个，最新 v0.5.2（11-09）</td><td>releases 接口</td></tr>
+<tr><td>资产下载</td><td>848,206 次，v0.5.2 占 805,193</td><td>releases 接口</td></tr>
+<tr><td>许可</td><td>GPL-3.0</td><td>LICENSE</td></tr>
+</tbody>
+</table>
+<p>仓库体量和定位不太相称。183.01 MiB 里，<span class="hl">i18n 占 62.1%</span>、官网占 16.9%，真正跑起来的 crates 只有 10.6%；400 个 .rs 文件合计 15.8 MB。</p>
+<p>下载量不是刷出来的。光 setup.exe 一个文件就被下载 424,796 次，占最新版全部下载的一半多；浏览器扩展三个包合计 69,524 次。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它没有新算法，赢在把「下载」拆成三段分开算。</strong></p>
+<p>引擎按 HTTP 规范做分段并发：同一文件的不同字节段同时取，取完之前一直重平衡连接数，断线后从断点续。链接过期还能刷新地址，先校验是不是同一个文件再接着下。</p>
+<p>第二层是站点规则。每个域名可以单独设 User-Agent、额外请求头、连接数和代理；同一个文件也能配多个镜像地址，几路同时取、各自校验。</p>
+<p>外围接了三样东西：yt-dlp 抓网页视频、gallery-dl 抓图集、librqbit 做 BT。对外又暴露 aria2 的 JSON-RPC 和 IDM 的命令行开关，老脚本不用改就能把任务丢过来。</p>
+<p>基准报告的价值不在结论，在它把每次下载拆成启动、传输、收尾三段。1 GiB 那一行是这样：</p>
+<table>
+<thead><tr><th>阶段</th><th>IDM 6.42</th><th>MDM</th></tr></thead>
+<tbody>
+<tr><td>启动（毫秒）</td><td>3,076</td><td>14</td></tr>
+<tr><td>传输（毫秒）</td><td>1,831</td><td>438</td></tr>
+<tr><td>收尾（毫秒）</td><td>545</td><td>556</td></tr>
+<tr><td>合计（毫秒）</td><td>5,456</td><td>1,009</td></tr>
+</tbody>
+</table>
+<p>三段一摆，5.41 倍就散了：4,447 毫秒的差距里，<span class="hl">3,062 毫秒来自启动段</span>，传输段 1,393 毫秒，收尾还倒赔 11 毫秒。</p>
+<p>这份报告的时间戳是 2026-10-29，和建库同一天，而且已经是第 5 轮。也就是说，卖点在被别人发现之前就测好了，脚本也一并放进了仓库。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据</h2>
+<p><strong>七个场景全在同一台机器上跑，倍数从 1.26 到 105.90 都有。</strong></p>
+<p>测试机是 i5-13400F、63.8 GB 内存、Windows 11；服务端是仓库自带的 labserver，跑在 127.0.0.1。两边都用默认 8 连接，每个场景各跑 7 次取中位数。</p>
+<table>
+<thead><tr><th>场景</th><th>IDM</th><th>MDM</th><th>倍数</th></tr></thead>
+<tbody>
+<tr><td>1 GiB，快速本地链路</td><td>5,456</td><td>1,009</td><td>5.41×</td></tr>
+<tr><td>100 MiB，每连接 2 MB/s</td><td>10,234</td><td>6,319</td><td>1.62×</td></tr>
+<tr><td>100 MiB，150 ms 延迟、4 MB/s</td><td>7,622</td><td>3,844</td><td>1.98×</td></tr>
+<tr><td>32 MiB，单连接、128 KB/s</td><td>7,213</td><td>3,432</td><td>2.10×</td></tr>
+<tr><td>50 MiB，服务器只给 2 连接</td><td>15,864</td><td>12,568</td><td>1.26×</td></tr>
+<tr><td>50 MiB，每隔一条断线</td><td>5,428</td><td>1,647</td><td>3.30×</td></tr>
+<tr><td>256 KiB 小文件</td><td>3,141</td><td>30</td><td>105.90×</td></tr>
+</tbody>
+</table>
+<p>把启动段剥掉只看传输，本地链路仍是 1,831 对 438 毫秒，4.2 倍；一旦按连接限速，7,068 对 6,299 毫秒，只剩 1.12 倍。差距在带宽受限时基本消失。</p>
+<p>小文件那行最能说明问题：256 KiB 的传输段是 25 对 7 毫秒，其余 3,090 毫秒全是 IDM 在启动。所以「瞬间完成」比的是谁先开始，不是谁下得快。</p>
+<p>传输段领先也有出处：同一场景 IDM 开 9 条请求，MDM 开 17 条连接、31 个请求。默认写 8 连接，实际用了几条是引擎自己调的。</p>
+<p>报告里还有一列 README 没引用：内存峰值。IDM 43.2–47.8 MB，MDM 96.4–106.2 MB，<span class="hl">翻了一倍多</span>。CPU 确实是 MDM 七场全赢，从 2,390 毫秒压到 1,766 毫秒。</p>
+<p>统计上也站得住：七个场景的 p 值都在 0.001 以下，小文件那行是 3.39e-06。报告缺的只有一步——把启动段单独扣掉再报一次倍数，而那段数据它自己已经列出来了。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>装它比读它快，Windows 一条命令就够。</strong></p>
+<p><code>winget install AhmedNefzaoui.MisterDownloadManager</code></p>
+<p>不想装就用便携版，解压即跑，设置和缓存都留在自己文件夹里。浏览器扩展在 Firefox 和 Chrome 商店都有，装完点链接进 MDM；MDM 没开时，链接自动还给浏览器。</p>
+<table>
+<thead><tr><th>你的情况</th><th>该拿哪个文件</th></tr></thead>
+<tbody>
+<tr><td>日常 Windows，不想折腾</td><td>setup.exe，或上面那条 winget</td></tr>
+<tr><td>U 盘带走、免安装</td><td>portable.zip</td></tr>
+<tr><td>Ubuntu / Fedora / 任意发行版</td><td>deb / rpm / AppImage / tar.gz</td></tr>
+<tr><td>Mac</td><td>只有 experimental 的两个 dmg</td></tr>
+<tr><td>ARM64 或 32 位 Windows</td><td>0.5.2 里没有，要等 0.6.0</td></tr>
+</tbody>
+</table>
+<p>给机器用也留了口子：<code>mdm-mcp</code> 是一个 MCP server，Claude、Cursor、VS Code 能列出、添加、暂停、删除下载；<code>mdm-cli</code> 做无头下载，<code>--headless</code> 能塞进 NAS 上的 Docker。</p>
+<p>最省事的用法是把它当 IDM 的替身：扩展接管浏览器下载，站点规则里给需要登录的域名加请求头，剩下的默认值基本够用。</p>
+<p>从源码编译要多三样东西：CMake、LLVM 的 libclang 和 NASM。因为引擎里那个「像浏览器一样连接」用了 BoringSSL，得从源码编；不想装就加 <code>--no-default-features</code>，代价是遇到机器人校验的站点会一直被拒。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>22,120 星买的是「不用重新学」，不是「快 5 倍」。</strong></p>
+<p>先说最容易忽略的一条：87 种语言是机器翻译。README 自己写着 Translations are machine-made，标了 machine 的行在等母语者，目前只有马来语的菜单和列表经人复核。</p>
+<p>第二条是签名。安装说明写这个早期版本还没签名，Windows 会弹一次「已保护你的电脑」；状态栏又写 Not yet: code signing；同时仓库里挂着 SignPath 的免费签名政策页。三处并存，实际仍未签名。</p>
+<p>第三条是 macOS。两个 dmg 都标 experimental，README 原话是「我们自己还没在 Mac 上试过」，而这两个文件已经被下载 32,864 次。它把未验证的东西摆出来卖，也把风险写在了文件名里。</p>
+<p>第四条是版本节奏。v0.5.2 停在 11-09，此后 28 天只有一段 Unreleased；README 却已经在描述 0.6.0 才有的 ARM64、32 位和 Windows 7 文件。CHANGELOG 589 KB、1,027 条，比代码涨得快。</p>
+<p>账面上还有两处对不上。CHANGELOG 记了 9 个已发布版本，releases 接口只有 8 条，缺的是 v0.5.1；Android 版已经能跑，但还没进 release，想试得自己编译。</p>
+<p>真正要花钱的地方只有一个：文件托管站的加速。README 列了 Real-Debrid、AllDebrid、Premiumize、TorBox、Mega-Debrid 五家，全部走你自己的账号，程序不收钱也不代付。</p>
+<p>分发渠道上还有一处反差——GitHub 之外的 SourceForge 镜像带广告，README 自己注明了这一点。</p>
+<p>开发方式也摆在明面上。抽查最近 100 次与最早 73 次提交，173 次全部带 Claude 5.5 的署名；根目录的 <code>CLAUDE.md</code> 是一份写给 agent 的规则书，<code>.claude/</code> 下 64 个文件。效率是真的，1,027 条变更日志也是真的。</p>
+<p>clean-room 那段值得单独读。它声明没反编译 IDM、没碰试用和注册，只靠公开文档、截图和黑盒使用来学；但同时兼容 IDM 的命令行开关、照搬它的窗口布局。法律上靠独立实现站住，产品上靠不用重新学来卖。</p>
+<table>
+<thead><tr><th>你的情况</th><th>判断</th></tr></thead>
+<tbody>
+<tr><td>Windows 上受够了 IDM 的启动和弹窗</td><td>值得换，光启动那 3 秒就够</td></tr>
+<tr><td>大文件、宽带本来就跑满</td><td>别指望 5 倍，限速下只剩 1.1–1.3 倍</td></tr>
+<tr><td>8 GB 内存的老机器</td><td>先看内存，它比 IDM 多吃一倍</td></tr>
+<tr><td>要签名、要企业合规</td><td>现在不合适，安装包还没签</td></tr>
+<tr><td>想在 Mac 上主力用</td><td>作者自己都没在 Mac 上试过</td></tr>
+</tbody>
+</table>
+<p>它真正解决的是切换成本：窗口、分类、进度条都在老位置，用户不需要学新东西，只需要接受一个还没签名的安装包。这个交易值不值，取决于你更怕麻烦还是更怕风险。</p>
+<div class="info-box">
+<p><strong>数据核对（2026-12-07）</strong></p>
+<ul>
+<li>仓库：anefzaoui/misterdownloadmanager，22,120 星 / 1,894 fork，建库 2026-10-29，最近推送 12-07，GPL-3.0。</li>
+<li>提交 1,073 次（按 commits 接口末页推算），贡献者 76 人；未结 64 拆为 36 issue + 28 PR；release 8 个、资产 126 个。</li>
+<li>仓库树未截断：3,622 个文件、191,903,230 字节，i18n 62.1%、website 16.9%、crates 10.6%。</li>
+<li>测速数字全部取自 docs/bench/run5/REPORT.md（10-29 跑于 i5-13400F），未在本机复测；size 字段 1,501,550 KB 与树累加不同算法，未混用。</li>
+</ul>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>纯 Rust 从零写的下载器，照 IDM 的版式做，带基准脚本与原始数据</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/anefzaoui/misterdownloadmanager" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/anefzaoui/misterdownloadmanager" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 22,120 星 · GPL-3.0</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Rust">#Rust</a>
+      <a href="../../home/home.html?q=%E4%B8%8B%E8%BD%BD%E5%99%A8">#下载器</a>
+      <a href="../../home/home.html?q=Claude">#Claude</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：anefzaoui/misterdownloadmanager · GitHub · GPL-3.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

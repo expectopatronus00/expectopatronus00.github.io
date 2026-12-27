@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2.5 万星 AutoClip：零订阅，账在模型和签名上 · EXPECTOPATRONUS</title>
+    <meta name="description" content="zhouxiaoka/autoclip 有 24,981 星，主打本地优先与零订阅。README 的 ¥0.09 只算文字模型，云转写与 AI 生图另计；仓库内 102 套本地模板对 372 套远程目录，Windows 安装包仍未签名。" />
+    <meta name="keywords" content="MCP, 视频剪辑, 开源, 本地优先" />
+    <meta property="og:title" content="2.5 万星 AutoClip：零订阅，账在模型和签名上" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="zhouxiaoka/autoclip 有 24,981 星，主打本地优先与零订阅。README 的 ¥0.09 只算文字模型，云转写与 AI 生图另计；仓库内 102 套本地模板对 372 套远程目录，Windows 安装包仍未签名。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-zhouxiaoka-autoclip/gh-zhouxiaoka-autoclip.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-zhouxiaoka-autoclip/gh-zhouxiaoka-autoclip.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-zhouxiaoka-autoclip/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2.5 万星 AutoClip：零订阅，账在模型和签名上","description":"zhouxiaoka/autoclip 有 24,981 星，主打本地优先与零订阅。README 的 ¥0.09 只算文字模型，云转写与 AI 生图另计；仓库内 102 套本地模板对 372 套远程目录，Windows 安装包仍未签名。","image":"https://expectopatronus00.github.io/post/gh-zhouxiaoka-autoclip/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-zhouxiaoka-autoclip/gh-zhouxiaoka-autoclip.html"},"datePublished":"2026-12-24","dateModified":"2026-12-24"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · 视频切片</div>
+      <h1>2.5 万星 AutoClip：零订阅，账在模型和签名上</h1>
+      <p>zhouxiaoka/autoclip 到 12 月 24 日有 24,981 星、3,076 个 fork，昨天发出 v1.8.2。README 写着「零订阅、无付费墙」，但 ¥0.09 只算文字模型，Windows 安装包至今未签名。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-24</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2.5 万星 AutoClip：零订阅，账在模型和签名上 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：24,981 星 AutoClip，零订阅不等于零账单</h2>
+<p><strong>12 月 24 日复核：zhouxiaoka/autoclip 有 24,981 星、3,076 个 fork、14 个未结条目，昨天发出 v1.8.2。它把「零订阅、无付费墙」写在首页，却把模型费、远程模板和 Windows 签名留在别处。</strong></p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>24,981 / 3,076</td><td>订阅 / 未结</td><td>75 / 14（8 issue + 6 PR）</td></tr>
+<tr><td>建仓 / 推送</td><td>2025-07-08 / 2026-12-24</td><td>许可证 / 主语言</td><td>MIT / Python</td></tr>
+<tr><td>最新 release</td><td>v1.8.2（12-23、11 资产）</td><td>tags 首页 / CHANGELOG</td><td>69 条 / 46 个版本标题</td></tr>
+<tr><td>完整 git tree</td><td>4,280 条（3,743 blob）</td><td>仓库体积</td><td>168,661 KB</td></tr>
+</tbody>
+</table>
+<p>它是一个本地优先的 AI 视频切片工具：丢进一条 YouTube、B 站链接或本地长视频，自动挑高光、追踪说话人、烧字幕、做封面和发布文案，导出抖音、小红书、TikTok、Reels、Shorts 等平台的成片。</p>
+<p>积压 28 天后重核热度：12 月 24 日当天仍有推送，星标保持在两万五千量级，v1.8.2 前一天刚发，未结只有 14 条。热度未衰减，按 83 分照写。</p>
+<p>仓库由 @zhouxiaoka 一人维护，README 直言「maintained solo，请预期异步回复」。同一份签名政策里，Committer、Reviewer、Approver 三个角色也全是他一个人。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：剪辑在本机，模型和模板分两头走</h2>
+<p><strong><span class="hl">「本地优先」只保证剪辑与渲染不上传，分析、转写、封面和样式目录仍按你的配置分流到本机或云端。</span></strong></p>
+<p>四套入口共用同一条管线：Tauri 桌面应用、CLI、MCP server、Docker Web。桌面打包 Python 与 FFmpeg，Windows 与 Apple Silicon macOS 有安装包；Linux 和 Intel Mac 走 Docker。</p>
+<table>
+<thead><tr><th>环节</th><th>本机路径</th><th>云端路径</th></tr></thead>
+<tbody>
+<tr><td>剪辑与渲染</td><td>FFmpeg 全在本机</td><td>不上传源视频</td></tr>
+<tr><td>挑片段 / 文案</td><td>Ollama、LM Studio</td><td>自带 Key 的云模型，只发转写文本</td></tr>
+<tr><td>语音转写</td><td>Whisper、SenseVoice</td><td>云 ASR 需上传音频</td></tr>
+<tr><td>视觉判断</td><td>不启用</td><td>只收采样帧</td></tr>
+</tbody>
+</table>
+<p>README FAQ 把边界说得很直白：真正 100% 离线，需要自己配齐 Ollama 或 LM Studio 加本地 Whisper / SenseVoice；否则云分析发文本、视觉模型收采样帧、云 ASR 传音频，三件事各自发生。</p>
+<p>更值得留意的是 SKILL.md 和源码里那条<span class="hl">零 API Key 链路</span>：先用 <code>prepare_media</code> 在本地转写、拿到字幕，由宿主 agent 自己读字幕选片段，再用 <code>render_from_plan</code> 本地渲染，全程不调用自己的 LLM。</p>
+<ul>
+<li>第一步：<code>prepare_media</code> 导入视频或链接，返回 project_id、srt_path 与字幕分段，0 次模型调用。</li>
+<li>第二步：宿主 agent 凭自身订阅额度读字幕，定高光、标题与发布文案。</li>
+<li>第三步：<code>render_from_plan</code> 按方案本地出片、排版封面与 ZIP 发布包，同样 0 次模型调用。</li>
+</ul>
+<p>这条链路绕开的正是「零订阅」里最容易被忽略的那一笔：AutoClip 不收月费，但默认流程要你为模型调用付费。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据：¥0.09 只是一半，版本口径各有分母</h2>
+<p><strong>README 的 ¥0.09 与 ¥0.20 都是实测数字，但分母只算了文字模型，云转写、视觉模型、AI 生图和投稿服务全部另计。</strong></p>
+<p>README 的 Benchmarks 只列两行，公式写在 docs/COST_PER_VIDEO.md（实测日期 2026-10-01，Apple Silicon Mac，文字模型按 qwen-plus 估算）。把两行与背后的调用明细并排看，才看得出时间花在哪。</p>
+<table>
+<thead><tr><th>素材 / 链路</th><th>链接到完成</th><th>片段</th><th>模型调用</th><th>文字模型估算</th></tr></thead>
+<tbody>
+<tr><td>Jensen Huang 1h43m，有作者字幕</td><td>7.5 分钟</td><td>21 → 10</td><td>34 次</td><td>¥0.09</td></tr>
+<tr><td>TIM × 罗永浩 2h52m，本地 Whisper</td><td>29.5 分钟</td><td>18 → 10</td><td>32 次</td><td>¥0.20</td></tr>
+<tr><td>MrBeast 2h06m，旧链路</td><td>65 分钟</td><td>33 → 33</td><td>194 次</td><td>¥0.64</td></tr>
+</tbody>
+</table>
+<p>挑片段从旧链路的 35 分钟、128 次调用压到 25 秒、2 次调用，是新版最实在的提速。无字幕那条的 29.5 分钟里，本地 Whisper 转写独占 23 分钟；换成云端 ASR 后，同量素材的转写记录多在 2.5 到 4 分钟。</p>
+<p>云端 ASR 回归集另记了 9 条素材，链接到完成 4.5 至 22.4 分钟，表内费用 ¥0.02 至 ¥0.17，文档明确写着「费用只算文字模型，云端语音识别按音频时长另计」。所以 ¥0.09 不是一条片子的总价，是文字模型的单价。</p>
+<p>仓库里有几处口径各说各话，适合直接搬进表格对照：</p>
+<table>
+<thead><tr><th>项目</th><th>文档 / README 写法</th><th>仓库内实测</th></tr></thead>
+<tbody>
+<tr><td>样式 / 模板</td><td>README「100+ Free Styles」</td><td>本地 102 个 index.html；v1.8.2 提到自动同步 372 套远程目录</td></tr>
+<tr><td>MCP 工具数</td><td>MCP.en.md 列 6 个核心工具</td><td>源码注册 18 个，7 个标 deprecated，2 个由开关动态增删</td></tr>
+<tr><td>语言数</td><td>徽章 21 Languages、AGENTS.md 写 21 UI locales</td><td>docs/i18n 有 19 份译本，加英文共 20 种</td></tr>
+<tr><td>Python 版本</td><td>README 与 MCP 指南写 3.10+（推荐 3.11）</td><td>pyproject.toml 写 requires-python ≥3.11</td></tr>
+</tbody>
+</table>
+<p>模板那一行最值得拆：仓库里能点开核对的是 102 套本地模板，而 <code>render_from_plan</code> 的描述写着「370+ 云端目录模板按需自动下载安装」。宣称的样式库比仓库发货的多出近三倍，多出来的部分要联网拉。</p>
+<div class="info-box">
+<p><strong>数据核对（2026-12-24，api.github.com 与仓库原文）</strong></p>
+<ul>
+<li>仓库身份：zhouxiaoka/autoclip，24,981★ / 3,076 fork / 75 订阅，MIT，建库 2025-07-08，推送 2026-12-24。</li>
+<li>版本与体量：v1.8.2（12-23、11 资产），tags 首页 69 条，CHANGELOG 46 个版本标题，完整 tree 4,280 条。</li>
+<li>未结拆分：metadata 14 = search/issues 8 issue + 6 PR；#119 签名，#122 Intel Mac 安装包。</li>
+<li>成本口径：README 两行 + docs/COST_PER_VIDEO.md（2026-10-01），均只含文字模型，不含云 ASR / 生图。</li>
+<li>目录实测：templates-catalog 102 个 index.html，docs/i18n 19 份译本，pyproject 依赖 25 项。</li>
+</ul>
+<p>核对时间：2026-12-24。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先选入口，再决定哪几笔账要自己出</h2>
+<p><strong>按设备与隐私要求选入口，比先纠结「免不免费」更能少踩坑：桌面最省心，MCP 适合交给 agent，Docker 是 Linux 与 Intel Mac 的现实路径。</strong></p>
+<table>
+<thead><tr><th>入口</th><th>安装方式</th><th>前提</th></tr></thead>
+<tbody>
+<tr><td>桌面应用</td><td>官网下载或 <code>brew install --cask autoclip</code></td><td>Apple Silicon macOS 或 Windows 10/11 x64</td></tr>
+<tr><td>CLI / MCP</td><td><code>uvx autoclip-mcp</code>、<code>npx skills add zhouxiaoka/autoclip</code></td><td>Python 3.11+、uv、FFmpeg</td></tr>
+<tr><td>Docker / Web</td><td><code>docker compose up -d --build</code></td><td>Docker 与 Compose v2，Web UI 在 3000 端口</td></tr>
+</tbody>
+</table>
+<p>接进编码 agent 只需一行：<code>claude mcp add autoclip -- uvx autoclip-mcp</code>。API Key 不写进工具参数，而是读桌面设置或环境变量 <code>AUTOCLIP_API_KEY</code>；想让 agent 任务与桌面库隔离，可设 <code>AUTOCLIP_DATA_DIR</code>。</p>
+<p>仓库内置 5 条 prompt recipe，覆盖 OBS 游戏高光、播客转 Shorts、零 Key 出片、风格克隆与文件夹批量改写。</p>
+<p>真要一分模型钱不花，走上一节那条两步链路；要彻底离线，还得在设置里配齐本地 LLM 与 Whisper / SenseVoice。两条路都能跑，但前者把挑片交给宿主 agent，后者把挑片交给你自己。</p>
+<ul>
+<li>默认阈值：<code>env.example</code> 里 <code>PROCESSING_MIN_SCORE_THRESHOLD=0.7</code>、<code>PROCESSING_MAX_CLIPS_PER_COLLECTION=5</code>；切片为 0 时可先用 <code>min_score=0.5</code> 重试。</li>
+<li>平台时长：YouTube 长视频要求 ≥180 秒，短片改用 Shorts、TikTok 或 B 站。</li>
+<li>网络暴露：Docker 默认只绑 <code>127.0.0.1</code>；要开局域网或公网访问，须同时配 <code>AUTOCLIP_API_TOKEN</code> 与 Host 白名单。</li>
+</ul>
+<p>发布环节另有一层账号账：直投 B 站用本机已登录 Cookie，海外平台走 Upload-Post 或自带账号；定时发布需要已连接账号与受支持平台，不是导出 ZIP 就自动发。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：免掉的是订阅，没免掉的是托管成本</h2>
+<p><strong><span class="hl">「零订阅」在软件层面成立，但把模型、远程模板、遥测与签名四笔账叠起来，实际托管成本并不低。</span></strong></p>
+<p>第一笔是遥测的默认状态。docs/PRIVACY.en.md 写明匿名 usage analytics（PostHog，数据存在美国服务器）「currently enabled」，Sentry 崩溃报告在构建时配了 DSN 时也默认开启；只有失败诊断日志和 ≤60 秒脱敏片段是严格默认关、需二次勾选，上传后 14 天自动删。</p>
+<p>同一份隐私文档还留着未勾完的合规清单：PostHog 美国区跨境传输的 PIPL 合法基础注明「待确认」，欧盟用户的 GDPR 机制标注「To assess」。也就是说，这份「零上传」承诺之外的默认行为，连作者自己都还没把合规结论写死。</p>
+<p>第二笔是分发信任。macOS Apple Silicon 自 v1.7.3 起已签名公证，Windows x64 却仍未签名，安装要手动点「更多信息 → 仍要运行」，进度挂在 #119；Intel Mac 安装包另挂在 #122。<code>src-tauri/tauri.conf.json</code> 里 <code>windows.certificateThumbprint</code> 也是 null。</p>
+<p>第三笔是单人维护的质量闸门。AGENTS.md 要求发版前用真实安装包跑完两个平台的验收，未通过就判 NO-GO，不许只凭 CI 放行；但开放 issue #1388 指出 Editorial v2 会漏掉跨行高光引文的最后一个词、仍把片段标记为「已验证」，对应修复 PR #1389 还在队列里。</p>
+<table>
+<thead><tr><th>你会得到</th><th>你还要自己出</th></tr></thead>
+<tbody>
+<tr><td>MIT 代码、102 套本地模板、桌面 / CLI / MCP / Docker 四入口</td><td>模型 Key 或本地模型算力，云 ASR 与 AI 生图按量付费</td></tr>
+<tr><td>本机剪辑与渲染、可关的匿名统计、零 Key 两步出片</td><td>372 套云端目录需联网同步；Windows 未签名的安装信任</td></tr>
+<tr><td>公开构建与 build-provenance.json 的 SHA-256 校验</td><td>单人异步维护，遇到问题要按模板自查日志与复现步骤</td></tr>
+</tbody>
+</table>
+<p>判断落在这里：把它当「省掉 OpusClip 月费的自建剪辑管线」是成立的，前提是接受模型与算力自付、先核对 <code>build-provenance.json</code> 的哈希，并优先用零 Key 链路验证省钱假设。若团队要求 Windows 签名与合规结论齐备再落地，现在还不是时候。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>本地优先的开源 AI 视频切片工具，附 CLI 与 MCP server</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 24,981 星，MIT 许可的本地优先视频切片工具</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E8%A7%86%E9%A2%91%E5%89%AA%E8%BE%91">#视频剪辑</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88">#本地优先</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases/latest / contents / git tree / search 接口，及 README、AGENTS.md、CODE_SIGNING_POLICY.md、docs/COST_PER_VIDEO.md、docs/MCP.en.md、docs/SUCCESS_RATE_CONTRACT.md、docs/PRIVACY.en.md、docs/CODE_SIGNING.md、docs/CHANGELOG.md、skills/autoclip/SKILL.md、env.example、pyproject.toml、.mcp.json、server.json、src-tauri/tauri.conf.json 原文；核对时间 2026-12-24。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

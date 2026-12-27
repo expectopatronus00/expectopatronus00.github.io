@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>15,102 星 OmniGet：515 个工具，默认只拦三件事 · EXPECTOPATRONUS</title>
+    <meta name="description" content="OmniGet 是 GPL-3.0 桌面应用，主业是给编码 agent 提供本地 MCP 服务。15,102 星、515 个目录工具、43 个作用域；默认只拦新连接、清理与写 Telegram，其余写操作要手动开 Ask me first。" />
+    <meta name="keywords" content="MCP, Agent, 开源, 桌面工具" />
+    <meta property="og:title" content="15,102 星 OmniGet：515 个工具，默认只拦三件事" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="OmniGet 是 GPL-3.0 桌面应用，主业是给编码 agent 提供本地 MCP 服务。15,102 星、515 个目录工具、43 个作用域；默认只拦新连接、清理与写 Telegram，其余写操作要手动开 Ask me first。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-tonhowtf-omniget/gh-tonhowtf-omniget.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-tonhowtf-omniget/gh-tonhowtf-omniget.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-tonhowtf-omniget/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"15,102 星 OmniGet：515 个工具，默认只拦三件事","description":"OmniGet 是 GPL-3.0 桌面应用，主业是给编码 agent 提供本地 MCP 服务。15,102 星、515 个目录工具、43 个作用域；默认只拦新连接、清理与写 Telegram，其余写操作要手动开 Ask me first。","image":"https://expectopatronus00.github.io/post/gh-tonhowtf-omniget/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-tonhowtf-omniget/gh-tonhowtf-omniget.html"},"datePublished":"2026-12-25","dateModified":"2026-12-25"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · 本地 MCP</div>
+      <h1>15,102 星 OmniGet：515 个工具，默认只拦三件事</h1>
+      <p>tonhowtf/omniget 有 15,102 星、1,315 fork，v1.0.4 发布于 12 月 14 日。它把下载器、社交账号和整台电脑装进本地 MCP 服务，目录列 515 个工具；决定权限的是三层闸门与一个默认关闭的开关。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-25</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="15,102 星 OmniGet：515 个工具，默认只拦三件事 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：15,102 星 OmniGet，主业是本地 MCP，不是下载器</h2>
+<p><strong>12 月 25 日复核：tonhowtf/omniget 有 15,102 星、1,315 fork，GPL-3.0，最新正式版 v1.0.4 发布于 12 月 14 日，12 月 24 日仍有推送。</strong></p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>15,102 / 1,315</td><td>订阅 / 未结</td><td>49 / 20（10+10）</td></tr>
+<tr><td>建仓 / 推送</td><td>2026-02-11 / 2026-12-24</td><td>许可 / 主语言</td><td>GPL-3.0 / Rust</td></tr>
+<tr><td>release / tag</td><td>55 / 60</td><td>最新 release</td><td>v1.0.4（2026-12-14）</td></tr>
+<tr><td>完整树</td><td>5,791 项 / 4,920 blob</td><td>树字节</td><td>122,718,042（约 117 MB）</td></tr>
+</tbody>
+</table>
+<p>作者是巴西累西腓的独立开发者 Antonio Leandro。ARCHITECTURE.md 开篇把定位写得很直白：主产品是给编码 agent 用的本地 MCP 服务，下载器排第二。积压 29 天后重核热度，星标与推送都还活跃，按 82 分成稿。</p>
+<p>仓库里还放着一份 MEDIA-KIT.md，专门给写作者立规矩：不许写星标、下载量与用户数，不许用平台名去称呼社交工具，不许写破解 DRM 或「下载一切」。本文按核对时间记录一次星标，不做排名判断，其余口径逐条回到代码与文档。</p>
+<p>把「下载器」当封面会看错重点。README 把 6 家社交账号、3 个聊天渠道和整台电脑的能力都列为 MCP 工具，连端口查询、文件夹打包、系统清理都收进同一个本地服务。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：三层闸门，把桌面能力挡在网页之外</h2>
+<p><strong><span class="hl">真正的边界不在「本地」两个字，而在端口、令牌与命令清单这三层可以逐行核对的代码。</span></strong></p>
+<table>
+<thead><tr><th>闸门</th><th>代码位置</th><th>可核对规则</th></tr></thead>
+<tbody>
+<tr><td>来源层</td><td>local_bridge.rs</td><td>只监听 127.0.0.1；端口 47720–47729（开发态 47760–47769）；非回环 Host 或带 Origin 一律 403</td></tr>
+<tr><td>身份层</td><td>access.rs / policy.rs</td><td>每连接独立 token，只存 SHA-256；43 个作用域，读写分离；未按作用域授权的工具不出现在列表</td></tr>
+<tr><td>调用层</td><td>mcp/invoke.rs</td><td>目录 515 个工具；透传的 1,170 条 Tauri 命令中，35 条精确禁用 + 4 类前缀 + 9 个专用工具映射</td></tr>
+</tbody>
+</table>
+<p>ARCHITECTURE.md 写明 MCP 走 HTTP 的 <code>POST /mcp</code>。local_bridge.rs 第 1674 行把条件写死：Host 必须是 <code>127.0.0.1</code>、<code>localhost</code> 或 <code>[::1]</code>，且请求不能带 <code>Origin</code> 头，否则返回 403。浏览器页面摸不到这个端口。</p>
+<p>令牌是另一层。每个客户端单独发一个 token，数据库只保存 SHA-256 摘要，可以单独吊销。policy.rs 列出 43 个作用域，读与写分开；连接缺少作用域时，对应工具不会列出。客户端还可用 <code>disabled_scopes</code> 与 disabled_areas 主动缩窄。</p>
+<p>第三层是透传收口。command_catalog.json 从 handlers.rs 生成 1,170 条 Tauri 命令、90 个区域，再由 <code>omniget_invoke</code> 逐条过禁用表，命中即返回 COMMAND_DENIED。</p>
+<ul>
+<li>精确禁用 35 条：含 <code>cookies_read</code>、<code>rotate_bridge_token</code>、审批应答与配对授权。</li>
+<li>前缀禁用 4 类：pty_、term_、secret、quicktools_clipboard。</li>
+<li>专用工具映射 9 条：改由带独立作用域的工具提供。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据：默认只拦三件事，其余靠开关</h2>
+<p><strong><span class="hl">默认配置的能力面比宣传语宽，审批面却比读者想象窄。</span></strong></p>
+<table>
+<thead><tr><th>项目</th><th>默认值 / 规则</th></tr></thead>
+<tbody>
+<tr><td>access.rs 默认</td><td>enabled=true，open=false，ask_first=false，禁用作用域与区域均为空</td></tr>
+<tr><td>必等点击</td><td>新连接、系统清理、写入 Telegram 账号</td></tr>
+<tr><td>需开 Ask me first</td><td>发帖、点赞、关注、目录安装（默认关闭）</td></tr>
+<tr><td>永不返回给 agent</td><td>cookie、token 与密钥</td></tr>
+<tr><td>智能体发起下载</td><td>目前仅 macOS；桌面端手动下载支持三平台</td></tr>
+</tbody>
+</table>
+<p>access.rs 的 Default 实现把 enabled 设为 true、open 与 ask_first 设为 false，两个禁用列表为空。拿到令牌的连接默认可见全部作用域；本机其他程序若想免令牌接入，得显式打开 open，这不是默认行为。</p>
+<p>README 与 MEDIA-KIT 都强调新连接、清理、写 Telegram 必须等点击，同时明说 Ask me first 默认关闭。开启后，发帖、点赞、关注与目录安装才会逐条等待；未开启时，这些写操作不需要额外确认。审批应答命令本身在禁用表里，agent 不能替自己点同意。</p>
+<p>下载能力也有平台落差：README 表格与三条示例提示词都给「由智能体发起的下载」标了「目前仅限 macOS」，而应用本身支持 Windows 10/11、macOS 10.15+ 与 Linux x86_64。桌面端能手动下载，agent 排队下载在另外两个系统尚未打通。</p>
+<div class="info-box">
+<p><strong>数据核对：tonhowtf/omniget（核对时间 2026-12-25）</strong></p>
+<ul>
+<li>仓库身份：15,102 星 / 1,315 fork / 49 订阅 / 20 未结（repo 与 search/issues 均为 10+10）。</li>
+<li>时间与许可：2026-02-11 建仓 / 2026-12-24 推送 / GPL-3.0 / Rust + Tauri 2 + Svelte 5。</li>
+<li>体量：完整树 truncated=false，5,791 项 / 4,920 blob / 122,718,042 字节；1,666 个 .rs、726 个 .svelte。</li>
+<li>发布与治理：55 release / 60 tag，v1.0.4（12-14）含 25 个资产；3,345 次提交，33 账号，tonhowtf 3,133 次占 93.7%。</li>
+<li>边界：515 个工具、43 个作用域、35 条精确禁用命令与默认值均核自仓库源码，未做运行态实测。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：一行连接、短码确认，以及怎么认正牌</h2>
+<p><strong><span class="hl">接入成本压到一条命令，识别成本却落在应用标识与校验和上。</span></strong></p>
+<ol>
+<li>从官方渠道安装并核对下载页 SHA-256；Windows 安装包可能显示未签名警告，macOS 版经 Apple 公证。</li>
+<li>在 Claude Code、Codex、Cursor 或 Gemini CLI 里粘贴一行连接命令，核对短码并点 Allow，再重启工具。</li>
+<li>stdio 客户端用 omniget-mcp 适配，配置 <code>OMNIGET_MCP_TOKEN</code> 与 <code>OMNIGET_MCP_URL</code>；缺令牌时调用返回 TOKEN_MISSING。</li>
+<li>只要下载器，可在 Settings → Appearance → Downloads only 隐藏 Tools 与 Canvas。</li>
+</ol>
+<p>server.json 把包类型标为 mcpb、传输标为 stdio，默认端点是 http://127.0.0.1:47720/mcp；令牌不是必填环境变量，但未设置时工具调用不会通过。浏览器扩展配对另有一个两分钟的单次窗口，配对后每次请求携带 bearer token。</p>
+<p>身份识别是另一件实事。README 点名 omniget.cn 与 OpenSelena/omniget 使用同名却指向别的仓库，并给出正牌应用标识 <code>wtf.tonho.omniget</code> 与下载页 SHA-256 清单；GPL-3.0 允许分叉，名称与校验和才是分辨依据。</p>
+<p>许可层面也不只有一行 GPL-3.0。THIRD_PARTY.md 记录系统清理模块嵌入了 AGPL-3.0 的 privacy.sexy 0.13.8 规则集，并说明按两部许可证第 13 条组合；另列 BleachBit、Mole、Win11Debloat 等十余项数据与设计的来源。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：命名克制与单人维护，都是真实成本</h2>
+<p><strong><span class="hl">把「本地运行」读成「默认逐条确认」，是最容易踩的理解偏差。</span></strong></p>
+<table>
+<thead><tr><th>你的场景</th><th>判断</th></tr></thead>
+<tbody>
+<tr><td>给 agent 一个下载与文件入口，接受默认宽权限</td><td>可用，但先手动收紧作用域并打开 Ask me first</td></tr>
+<tr><td>要求所有对外发消息都二次确认</td><td>必须开 Ask me first，默认只拦三类操作</td></tr>
+<tr><td>在 Windows / Linux 上让 agent 排队下载</td><td>当前不支持，只能手动在桌面端下载</td></tr>
+<tr><td>关心品牌与分发来源</td><td>核对应用标识与 SHA-256，别只看仓库名</td></tr>
+</tbody>
+</table>
+<p>MEDIA-KIT 要求社交工具不许用平台名，统一叫 Short Posts、Photo Feed、Clip Feed、Forums；README 的能力表却逐行写出 X、Instagram、TikTok、Reddit、Pinterest、GitHub 与 WhatsApp、Telegram、Discord。</p>
+<ul>
+<li>界面命名层：MEDIA-KIT 把这条列进「Don't say」，理由是会引起法律麻烦。</li>
+<li>账号来源层：README 照实写出接入的真实平台与登录会话，两层口径并不相同。</li>
+</ul>
+<p>维护集中度是另一重风险。33 个贡献账号、3,345 次提交中，作者一人 3,133 次，占 93.7%；55 个 release、60 个 tag，20 个未结拆成 10 issue 与 10 PR，前三条开放 PR 都是 dependabot 依赖升级。功能面铺得极宽，验证主要靠一人。</p>
+<p>它确实把桌面能力、令牌与作用域写进了同一套可核对的代码，而不是只靠一句「本地安全」。结论是：把它当带闸门的本地能力层来用，先按自己的容忍度收紧作用域与确认开关；别把「跑在自己电脑上」自动翻译成「每一步都会问你」。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>GPL-3.0 的本地 MCP 桌面工具箱，把下载、文件、聊天与系统能力收进同一套令牌与作用域。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/tonhowtf/omniget" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/tonhowtf/omniget" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 15,102 星，Rust + Tauri 写的本地 MCP 服务与下载器</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E6%A1%8C%E9%9D%A2%E5%B7%A5%E5%85%B7">#桌面工具</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases / tags / contributors / commits / search 接口，及 README、ARCHITECTURE.md、MEDIA-KIT.md、SECURITY.md、THIRD_PARTY.md、server.json、llms.txt、mcp-catalog.json、command_catalog.json、access.rs、policy.rs、invoke.rs、local_bridge.rs 原文；核对时间 2026-12-25。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

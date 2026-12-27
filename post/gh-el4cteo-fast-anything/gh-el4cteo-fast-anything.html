@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7,197 星、116 倍：快的是被证明的 5% · EXPECTOPATRONUS</title>
+    <meta name="description" content="fast-anything 让编码 agent 只把最慢的函数移植成 Rust：扫描按 2% 门槛筛热点，录下最多 500 次真实调用，回放一致才允许开启。README 的 116 倍是 12 线程例题，另有仿冒域名分发挖矿包。" />
+    <meta name="keywords" content="GitHub, 开源, Rust, 性能优化" />
+    <meta property="og:title" content="7,197 星、116 倍：快的是被证明的 5%" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="fast-anything 让编码 agent 只把最慢的函数移植成 Rust：扫描按 2% 门槛筛热点，录下最多 500 次真实调用，回放一致才允许开启。README 的 116 倍是 12 线程例题，另有仿冒域名分发挖矿包。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-el4cteo-fast-anything/gh-el4cteo-fast-anything.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-el4cteo-fast-anything/gh-el4cteo-fast-anything.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-el4cteo-fast-anything/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"7,197 星、116 倍：快的是被证明的 5%","description":"fast-anything 让编码 agent 只把最慢的函数移植成 Rust：扫描按 2% 门槛筛热点，录下最多 500 次真实调用，回放一致才允许开启。README 的 116 倍是 12 线程例题，另有仿冒域名分发挖矿包。","image":"https://expectopatronus00.github.io/post/gh-el4cteo-fast-anything/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-el4cteo-fast-anything/gh-el4cteo-fast-anything.html"},"datePublished":"2026-12-10","dateModified":"2026-12-10"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · 性能工具</div>
+      <h1>7,197 星、116 倍：快的是被证明的 5%</h1>
+      <p>7,197 星、19 天、30 个版本。fast-anything 不重写你的应用：它扫出占 2% 以上的热点函数，让编码 agent 写成 Rust，回放一致才切换。116 倍来自一台 12 线程机器的模糊去重例题。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-10</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="7,197 星、116 倍：快的是被证明的 5% 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事</h2>
+<p><strong>7,197 星的项目不替你重写应用，它只找出最慢的那一小段，并逼你证明替换是对的。</strong></p>
+<p>EL4CTEO/fast-anything 建库于 2026-11-21， Rust 编写，12-10 复核时有 7,197 星、567 fork、22 个订阅者，最近一次推送停在 12-09。最新 v1.8.2 同一天发布，带 5 个平台二进制。</p>
+<p>它做的事情可以用一句话说完：扫出热点函数，录下真实调用，让编码 agent 只移植这一个函数到 Rust，回放证明结果一致，再把它换进去。每一步都能撤销。</p>
+<p>仓库里只有一份技能文件、一份命令文档和 15 个示例目录。它不给现成的加速答案，给的是一条<span class="hl">可回滚的替换流水线</span>。</p>
+<table>
+<thead><tr><th>字段</th><th>复核值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork / 订阅</td><td>7,197 / 567 / 22</td><td>仓库接口，12-10</td></tr>
+<tr><td>创建 / 推送</td><td>2026-11-21 / 2026-12-09</td><td>仓库接口</td></tr>
+<tr><td>版本</td><td>v1.8.2，12-09 发布，5 个资产</td><td>releases/latest</td></tr>
+<tr><td>未结</td><td>2 项（1 issue + 1 PR）</td><td>search/issues 拆分</td></tr>
+<tr><td>规模</td><td>git tree 249 条，13 种语言后端</td><td>完整树与文档</td></tr>
+</tbody>
+</table>
+<p>版本节奏也快。CHANGELOG 里有 30 个版本标题：1.0.0 把命令和 --json 输出定为稳定接口，1.5.0 加 PowerShell 与语言路线图，1.6.0 加 CI 用的 check。</p>
+<p>再往后，1.7.0 加 Swift 与 CUDA，1.8.0 把 2% 写成硬门槛，1.8.1 一次列出 49 项修复，1.8.2 修 report 的表格转义。功能还在加，接口也还在收紧。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制</h2>
+<p><strong>它把「快」拆成两道闸门：先证明这个函数值得改，再证明改完没有变。</strong></p>
+<p>第一步 <code>scan</code> 用你平时启动应用的命令跑一遍性能采样，按耗时和可移植性给函数排序。从 1.8.0 起，自身代码加上会被一起移植的辅助函数不到 2% 的，不标「port it」。</p>
+<p>总时间高但自身时间低的函数，会被标成「time is in callees/I/O」。数据库、网络、库调用占掉的时间，移植一个函数救不回来。</p>
+<p><code>port</code> 再跑一次应用，最多录 500 次真实调用，生成带 TASK.md 的 Rust crate。写 Rust 的是人或编码 agent，工具负责记录、构建、回放和切换。</p>
+<p>回放不止比对录下来的调用。NaN、正负无穷、空值、非 ASCII 文本和更大输入会问原函数要答案，其中每第 5 次调用不告诉 agent，防止写出只为样本服务的实现。</p>
+<ul>
+<li>结果不一致或崩溃，就不允许 <code>enable</code></li>
+<li>单次调用比原来慢的移植，默认保持关闭</li>
+<li><code>disable</code> 按字节还原源文件，单次运行也能用环境变量关掉</li>
+</ul>
+<p>边界条件从 0.5.0 起就写得很细：NaN、正负无穷、-0.0、重音字、CJK、emoji、组合字符、空值，以及最多 4,096 项的输入，都由原函数先给出答案。这些是回放时会逐条比对的东西。</p>
+<p>它尽量移植最外层的热循环，让应用只跨一次语言边界，而不是在每次调用上来回切换。这是倍数能拉开的关键。</p>
+<p>入口不止命令行。src/mcp.rs 注册了 12 个 MCP 工具，含 fast_disable、fast_status、fast_cuda_device 与 fast_cuda_trace；技能文件只列 8 个，MCP 里也没有 check。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键数据</h2>
+<p><strong>116 倍是 12 线程机器上的一道例题，不是所有应用的预期收益。</strong></p>
+<p>README 的对照表跑在 i5-10500、Windows 11 上，C 与 C++ 两行来自 GitHub Actions 的 Linux runner。十行结果里，模糊去重这类纯计算赢得最多，启动成本占大头的赢得最少。</p>
+<table>
+<thead><tr><th>示例应用</th><th>改前</th><th>改后</th><th>倍数</th></tr></thead>
+<tbody>
+<tr><td>Python 模糊去重</td><td>4.91 s</td><td>42 ms</td><td>116×</td></tr>
+<tr><td>PHP 模糊去重</td><td>2.94 s</td><td>53 ms</td><td>55×</td></tr>
+<tr><td>Go 模糊去重</td><td>3.02 s</td><td>144 ms</td><td>21×</td></tr>
+<tr><td>TypeScript 模糊去重</td><td>3.11 s</td><td>155 ms</td><td>20×</td></tr>
+<tr><td>Ruby 模糊去重</td><td>3.13 s</td><td>228 ms</td><td>14×</td></tr>
+<tr><td>PowerShell 模糊去重</td><td>6.85 s</td><td>493 ms</td><td>14×</td></tr>
+<tr><td>C# 模糊去重</td><td>4.03 s</td><td>312 ms</td><td>13×</td></tr>
+<tr><td>C mandelbrot</td><td>431 ms</td><td>127 ms</td><td>3.4×</td></tr>
+<tr><td>Java 模糊去重</td><td>3.50 s</td><td>1.18 s</td><td>3×</td></tr>
+<tr><td>C++ 模糊去重</td><td>3.02 s</td><td>1.09 s</td><td>2.7×</td></tr>
+</tbody>
+</table>
+<p>Java 那一行还有个脚注：函数内部快 11 倍，整机只有 3 倍，剩下的时间花在 JVM 启动。README 另附一次独立复测：16 线程 i7-11700、Docker/Linux、Python 3.11 下 5.23 秒降到 16 毫秒，5 轮中位数 337 倍，A/A 噪音 +2.0%，33 个回放用例全匹配。</p>
+<p><span class="hl">倍数随线程数缩放</span>，因为生成的移植用了多线程。跨机器、跨语言比较表里那一列，意义有限。</p>
+<div class="info-box">
+<p>数据核对（2026-12-10）</p>
+<ul>
+<li>仓库：EL4CTEO/fast-anything，7,197 星 / 567 fork / 22 订阅，建库 11-21，推送 12-09</li>
+<li>版本：v1.8.2，12-09 发布，5 个二进制资产；CHANGELOG 共 30 个版本标题</li>
+<li>结构：完整 git tree 249 条，15 个示例目录，32 个顶层 Rust 源文件，12 个 src 子目录</li>
+<li>接口：CLI 命令表 9 行，支持 --json 的命令 12 个；MCP 源里注册 12 个工具，技能文档只列 8 个</li>
+<li>许可：接口写 Apache-2.0，README 与 Cargo.toml 写 MIT 或 Apache-2.0，仓库有两份文本</li>
+<li>边界：13 种语言行，Android 只排序不移植；未结 2 项拆为 1 issue + 1 PR</li>
+</ul>
+<p>核对时间 2026-12-10，数字取自 api.github.com、README、SKILL.md、src/mcp.rs 与 docs/LANGUAGES.md。</p>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用</h2>
+<p><strong>前提是你能给出一个可重复、不含敏感数据的真实工作负载。</strong></p>
+<p>安装走 npm 或 crates.io，命令都是 <code>fast-anything</code>。扫描只需要应用的运行时，移植还要装 Rust，<code>doctor</code> 会分别查。</p>
+<ul>
+<li>npm：<code>npm i -g @el4cteo/fast-anything</code></li>
+<li>Cargo：<code>cargo install fast-anything</code></li>
+<li>一键流程：<code>fast-anything go --agent claude -- python app.py</code></li>
+</ul>
+<p>四种入口对应四种习惯：Claude Code 装插件，Codex 走 marketplace，任何 MCP 客户端挂 <code>fast-anything mcp</code>，或者把技能文件交给 agent 自己跑循环。</p>
+<p>扫描阶段有四个实用开关：<code>--duration 30</code> 给常驻服务用，<code>--calibrate</code> 量采样器自身开销，<code>--explain</code> 只看配置不跑应用，Python 的 <code>--keep-failed</code> 让失败的运行也参与排序。</p>
+<p>进 CI 用 <code>fast-anything check --runs 5 --max-slowdown 3</code>。它会重建并回放所有已开启的移植，源码过期、回放失败、输出不一致或超出慢化预算都会失败；噪音带内的结果算不确定，但不算失败。</p>
+<p>语言覆盖看着宽，写法不同。Python 与 JS/TS 走原生绑定，其余多数语言通过单个 C 入口调用；Android 用 simpleperf 在设备上排名，不移植，也不和主机时间比较。</p>
+<p>发布侧有一条硬约束：1.8.1 起，release 工作流用 verify-tag 任务核对标签，必须与 Cargo.toml、两份插件清单、npm 包和 CHANGELOG 的版本标题一致，否则不能发布。</p>
+<p>report 会生成 Markdown 和 SVG 卡片，直接放进 PR。check 的 --json 输出包含判定、回放细节和墙钟时间样本，单位是秒，方便接自己的报表。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考</h2>
+<p><strong>真正稀缺的不是 Rust 代码，是一份敢拿去录制、又代表真实流量的工作负载。</strong></p>
+<p>技能文件自己提醒：录下来的调用可能含真实参数与返回值，敏感数据要先换成合成值。你的「快」因此有个隐藏前提——用来录制的那次运行，得和线上跑的是同一件事。</p>
+<p>每第 5 次调用不给 agent 看，能挡住写死样本，挡不住工作负载漂移。2% 门槛量的是函数自身时间，不是端到端延迟；一个函数省下 90%，如果它只占请求的一小部分，用户几乎感觉不到。</p>
+<p>供应链风险是具体的。issue #219 记录有人从带连字符的仿冒域名下载到「v0.6.2b」安装包，作者确认项目从未发过这个版本；那个包会装计划任务和挖矿程序。README 现在明确列出四个官方来源。</p>
+<p>作者回复说，仿冒站已报给 Google Safe Browsing、Cloudflare、微软与注册商，Scoop 清单也改回本仓。已运行过那个文件的人，被建议按机器失陷处理，从另一台设备改密码。</p>
+<p>两个未结条目也说明状态：一个是上面这起仿冒域名举报，一个是 PR #220，修 PHP、Ruby、R、PowerShell 的默认参数字面量生成错误。19 天走到 30 个版本、1.8.1 一次自述 49 项修复，速度快，也意味着接口仍在快速变化。</p>
+<p>许可字段同样没对齐：GitHub 接口只写 Apache-2.0，README 与 Cargo.toml 写双许可，仓库里两份文本都在。真要商用，按两份文本各自读完再决定。</p>
+<p>我的判断是：把「证明等价」交给机器、把「写 Rust」留给 agent，这套分工是成立的；但要不要移植，仍然取决于你是否有一个能复现的瓶颈。<span class="hl">没有 profiling 的团队，先别谈那 5%</span>。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>扫描热点、录制真实调用、验证等价再切换的 Rust 移植流水线。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/EL4CTEO/fast-anything" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/EL4CTEO/fast-anything" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 7,197 星 / 性能工具</span>
+      </a>
+      <a class="plat-card" href="https://fastanything.com/" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">官网</span>
+        <span class="pd">fastanything.com · 官方站点</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=Rust">#Rust</a>
+      <a href="../../home/home.html?q=%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96">#性能优化</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">项目：EL4CTEO/fast-anything · GitHub · MIT / Apache-2.0</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

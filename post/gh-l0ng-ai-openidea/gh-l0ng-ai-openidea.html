@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.47万星、100行语言表：快在启动，智能靠外挂 · EXPECTOPATRONUS</title>
+    <meta name="description" content="OpenIDEA 用 Rust 内核和 IDEA 按键换掉启动等待：语言矩阵 100 行里 76 行有 LSP、25 行有调试器，服务器不内置。基准测启动与内存，不测输入延迟。" />
+    <meta name="keywords" content="GitHub, 开源, IDE, Rust, Agent" />
+    <meta property="og:title" content="1.47万星、100行语言表：快在启动，智能靠外挂" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="OpenIDEA 用 Rust 内核和 IDEA 按键换掉启动等待：语言矩阵 100 行里 76 行有 LSP、25 行有调试器，服务器不内置。基准测启动与内存，不测输入延迟。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-l0ng-ai-openidea/gh-l0ng-ai-openidea.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-l0ng-ai-openidea/gh-l0ng-ai-openidea.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-l0ng-ai-openidea/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.47万星、100行语言表：快在启动，智能靠外挂","description":"OpenIDEA 用 Rust 内核和 IDEA 按键换掉启动等待：语言矩阵 100 行里 76 行有 LSP、25 行有调试器，服务器不内置。基准测启动与内存，不测输入延迟。","image":"https://expectopatronus00.github.io/post/gh-l0ng-ai-openidea/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-l0ng-ai-openidea/gh-l0ng-ai-openidea.html"},"datePublished":"2026-12-14","dateModified":"2026-12-14"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">开源项目 · IDE</div>
+      <h1>1.47万星、100行语言表：快在启动，智能靠外挂</h1>
+      <p>OpenIDEA 12 月 14 日有 14,672 星、1,426 fork，README 用 0.9 秒、169 MB 对打 IDEA 的 3.1 秒、2011 MB。语言表 100 行里 76 行有服务器、25 行有调试器，而服务器不内置。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-14</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.47万星、100行语言表：快在启动，智能靠外挂 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 一件事：用 IDEA 的按键，换一套更轻的外壳</h2>
+<p><strong>OpenIDEA 不是又一个编辑器：它把 <span class="hl">IntelliJ IDEA 的按键、工具窗和搜索习惯</span>搬进一个原生桌面应用，主打启动快、内存低。</strong></p>
+<p>12 月 14 日复核时，l0ng-ai/openidea 有 14,672 星、1,426 fork，最后推送就在当天。仓库建于 2026-10-21，许可是 Apache-2.0，不是需要申请许可的闭源项目。</p>
+<p>节奏很密：v0.1.60 在 12 月 13 日发布，12 月 14 日又跟了一个移动端版本。10 月 22 日到 12 月 14 日的 53 天里，仓库共有 65 个 release、72 个 tag。</p>
+<p>发布说明显示，这一版还带进了手机端、并行多 agent 尝试、浮动工具窗和设置同步。它已经不只是桌面编辑器，而是一个跨设备的 agent 工作台。</p>
+<table>
+<thead><tr><th>字段</th><th>实测值</th><th>字段</th><th>实测值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>14,672 / 1,426</td><td>建仓 / 推送</td><td>10-21 / 12-14</td></tr>
+<tr><td>许可</td><td>Apache-2.0</td><td>版本</td><td>v0.1.60（12-13）</td></tr>
+<tr><td>release / tag</td><td>65 / 72</td><td>未结项</td><td>463 = 347 issue + 116 PR</td></tr>
+<tr><td>提交 / 账号</td><td>6,481 / 326</td><td>首位贡献占比</td><td>47.5%</td></tr>
+</tbody>
+</table>
+<p>未结项里 PR 占四分之一，贡献者里第一人写了近一半提交。这是一个高频迭代、但重心仍在少数维护者手里的项目。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：Rust 是内核，不是整个应用</h2>
+<p><strong>“rebuilt in Rust”这句成立，但要按字面读：<span class="hl">Rust 写的是核心，界面仍跑在系统 WebView 里</span>。</strong></p>
+<p>README 的原文是“native app with a Rust core”。PRODUCT.md 说得更细：UI 是 React 加 CSS Modules，运行在系统 WebView 中；GitHub API 的主语言标签则是 TypeScript。</p>
+<table>
+<thead><tr><th>层</th><th>实现</th><th>仓库证据</th></tr></thead>
+<tbody>
+<tr><td>核心</td><td>Rust / Tauri</td><td>1,556 个 .rs，33.8 MB</td></tr>
+<tr><td>界面</td><td>React + CSS Modules</td><td>3,524 个 .ts，28.1 MB</td></tr>
+<tr><td>目录体量</td><td>crates / src</td><td>2,008 / 5,797 个文件</td></tr>
+<tr><td>完整树</td><td>11,153 项</td><td>9,830 个文件，116.3 MB</td></tr>
+</tbody>
+</table>
+<p>这个分层决定了后面所有数字的含义：启动速度主要测外壳，代码智能来自另一套工具链，两者不是同一件事。</p>
+<p>产品文档把 agent 放在 IDE 内部：用 ACP 接 CLI agent，编辑以 diff 呈现，工具调用需要用户批准；内置 MCP server 把代码智能、运行和调试开放给外部 agent。远程开发走 openidea-server，支持 SSH 与 dev container。</p>
+<p>这不是另开一个聊天窗口，而是把 agent 任务、Git worktree 和权限提示接进同一个工作台。代价是 agent 与语言服务器都要自己配好。</p>
+<p>插件又加了第三层。市场清单在 12 月 5 日生成，含 187 个插件、109 个发布者；文档同时写明插件 API 仍是预览版，IntelliJ 平台插件不能直接加载，主题可以导入。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节：100 行语言表，能力差得很远</h2>
+<p><strong>“60+ languages”<span class="hl">数的是文件类型定义，不是开箱即用的完整支持</span>；自家支持矩阵把四层能力拆得很清楚。</strong></p>
+<p>仓库 languages/ 目录有 105 份 TOML 定义、122,401 字节；支持矩阵列出 100 行。多出来的主要是文件类型变体，例如 go.mod、go.work、fsharp 签名，不能当成 105 种独立语言。</p>
+<p>文件语言按六级判定：文件内覆盖、精确文件名、框架目录、最长扩展名、首行特征，最后落到纯文本。用户可在设置里增删文件名模式。</p>
+<table>
+<thead><tr><th>矩阵列</th><th>有支持的行数</th><th>实际含义</th></tr></thead>
+<tbody>
+<tr><td>Highlighting</td><td>94 / 100</td><td>语法高亮</td></tr>
+<tr><td>Tree-sitter</td><td>52 / 100</td><td>大纲、折叠、索引符号</td></tr>
+<tr><td>Language servers</td><td>76 / 100</td><td>补全、导航、诊断、重构来源</td></tr>
+<tr><td>其中可一键安装</td><td>58 行</td><td>表格里服务器名加粗</td></tr>
+<tr><td>Debugger</td><td>25 / 100</td><td>其中 16 行可一键安装</td></tr>
+<tr><td>端到端测过调试</td><td>9 种</td><td>TypeScript、Python、Rust、Go、Java、Kotlin、PHP、C、C++</td></tr>
+</tbody>
+</table>
+<p>文档的原话是“OpenIDEA does not bundle language servers”。24 行没有语言服务器，75 行没有调试器；缺的那部分要么自己装，要么只享受高亮和结构。</p>
+<ul>
+<li><strong>替代服务器</strong>：Python 先找 basedpyright，缺失才退到 pyright、ty 或 pyrefly。</li>
+<li><strong>附加服务器</strong>：Ruff、oxlint、Stylelint、Biome 按项目配置与主服务器并行。</li>
+<li><strong>不能代装</strong>：Swift 的 sourcekit-lsp 随工具链来，Godot 的服务器就是编辑器本身。</li>
+<li><strong>安全边界</strong>：服务器和调试适配器只在信任的项目里启动。</li>
+</ul>
+<p>安装方式还分了几条路：npm 方案要 Node.js，go install 要 Go，dotnet tool install 要 .NET SDK；JDT LS 的 Lombok agent 则随应用一起发。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先看你的语言那一行，再看基准</h2>
+<p><strong>基准可以复跑，但“ready”两边不是同一种工作量；<span class="hl">输入延迟根本没测</span>。</strong></p>
+<p>README 的数字来自 freqtrade（约 770 个 Python 文件）、热缓存、5 次中位数：窗口 0.9 秒对 3.1 秒，就绪 1.1 秒对 13.2 秒，内存 169 MB 对 2011 MB。</p>
+<table>
+<thead><tr><th>指标</th><th>OpenIDEA</th><th>IDEA 2026.2.3</th></tr></thead>
+<tbody>
+<tr><td>窗口出现</td><td>0.9 s</td><td>3.1 s</td></tr>
+<tr><td>就绪（CPU 平静）</td><td>1.1 s</td><td>13.2 s</td></tr>
+<tr><td>内存（USS，全进程）</td><td>169 MB</td><td>2011 MB</td></tr>
+<tr><td>就绪前 CPU 时间</td><td>2.4 s</td><td>47.9 s</td></tr>
+<tr><td>空闲 CPU / 退出</td><td>4% / 0.3 s</td><td>7% / 5.9 s</td></tr>
+</tbody>
+</table>
+<p>条件是 Windows 11、32 核 AMD、62 GB 内存，IDEA 用默认设置与插件。perf/compare 用进程树 CPU 平静加日志标记判定就绪，OpenIDEA 看 indexed，IDEA 看 exit dumb mode。</p>
+<ul>
+<li><strong>交错运行</strong>：两方轮流启动，warmup 不进中位数，失败样本也留档。</li>
+<li><strong>公平条件</strong>：只用 release 构建，IDEA 先手工打开并信任项目，排除杀软干扰。</li>
+<li><strong>就绪判定</strong>：进程树 CPU 低于阈值且出现各自日志标记，不能跨应用互换。</li>
+</ul>
+<p>同一页脚注写得更直白：IDEA 对 Python 分析更深，所以 ready 不代表双方做了同样的活。方法文档另列一条：打字延迟不在覆盖范围内，要用屏幕工具另行测量。</p>
+<ul>
+<li><strong>先查行</strong>：在语言支持页看你用的语言有无 LSP、调试器和端到端测试。</li>
+<li><strong>再装工具</strong>：加粗名可一键装，其余按提示自己装或指定路径。</li>
+<li><strong>信任项目</strong>：不信任的目录不会启动语言服务器和调试适配器。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：省下的时间，可能要从别处补回来</h2>
+<p><strong>把 OpenIDEA 当“熟悉的按键加更轻的外壳”很合理；<span class="hl">当成 IDEA 的完整替代</span>，先看你那一行有多少能力。</strong></p>
+<p>第一个质疑是节奏。53 天 65 个 release，463 个未结项，首位贡献者占 47.5% 提交。快意味着变化快，也意味着今天测过的行为未必是下个版本的行为。</p>
+<p>第二个质疑是分母。60+ 是定义数，100 行矩阵里 24 行没有 LSP、75 行没有调试器，端到端测过调试的只有 9 种。宣传语没错，但它没替你回答“我这个项目能不能直接用”。</p>
+<p>第三个质疑在基准之外：启动快不等于编辑快，插件 API 还是预览版，IntelliJ 插件不能直接搬。你要为熟悉的肌肉记忆付出重新配置语言服务器的成本。</p>
+<p>产品文档还写明证据边界：没有用户数、客户 logo 或推荐语，不要编造。可核对的只有基准表、演示视频和仓库本身。</p>
+<div class="info-box">
+<p>数据核对（2026-12-14）：</p>
+<ul>
+<li>仓库 API：14,672 星 / 1,426 fork，10-21 建仓，12-14 推送，Apache-2.0。</li>
+<li>版本：65 release / 72 tag，v0.1.60 为 12-13 发布。</li>
+<li>未结项：347 issue + 116 PR = 463，与接口合计一致。</li>
+<li>完整树：11,153 项 / 9,830 文件 / 116.3 MB；.rs 1,556、.ts 3,524。</li>
+<li>语言：105 份 TOML / 矩阵 100 行；高亮 94、tree-sitter 52、LSP 76、调试 25。</li>
+<li>基准：freqtrade、热缓存、5 次中位数、Win11 / 32 核 / 62 GB。</li>
+</ul>
+<p>核对时间：2026-12-14。</p>
+</div>
+<p>判断落在这里：如果痛点是 IDEA 的启动和内存，OpenIDEA 给了可复跑的数字；如果痛点是深度语言智能，先看矩阵，再决定要不要把“快”换成“够用”。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把 IDEA 的按键与工具窗搬进 Rust 内核的开源 IDE。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/l0ng-ai/openidea" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/l0ng-ai/openidea" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">openidea</span>
+        <span class="pd">repo · Apache-2.0 / 14,672 星</span>
+      </a>
+      <a class="plat-card" href="https://openidea.sh/en/languages/index" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">语言支持矩阵</span>
+        <span class="pd">docs · 100 行 / LSP 与调试器逐项列出</span>
+      </a>
+      <a class="plat-card" href="https://github.com/l0ng-ai/openidea/tree/main/perf/compare" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="pn">perf/compare</span>
+        <span class="pd">bench · 复跑脚本与判定口径</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=IDE">#IDE</a>
+      <a href="../../home/home.html?q=Rust">#Rust</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">资料来源：GitHub 仓库 l0ng-ai/openidea、README、PRODUCT.md、语言支持矩阵与 perf/compare 基准脚本（核对于 2026-12-14）。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2099星、7条规则只展开5条：先查代码结构 · EXPECTOPATRONUS</title>
+    <meta name="description" content="deslop-please 是 Rust 写的架构 linter，2,099 星、MIT，主张深模块与窄接口。源码注册 7 条规则，README 只展开 5 条；绿色 slop 徽章只覆盖默认 Rust 配置，跨语言支持停在 tree-sitter 语法层。" />
+    <meta name="keywords" content="Linter, Rust, Agent, 开源" />
+    <meta property="og:title" content="2099星、7条规则只展开5条：先查代码结构" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="deslop-please 是 Rust 写的架构 linter，2,099 星、MIT，主张深模块与窄接口。源码注册 7 条规则，README 只展开 5 条；绿色 slop 徽章只覆盖默认 Rust 配置，跨语言支持停在 tree-sitter 语法层。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-deterministic-machines-deslop-please/gh-deterministic-machines-deslop-please.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-deterministic-machines-deslop-please/gh-deterministic-machines-deslop-please.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-deterministic-machines-deslop-please/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2099星、7条规则只展开5条：先查代码结构","description":"deslop-please 是 Rust 写的架构 linter，2,099 星、MIT，主张深模块与窄接口。源码注册 7 条规则，README 只展开 5 条；绿色 slop 徽章只覆盖默认 Rust 配置，跨语言支持停在 tree-sitter 语法层。","image":"https://expectopatronus00.github.io/post/gh-deterministic-machines-deslop-please/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-deterministic-machines-deslop-please/gh-deterministic-machines-deslop-please.html"},"datePublished":"2026-12-25","dateModified":"2026-12-25"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · 架构 Linter</div>
+      <h1>2099星、7条规则只展开5条：先查代码结构</h1>
+      <p>deslop-please 有 2,099 星、143 fork、23 个未结，v0.3.0 于 2026 年 12 月 17 日发布。它把「深模块、窄接口」写成 7 条可自动跑的规则，README 正文却只展开其中 5 条。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-25</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 7 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="2099星、7条规则只展开5条：先查代码结构 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：2099 星、33 天，把「深模块」做成 linter</h2>
+<p><strong>12 月 25 日复核：deterministic-machines/deslop-please 有 2,099 星、143 fork、23 个未结，v0.3.0 停在 12 月 17 日，热度没有衰减。</strong></p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>2,099 / 143</td><td>订阅 / 未结</td><td>9 / 23（8 issue + 15 PR）</td></tr>
+<tr><td>建仓 / 推送</td><td>2026-11-22 / 2026-12-17</td><td>许可 / 主语言</td><td>MIT / Rust</td></tr>
+<tr><td>最新 release</td><td>v0.3.0（12-17、6 资产）</td><td>贡献者</td><td>22 位，首位 78 次</td></tr>
+<tr><td>完整 git 树</td><td>682 项，truncated=false</td><td>源码 / 测试 blob</td><td>120 / 511</td></tr>
+</tbody>
+</table>
+<p>README 开篇把它定位成「An opinionated linter to remove sloppy code」，直接引 John Ousterhout 的《A Philosophy of Software Design》：深模块、窄接口。它不是格式化器，也不查风格，查的是模块之间谁知道了谁。</p>
+<p>仓库从 11 月 22 日建仓到 12 月 17 日发 v0.3.0，共 6 个 release：v0.1.3、v0.1.4、v0.1.5、v0.1.6、v0.2.0 与 v0.3.0。每个都带 3 个平台压缩包和 3 个校验文件，最晚一版的三包大小在 4.47 至 4.83 MB 之间。</p>
+<p>v0.3.0 的说明里列了新增 Swift、Java、Kotlin、C++ 四种语言，以及免 cargo 安装、按规则忽略和从 IR 直接 lint。22 位贡献者中首位 78 次、第二位 15 次，其余都在 3 次及以下，积压 29 天后重核仍活跃，按 82 分成稿。</p>
+<p>一个细节能说明它面向谁：README 专门给出一段 AGENTS.md 模板，让编码 agent 在改代码前先跑规则，而且要求「从第一性原理修，不许做机械搬移来掩盖报错」。它想管的是 agent 写出来的结构，不只是人写的风格。</p>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 它规定了什么：源码 7 条规则，README 只展开 5 条</h2>
+<p><strong><span class="hl">最大的口径差在这里：README 的「Why they are sloppy」只画了 5 张图，枚举和命令行帮助却注册了 7 条规则。</span></strong></p>
+<table>
+<thead><tr><th>规则</th><th>源码文件</th><th>查什么</th></tr></thead>
+<tbody>
+<tr><td>module-cycle</td><td>cycles.rs</td><td>模块按代码书写位置的循环依赖</td></tr>
+<tr><td>tangle</td><td>tangles.rs</td><td>互相知道彼此的东西缠成一团</td></tr>
+<tr><td>field-leak</td><td>leaks.rs</td><td>字段被本类型之外的代码直接读写</td></tr>
+<tr><td>shallow-module</td><td>shallow.rs</td><td>暴露面宽、隐藏实现少的浅模块</td></tr>
+<tr><td>wide-directory</td><td>layout.rs</td><td>单目录文件与子目录合计超过 15 项</td></tr>
+<tr><td>long-file</td><td>layout.rs</td><td>单文件总行数超过 2,000 行</td></tr>
+<tr><td>time-in-test</td><td>clocks.rs</td><td>测试里睡真实时钟或读真实时间</td></tr>
+</tbody>
+</table>
+<p><code>src/lint/mod.rs</code> 的 Lint 枚举列满 7 条，<code>main.rs</code> 的 usage 与 <code>--ignore</code> 报错提示也写满 7 条。README 只在 <code>--ignore wide-directory,long-file</code> 的例子里顺带露出后两条名字。</p>
+<p>正文「Why they are sloppy」一节展开的是前四条加 time-in-test，配 5 张 SVG 示意图：环、缠结、字段泄漏、浅模块、测试里的假等待。每条规则先给前后对比图，再落回「深模块、窄接口」这一句话。</p>
+<p>阈值写在源码里。layout.rs 把 <code>MOST_MEMBERS</code> 定为 15、<code>MOST_LINES</code> 定为 2,000，注释说目录列到 15 项以上就只能搜索不能通读，文件过 2,000 行就该拆。</p>
+<p>mod.rs 的 <code>HELD_IN_MIND = 7</code> 引 Miller 1956 的「一次记住七件事」，注释称七项接口不必额外辩护；代码里则用它把报告截断到 7 个名字或 7 条连接，多出的写作「+N more」。</p>
+<ul>
+<li>文本报告附 ASCII 图：环、字段扩散、暴露清单、条形、时钟调用五种形态。</li>
+<li>输出支持 text、JSON 与 SARIF 2.1.0，便于接进既有 CI 与编辑器。</li>
+<li>退出码分三档：0 通过、1 有报错、2 参数或读取错误。</li>
+</ul>
+<p>Cargo.toml 的 include 只打包 /src、README.md 和 LICENSE；注释写明 tests/ 下的 fixture 各自是独立的 Cargo 项目，发到 crates.io 的只是工具本体，不把测试样本一起塞给用户。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据：slop 徽章的「ok」是怎么来的</h2>
+<p><strong><span class="hl">README 顶部的绿色 slop 徽章不是自述，是 CI 用无白名单方式扫自己得出的结果，但它只覆盖一次 Rust 配置。</span></strong></p>
+<p>ci.yml 把「fmt + clippy + test + deslop-please」放在同一个 check 任务里。其中一步直接跑 <code>cargo run --release --locked</code>，不加 allowlist，按退出码 0 或 1 决定徽章颜色与红绿。</p>
+<p>独立的 badge 任务再把 slop.json 推到 badges 分支，只有 main 分支的 push 会触发，且跑代码的任务不持有写令牌。当前徽章内容是 <code>message: ok</code>、<code>color: brightgreen</code>；CI 把 Rust 工具链钉在 1.99.0，超时 20 分钟。</p>
+<table>
+<thead><tr><th>维度</th><th>仓库里可核对的边界</th></tr></thead>
+<tbody>
+<tr><td>语言层</td><td>9 种语言（TS/JS 共用），8 个 tree-sitter 语法 crate</td></tr>
+<tr><td>IR 层</td><td>docs/ir.md 35,793 字节，自标 Draft version 0；四条规则写在开头</td></tr>
+<tr><td>测试层</td><td>tests/fixtures 23 组 171 文件，tests/variants 7 组 87 文件</td></tr>
+<tr><td>Rust 配置</td><td>每次只查一个 target 与一组 features，未启用的 cfg 代码跳过</td></tr>
+</tbody>
+</table>
+<p>跨语言能力走 tree-sitter 语法层，所以 README 把话说得很细：C++ 只读 .cc、.cpp、.cxx、.hh、.hpp、.hxx 六种扩展名，重载、继承成员、模板、宏展开、按构建选择的预处理分支与配置的 include 路径都在首轮覆盖之外。</p>
+<p>时钟检查同样有边界：只认 test/、tests/ 目录，以及 test_ 开头或 _test、_tests 结尾的文件里的标准 chrono 时钟与线程睡眠调用，其他位置的真实时间读取不归它管。</p>
+<p>docs/ir.md 是这套工具的枢纽。规则一写「Facts, not answers」：IR 只描述程序是什么、做了什么，绝不写「这个函数是包装器」这类结论；规则三写「Never guess, never drop」，解析不出符号就留裸名字。</p>
+<p>换句话说，符号解析不全时宁可少报，也不把节点丢掉；语法层的误差会传导成规则层的漏报，这正是后面 issue 里反复出现的问题类型。</p>
+<div class="info-box">
+<p><strong>数据核对：deterministic-machines/deslop-please（核对时间 2026-12-25）</strong></p>
+<ul>
+<li>仓库身份：2,099 星 / 143 fork / 9 订阅 / 23 未结（search/issues 拆为 8 issue + 15 PR）。</li>
+<li>时间与许可：2026-11-22 建仓 / 2026-12-17 推送 / MIT / Rust / 22 位贡献者。</li>
+<li>发版：6 个 release，v0.3.0 于 12-17 发布，6 个资产为 3 个 musl 或 macOS 压缩包及 sha256。</li>
+<li>体量：完整树 682 项、truncated=false；src 120 blob、tests 511 blob、docs 8 项。</li>
+<li>规则与阈值：源码 7 条规则，README 展开 5 条；目录 15 项、文件 2,000 行、记忆上限 7。</li>
+<li>边界：徽章 ok 核自 badges 分支 slop.json，未在本机编译运行该工具。</li>
+</ul>
+</div>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：先存白名单，再按语言或 IR 缩小范围</h2>
+<p><strong><span class="hl">存量债务靠 <code>--allow</code> 冻结，新报错继续拦；不想全仓扫描时，可以按语言、按模块或按 IR 切入口。</span></strong></p>
+<ol>
+<li>安装三选一：curl 执行 install.sh、<code>cargo install deslop-please</code>、<code>nix run github:deterministic-machines/deslop-please</code>。</li>
+<li>先跑 <code>deslop-please --update-allow .deslop-please.allow</code> 冻结当前诊断，之后用 <code>--allow</code> 只读不写。</li>
+<li>单语言排查加 <code>--lang ts</code>；整类误报用 <code>--ignore wide-directory,long-file</code> 排除，可重复给。</li>
+<li>接别的工具时，用 <code>--write-ir workspace.ir.jsonl</code> 导出，再用 <code>--from-ir</code> 单独跑规则。</li>
+</ol>
+<p>install.sh 从 releases/latest 解析版本号，只认 Linux x86_64、Linux aarch64 的 musl 包和 macOS arm64 包，下载后校验 .sha256，再原子替换 <code>~/.local/bin</code> 里的旧二进制。</p>
+<p>其他平台没有预编译包，只能自己用 cargo 装，Windows 不在预编译名单里。三个压缩包分别对应 aarch64-apple-darwin、aarch64-unknown-linux-musl 与 x86_64-unknown-linux-musl，校验失败会直接中止。</p>
+<p>Rust 的 cargo 语义也被搬进来了：<code>--target</code>、<code>-F</code>、<code>--all-features</code>、<code>--no-default-features</code> 与 RUSTFLAGS 都影响扫描范围，但一次运行只查一个配置。</p>
+<p>想在 Linux 查 Windows 条件编译的代码，得按目标分别跑一遍，不能指望一次全看清；<code>--json</code> 与 <code>--sarif</code> 也不能同时使用，命令行会直接报参数错误。</p>
+<p>README 给 AGENTS.md 的四条提示才是它真正的用法：遇到 module-cycle 与 tangle 先问抽象分层，遇到 field-leak 与 shallow-module 先问字段和函数为何存在。</p>
+<p>遇到 time-in-test 先问测试到底在等什么，还要先画前后结构图再动手。规则只是逼出这些问题，不替人回答，也不保证修完就真的更清晰。</p>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：阈值来自比喻，漏报写在 issue 里</h2>
+<p><strong><span class="hl">它的价值是给人和 agent 一份共同的结构清单，不是替你证明架构正确；语法层解析的漏报，得自己跑一轮才看得见。</span></strong></p>
+<p>把「7」写进常量有诗意，但 Miller 1956 讲的是人一次记住多少个组块，不是代码接口该暴露几个函数。目录 15 项、文件 2,000 行同样是整圆的工程经验值。</p>
+<p>这些数字能让讨论有个起点，却不适合当成不可辩驳的验收线；一旦团队为了过线去机械拆目录、拆文件，反而可能把本来连贯的模块切得更碎。</p>
+<table>
+<thead><tr><th>公开编号</th><th>指向的问题</th></tr></thead>
+<tbody>
+<tr><td>#84 / #83 / #82 / #60 / #34</td><td>Rust 依赖类型调用、trait getter、重命名依赖、re-export 路径、属性宏导致 field-leak 或 shallow-module 漏报</td></tr>
+<tr><td>#63</td><td>TypeScript 测试里一次假时钟调用会隐藏该文件所有 time-in-test 结果</td></tr>
+<tr><td>#109</td><td>扁平 Cargo workspace 被 wide-directory 误报</td></tr>
+<tr><td>#124</td><td>Java/Kotlin PR #76 贡献者请求在 README 链接基于 rustc_driver 的独立移植版，4 个赞、0 条评论</td></tr>
+</tbody>
+</table>
+<p>8 个开放 issue 里有 6 个直接指向「该报没报」或「不该报却报了」，而且集中在 Rust 名称解析。另一边 15 个待合并 PR 仍在扩边界。</p>
+<p>PR #125 要加 4 条 IR 级 lint，#123 加 C#，#115 加 GDScript，#33 则提议加 --audit 与 --explain 两个命令行参数。规则清单还在变长，准确性却先要补课。</p>
+<p>#124 恰好把路线分歧摆到台面上：一位贡献者做了跑在 rustc 里的移植版，希望 README 给个链接。tree-sitter 路线的优点是跨语言、不需要编译器，代价是符号解析只能尽力而为；编译器路线准，但要为每种语言单独接一套。</p>
+<p>所以别把绿色徽章读成「这个项目架构无懈可击」。它只说明当前默认配置下，这一套 7 条规则没在这个仓库里找到报错。真要用在团队里，先拿 <code>--json</code> 对自己的仓库跑一轮，看误报与漏报是否付得起人工复核的成本，再决定要不要写进 AGENTS.md。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>用 7 条架构规则检查模块循环、字段泄漏与浅模块的 Rust linter，支持 IR 外接与 SARIF 输出。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/deterministic-machines/deslop-please" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/deterministic-machines/deslop-please" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 2,099 星，MIT，Rust 写的架构 linter</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Linter">#Linter</a>
+      <a href="../../home/home.html?q=Rust">#Rust</a>
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases / contents / git tree / search/issues / contributors / issue #124 接口，及 README、Cargo.toml、install.sh、ci.yml、src/main.rs、src/lint/mod.rs、src/lint/layout.rs、src/configuration.rs、docs/ir.md、badges/slop.json 原文；核对时间 2026-12-25。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
