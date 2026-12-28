@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7.7万星 OpenBB：许可放宽了，16个数据源退场了 · EXPECTOPATRONUS</title>
+    <meta name="description" content="OpenBB V5 把许可从 AGPL-3.0-only 换成 Apache-2.0，同时移除 16 个 provider 包。仓库只剩 17 个公共数据源，12 个路由器还在可选依赖里。" />
+    <meta name="keywords" content="开源, 量化, MCP, 数据平台" />
+    <meta property="og:title" content="7.7万星 OpenBB：许可放宽了，16个数据源退场了" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="OpenBB V5 把许可从 AGPL-3.0-only 换成 Apache-2.0，同时移除 16 个 provider 包。仓库只剩 17 个公共数据源，12 个路由器还在可选依赖里。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-openbq-org-openbb/gh-openbq-org-openbb.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-openbq-org-openbb/gh-openbq-org-openbb.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-openbq-org-openbb/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"7.7万星 OpenBB：许可放宽了，16个数据源退场了","description":"OpenBB V5 把许可从 AGPL-3.0-only 换成 Apache-2.0，同时移除 16 个 provider 包。仓库只剩 17 个公共数据源，12 个路由器还在可选依赖里。","image":"https://expectopatronus00.github.io/post/gh-openbq-org-openbb/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-openbq-org-openbb/gh-openbq-org-openbb.html"},"datePublished":"2026-12-28","dateModified":"2026-12-28"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · FINANCE DATA</div>
+      <h1>7.7万星 OpenBB：许可放宽了，16个数据源退场了</h1>
+      <p>openbq-org/OpenBB 有 77,074 星、8,104 fork，许可为 Apache-2.0。9 月 30 日的 V5 放宽了代码分发，也移走 16 个数据源包；仓库里只剩 17 个公共机构与交易所 provider。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-28</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="7.7万星 OpenBB：许可放宽了，16个数据源退场了 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker" data-section="01">
+<h2>01 这件事：7.7 万星 OpenBB，换协议也换了数据源清单</h2>
+<p><strong>12 月 28 日复核：openbq-org/OpenBB 有 77,074 星、8,104 fork，默认分支 develop，最后推送 11 月 29 日。</strong></p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>77,074 / 8,104</td><td>订阅 / 未结</td><td>468 / 149（60+89）</td></tr>
+<tr><td>建仓 / 推送</td><td>2020-12-20 / 2026-11-29</td><td>许可 / 主语言</td><td>NOASSERTION / Python</td></tr>
+<tr><td>元包版本</td><td>openbb 5.0.0</td><td>贡献账号 / 提交</td><td>284 / 6,917</td></tr>
+<tr><td>完整树</td><td>4,653 项 / 4,154 blob</td><td>树字节</td><td>186,247,586（177.6 MiB）</td></tr>
+</tbody>
+</table>
+<p>这条候选 11 月 27 日进入积压池时记 75,786 星、85 分；31 天后星标仍在涨、仓库仍有推送，热度未衰减，按原分成稿。README 把它定位成「连接一次、到处消费」的数据底座，列出 Python、Workspace、Excel、MCP 与 REST 五种出口。</p>
+<p>9 月 30 日同一天列出三条 release：元包 changelog、桌面端稳定版，以及供自动更新器读取的浮动标签 <code>ODP</code>。其中 openbb-v5.0.0 的说明长达 124,508 字符，逐条交代了这次切割。</p>
+<p>README 第一段写的是整合「专有、授权与公共数据源」，但 V5 说明开门见山：许可从 AGPL-3.0-only 换成 Apache-2.0，同时有 16 个 provider 包从 v5 消失。<span class="hl">放宽的是代码分发，收紧的是仓库自带数据源。</span></p>
+<div class="info-box">
+数据核对：
+<ul>
+<li>仓库身份：openbq-org/OpenBB，77,074★ / 8,104 fork / 468 订阅，建仓 2020-12-20，推送 2026-11-29，未结 149（60 issue + 89 PR）。</li>
+<li>许可：LICENSE 11,476 字节为 Apache-2.0，API 字段 NOASSERTION；V5 说明载明 #7677 从 AGPL-3.0-only 切换。</li>
+<li>版本：元包 openbb 5.0.0；V5 说明 124,508 字符；浮动标签 ODP 指向桌面端 v2.0.0。</li>
+<li>数据层：完整树 4,653 项 / 4,154 blob / 186,247,586 字节；17 个 provider 目录，provider.json 17 条，5 个凭据字段。</li>
+<li>边界：12 个 router 在 routers extra；MCP server_auth 默认 None，install_skill 可写盘。</li>
+</ul>
+核对时间 2026-12-28。
+</div>
+</div>
+
+<div class="section-marker" data-section="02">
+<h2>02 核心机制：core 不带数据，装什么扩展决定能查什么</h2>
+<p><strong>openbb-core 既不带数据也不带命令，装进环境的扩展才决定你能查到什么。</strong></p>
+<p>openbb_platform/README.md 写明，core 只是运行时，通过 entry points 发现扩展并拼出生成的 <code>openbb</code> 包；13 个 router 提供命令命名空间，17 个 provider 对接数据源，另有 charting、CLI、REST 与 MCP 四类外壳。</p>
+<p>README 开头的两行示例是 <code>pip install openbb</code> 和 <code>obb.equity.price.historical("AAPL")</code>。按 5.0.0 元包的依赖表，基础依赖只带入 news 一个 router，其余 12 个全在可选组里。</p>
+<ul>
+<li>基础依赖中的 router：仅 openbb-news，另含 core、CLI、platform-api、mcp-server、charting 与 17 个 provider。</li>
+<li>routers 可选组前六项：commodity、crypto、currency、derivatives、econometrics、economy。</li>
+<li>routers 可选组后六项：equity、etf、fixedincome、index、quantitative、technical。</li>
+<li>工具分类：MCP 文档写明分类取决于已安装的扩展，装了哪些 provider，agent 就能搜到哪些工具。</li>
+</ul>
+<p>也就是说，照 README 只装基础包，<code>obb.equity</code> 并不会出现；要么装 <code>openbb[routers]</code>，要么单独装对应的 router 与 provider。文档把「一次安装」写在开头，把分层留在依赖表里。</p>
+</div>
+
+<div class="section-marker" data-section="03">
+<h2>03 关键细节与数据：留下的 17 个，退场的 16 个</h2>
+<p><strong>留下的 17 个 provider 全是公共机构与交易所数据；V5 移走的 16 个，多数是商业行情或付费接口。</strong></p>
+<table>
+<thead><tr><th>声明凭据的包</th><th>键名</th><th>实际条件</th></tr></thead>
+<tbody>
+<tr><td>openbb-bls</td><td>bls_api_key</td><td>免费注册，调用 BLS API 需要</td></tr>
+<tr><td>openbb-fred</td><td>fred_api_key</td><td>免费注册，调用 FRED API 需要</td></tr>
+<tr><td>openbb-us-eia</td><td>eia_api_key</td><td>调用 EIA API 的函数需要</td></tr>
+<tr><td>openbb-cftc</td><td>cftc_app_token</td><td>非必需，仅用于免 IP 限流</td></tr>
+<tr><td>openbb-government-us</td><td>congress_gov_api_key</td><td>仅查 2003 年前旧国会时需要</td></tr>
+</tbody>
+</table>
+<p>provider.json 与平台 README 都是 17 条、5 个凭据字段，但不是 5 个都必须办 key：前三个对应实际 API 调用，后两个是条件项。其余 12 个 provider 的凭据列全是 None，来源集中在美联储、SEC、IMF、OECD、Cboe、Nasdaq 等公共机构。</p>
+<table>
+<thead><tr><th>V5 移除的 provider</th><th>最后 develop 版本</th><th>功能去向</th></tr></thead>
+<tbody>
+<tr><td>openbb-alpha-vantage / openbb-benzinga / openbb-biztoc</td><td>1.6.1 / 1.6.1 / 1.6.1</td><td>none</td></tr>
+<tr><td>openbb-econdb / openbb-finviz / openbb-fmp</td><td>1.5.1 / 1.5.1 / 1.6.1</td><td>none</td></tr>
+<tr><td>openbb-intrinio / openbb-multpl / openbb-seeking-alpha</td><td>1.6.1 / 1.3.1 / 1.6.1</td><td>none</td></tr>
+<tr><td>openbb-stockgrid / openbb-tiingo / openbb-tradier</td><td>1.6.1 / 1.6.1 / 1.5.1</td><td>none</td></tr>
+<tr><td>openbb-tradingeconomics / openbb-wsj / openbb-yfinance</td><td>1.6.1 / 1.6.1 / 1.6.3</td><td>none</td></tr>
+<tr><td>openbb-congress-gov</td><td>1.2.3</td><td>并入 openbb-government-us</td></tr>
+</tbody>
+</table>
+<p>发布说明列名 18 个在 v5 缺席的目录：上述 16 个 provider，加上并入 SEC 路由的 openbb-regulators，以及只放集成测试的 extensions/famafrench 树；唯一新增的是 openbb-jodi 2.0.0。</p>
+<table>
+<thead><tr><th>目录</th><th>文件数</th><th>字节</th><th>占比 / 备注</th></tr></thead>
+<tbody>
+<tr><td>完整 develop 树</td><td>4,154 blob</td><td>186,247,586</td><td>177.6 MiB</td></tr>
+<tr><td>openbb_platform/providers</td><td>2,729</td><td>90,166,077</td><td>48.4%</td></tr>
+<tr><td>其中 tests / integration</td><td>1,173</td><td>57,269,579</td><td>占 providers 63.5%</td></tr>
+<tr><td>17 份 provider uv.lock</td><td>17</td><td>12,914,939</td><td>每包一份独立锁文件</td></tr>
+<tr><td>images/</td><td>28</td><td>40,891,956</td><td>单张 gif 34,618 KB</td></tr>
+</tbody>
+</table>
+<p>仓库接口的 size 字段是 2,440,424 KB，远大于当前树的 186 MB，差额在历史提交里的旧 provider 与依赖。测试与锁文件就吃掉 provider 目录的近八成，真正的接口代码并不臃肿。</p>
+</div>
+
+<div class="section-marker" data-section="04">
+<h2>04 怎么用：把认证与写盘权限一并算进去</h2>
+<p><strong>本地回环是默认闸门，但 MCP 的写盘工具还得自己加认证或设只读目录。</strong></p>
+<p>凭据按包与字段名组合命名，写进 <code>~/.openbb_platform/user_settings.json</code> 或环境变量，后者优先，<code>~/.openbb_platform/.env</code> 会自动加载。</p>
+<p>REST 用 <code>openbb-api</code> 起在 127.0.0.1:6900，MCP 用 <code>openbb-mcp</code> 起在 127.0.0.1:8001；两个入口默认都只监听本机。</p>
+<table>
+<thead><tr><th>MCPSettings 项</th><th>默认值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>server_auth</td><td>None</td><td>不校验 incoming Bearer 凭据</td></tr>
+<tr><td>default_tool_categories</td><td>["all"]</td><td>发现关闭时开放全部分类</td></tr>
+<tr><td>enable_tool_discovery</td><td>False</td><td>默认直接列出完整工具目录</td></tr>
+<tr><td>enable_cli_tools</td><td>True</td><td>装了 CLI 就注册 4 个调度工具</td></tr>
+<tr><td>transport / uvicorn_config</td><td>streamable-http / 127.0.0.1:8001</td><td>默认只监听本机</td></tr>
+</tbody>
+</table>
+<p>MCP 服务还带 5 个内置技能，以 <code>skill://</code> 资源暴露，并给了 <code>install_skill</code> 根工具，可把 SKILL.md 与附带文件写到服务器磁盘。文档自己提醒：面对不可信客户端，要把技能目录设成只读或启用 <code>server_auth</code>。</p>
+<ul>
+<li>文档残留一：MCP README 的安装示例仍写 <code>pip install openbb-equity openbb-yfinance</code>。</li>
+<li>文档残留二：<code>run_pipeline</code> 示例仍写 <code>"provider": "yfinance"</code>，该包已在 V5 移除。</li>
+<li>文档残留三：V5 说明自认发布时留有 11 条已移除包的 provider.json、164 个 router APIEx 示例与 395 组集成测试参数；当前 develop 的 provider.json 已清到 17 条。</li>
+</ul>
+</div>
+
+<div class="section-marker" data-section="05">
+<h2>05 冷思考：Apache-2.0 给的是分发自由，不是行情</h2>
+<p><strong>许可放宽帮到了集成与再分发，却没把个股行情源带回开源仓库。</strong></p>
+<table>
+<thead><tr><th>你的场景</th><th>判断</th></tr></thead>
+<tbody>
+<tr><td>接公共宏观、监管、交易所数据进 Python / MCP</td><td>17 个 provider 可逐项核对，适合当底座</td></tr>
+<tr><td>指望装一个 openbb 就有美股个股行情</td><td>不成立，yfinance、fmp 等已在 V5 移除</td></tr>
+<tr><td>照 README 一行命令直接调 obb.equity</td><td>需补装 routers 可选组或 equity 扩展</td></tr>
+<tr><td>把 MCP 服务开放给不可信调用方</td><td>先开 server_auth 并锁死技能目录写权限</td></tr>
+</tbody>
+</table>
+<p>AGPL-3.0-only 改 Apache-2.0（#7677）确实降低了企业嵌入门槛；但 LICENSE 带 3 行版权与范围声明，API 的 license 字段仍是 NOASSERTION。</p>
+<p>社区底子还在：6,917 次提交、284 个贡献账号，首位 jmaslek 1,035 次占 15.0%；149 个未结里 PR 有 89 个。README 与 SECURITY.md 的仓库链接仍指旧组织 OpenBB-finance，最新 release 停在 9 月 30 日而代码推到 11 月 29 日。</p>
+<p>所以更准确的用法是：把它当<span class="hl">公共数据的统一接入与分发外壳</span>，自己补装路由器、办齐 key、管好 MCP 认证；个股行情与企业界面要去仓库外找 provider 和 pro.openbb.co。7.7 万星里有旧时代上百个数据源的名声，选型时按 V5 留下的 17 个算。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把公共与授权金融数据源接进 Python、REST 与 MCP 的开源底座。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/openbq-org/OpenBB" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/openbq-org/OpenBB" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 77,074 星，Python 金融数据与 MCP 平台</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=%E9%87%8F%E5%8C%96">#量化</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E6%95%B0%E6%8D%AE%E5%B9%B3%E5%8F%B0">#数据平台</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / releases / tags / contributors / commits / search 接口，及 README、SECURITY.md、LICENSE、openbb_platform/README.md、openbb_platform/pyproject.toml、providers/README.md、assets/extensions/provider.json、mcp_server/README.md、platform_api/README.md、openbb-v5.0.0 发布说明原文；核对时间 2026-12-28。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

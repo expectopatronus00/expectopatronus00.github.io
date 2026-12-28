@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7894星OpenGame：复刻易，上架难 · EXPECTOPATRONUS</title>
+    <meta name="description" content="OpenGame 把 25 款模板、12 个 MCP 工具与五步 QA 串成游戏流水线，仓库里实有 475 个游戏目录、317 个未结（306 个 PR）、0 个 Release；私有 SDK 安装与模板商用授权仍卡在开放 issue 里。" />
+    <meta name="keywords" content="Agent, MCP, 游戏开发, 开源" />
+    <meta property="og:title" content="7894星OpenGame：复刻易，上架难" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="OpenGame 把 25 款模板、12 个 MCP 工具与五步 QA 串成游戏流水线，仓库里实有 475 个游戏目录、317 个未结（306 个 PR）、0 个 Release；私有 SDK 安装与模板商用授权仍卡在开放 issue 里。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-nexu-io-opengame/gh-nexu-io-opengame.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-nexu-io-opengame/gh-nexu-io-opengame.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-nexu-io-opengame/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"7894星OpenGame：复刻易，上架难","description":"OpenGame 把 25 款模板、12 个 MCP 工具与五步 QA 串成游戏流水线，仓库里实有 475 个游戏目录、317 个未结（306 个 PR）、0 个 Release；私有 SDK 安装与模板商用授权仍卡在开放 issue 里。","image":"https://expectopatronus00.github.io/post/gh-nexu-io-opengame/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-nexu-io-opengame/gh-nexu-io-opengame.html"},"datePublished":"2026-12-28","dateModified":"2026-12-28"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · GAME AGENT</div>
+      <h1>7894星OpenGame：复刻易，上架难</h1>
+      <p>12 月 28 日复核，nexu-io/opengame 有 7,894 星、1,171 fork、317 个未结项，主分支当天仍在推送。README 把目标写成第一款 10 万美金游戏，但本地安装、模板商用和平台审核都留着没关上的口子。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-28</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="7894星OpenGame：复刻易，上架难 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker">
+<h2>01 这件事：7,894 星，把游戏工作室接进 agent</h2>
+<p><strong>OpenGame 把「做游戏、验游戏、发游戏」打包给本地编码 agent，但真正卡人的是安装、授权和发版三关。</strong>12 月 28 日复核，nexu-io/opengame 有 7,894 星、1,171 fork、33 订阅，主语言 TypeScript，许可 Apache-2.0，当天仍有推送。</p>
+<p>它 11 月 27 日进积压池时只有 1,771 星，一个月不到翻了四倍多，热度没有衰减。仓库建库于 11 月 25 日，体积约 1,925,378 KB，完整 git 树 29,132 项、24,631 个 blob。</p>
+<p>README 的口号是「首个 Super Game Agent，做出你的第一款 10 万美金游戏」。中文版与英文版在核心数字上对齐，都把 25 款内置模板、22 个本地 agent、9 个平台写成卖点。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>7,894 / 1,171</td><td>订阅 / 未结</td><td>33 / 317</td></tr>
+<tr><td>建库 / 推送</td><td>2026-11-25 / 12-28</td><td>许可 / 语言</td><td>Apache-2.0 / TypeScript</td></tr>
+<tr><td>未结拆分</td><td>11 issue + 306 PR</td><td>本仓 Release</td><td>0 个</td></tr>
+<tr><td>git 树</td><td>29,132 项 / 24,631 blob</td><td>package.json</td><td>0.0.1、private true</td></tr>
+</tbody>
+</table>
+<p>317 个未结里只有 11 个 issue，其余 306 个都是待合并 PR。这不是 317 个 bug，却也不是「零阻力」——它说明代码流入很快，出口另算。</p>
+</div>
+
+<div class="section-marker">
+<h2>02 核心机制：把验证和发布串成一条流水线</h2>
+<p><strong>它的核心不是让模型凭空写代码，而是用可复刻模板加确定性验证，把游戏工程变成工具调用。</strong>每款模板都带 HTML5 或 Three.js 源码、封面、操控说明与设计文档。</p>
+<p>README 把这套做法叫 Game-as-Code：把已验证的工程实现与题材、画风、内容拆开，让模型只改后者。模板目录里能看到 design/plan.md、style.md、assets.csv 与 verification.md 四类文件。</p>
+<ul>
+<li><strong>入口</strong>：云端 Game Studio，或接进 22 个本地编码 agent，用本地 stdio MCP 驱动。</li>
+<li><strong>工具面</strong>：README 列 12 个 openmotion_game_* 工具，涵盖建草稿、读写文件、验证、模拟、试玩、封面与预告片。</li>
+<li><strong>默认内核</strong>：源码检出默认启用 15 工具的 OpenDesign Kernel v2（opendesign_*），旧客户端需切到 legacy。</li>
+<li><strong>多模态</strong>：模型网关走 BYOK，美术、音乐、配音、过场各有推荐模型，也都给了零 Key 的兜底方案。</li>
+</ul>
+<p>验证环节是它最像工程工具的地方，五步被明确写成 agent 必须走完的门：</p>
+<ol>
+<li>validate 检查入口、CDN 策略与确定性导出，跑 50-tick 冒烟（每 tick 低于 5 毫秒）。</li>
+<li>simulate 用无浏览器模拟跑 reference、weak、idle 三档，要求高手能赢、弱档吃力、挂机能输。</li>
+<li>playtest 用无头 Chrome 驱动 1 至 4 个客户端，验控制响应与 390×844 竖屏布局。</li>
+<li>capture_cover 直接从画布截 1280×720 或 720×1280 封面，trailer 录三段 5 秒片段合成约 19 秒 MP4。</li>
+</ol>
+<p>发布侧写成 9 个游戏平台加 9 个广告网络。TapTap 交给官方 @taptap/cli，超过 64 MiB 会先提示压缩；协议、资质与最终提审仍留给用户。</p>
+</div>
+
+<div class="section-marker">
+<h2>03 关键细节：25 款、475 个目录与 13 条下载项</h2>
+<p><strong>「25 款可玩模板」是精选口径，仓库里实际躺着 475 个游戏目录，两者不是同一个分母。</strong>把 tree 与下载清单一起看，才能明白它怎么把 1.9 GB 的仓库装进一次浅克隆。</p>
+<table>
+<thead><tr><th>口径</th><th>位置</th><th>核对数</th></tr></thead>
+<tbody>
+<tr><td>内置可玩模板</td><td>中英 README 与模板表</td><td>25 款</td></tr>
+<tr><td>游戏目录</td><td>templates/games/</td><td>475 个，含 475 份 game.json</td></tr>
+<tr><td>带入口页目录</td><td>上述目录中的 index.html</td><td>462 个</td></tr>
+<tr><td>按需下载清单</td><td>templates/game-downloads.json</td><td>13 条 sha256 记录</td></tr>
+<tr><td>媒体与许可文件</td><td>完整 git tree</td><td>5,090 个图片/视频、73 份模板许可</td></tr>
+</tbody>
+</table>
+<p>安装文档解释了分层：浅克隆只带目录元数据、封面、Tidebreaker 和精选模板；其余目录按 SHA-256 从不可变 R2 包按需下载，首次试玩或复刻时才拉素材。</p>
+<p>13 条下载项里，9 条是带 r.open-design.ai 链接的 html 小包，4 条是大包，最大的 school-tycoon-3d 有 76,813,701 字节。</p>
+<p>仓库还放了 443 份 provenance 文件，用于记录素材来源与许可。这与 README 自述的「25 款」并不冲突，但把 475 当成「475 款开箱即玩」就会误判体积。</p>
+<p>工具命名也有两套：README 主表写 12 个 openmotion_game_*，紧接着的说明却说源码默认统一 15 工具 Kernel v2，旧名只是服务端继续兼容。</p>
+</div>
+
+<div class="section-marker">
+<h2>04 怎么用：本地安装与商业重制得分开走</h2>
+<p><strong>个人试玩走云端最快；一旦要商用上架，就不能沿用内置模板副本，必须从零另开工程。</strong>这两条路在仓库文档里分得很清楚，混着走最容易踩审核。</p>
+<p>README 给出本地源码的四步：跳过 LFS smudge 浅克隆、本地安装 LFS、安装依赖、构建并启动 Studio。安装技能则通过 Skills CLI 从 skills 分支拉取 opengame 主技能。</p>
+<table>
+<thead><tr><th>环境</th><th>文档口径</th><th>要点</th></tr></thead>
+<tbody>
+<tr><td>云端 Studio</td><td>README 推荐</td><td>免 Node.js、Playwright 与 API Key</td></tr>
+<tr><td>本地引擎</td><td>package.json</td><td>Node.js ≥ 22.18.0</td></tr>
+<tr><td>CI 固定版本</td><td>.node-version 与安装文档</td><td>26.11.1</td></tr>
+<tr><td>依赖安装</td><td>docs/opengame-setup.md</td><td>公开检出写 <code>npm ci --include=optional</code></td></tr>
+</tbody>
+</table>
+<p>商业路径写在 skills/openmotion-game/references/game-original-remake.md 里，叫「原创商业重制」。手册明确禁止把内置模板副本原样交付或原地改，要用 openmotion_game_create 另起零继承工程。</p>
+<ul>
+<li><strong>红线</strong>：不复制任何脚本、压缩产物、关卡表、图集、字体或 SDK 包装；不提供法律意见与商用合规担保。</li>
+<li><strong>分诊</strong>：合规审计按绿、黄、红三档处理，红色（编译引擎残留、模板重合度高、未授权字体）须先警告再另开工程。</li>
+<li><strong>去换皮</strong>：题材、配色、HUD 与至少一个原创机制四轴都要拉开，竖屏 HUD 预留右上 104×48 胶囊区。</li>
+<li><strong>平台边界</strong>：微信小游戏只做到沙箱校验，真机、备案与人工审核仍在外部；抖音小游戏适配尚未纳入该基础流程。</li>
+</ul>
+</div>
+
+<div class="section-marker">
+<h2>05 冷思考：三道没关上的闸</h2>
+<p><strong>README 写的是「一键上架」，仓库里的开放 issue 与合规手册却把三道闸摆到台面上。</strong>它们分别落在公开安装、模板商用授权与发版节奏上。</p>
+<p>第一道是私有依赖。issue #1170 在 12 月 17 日报告：照 README 跑 <code>npm ci</code>，拉取 <code>@powerformer-internal/shelf-sdk</code> 时被 npm.powerformer.net 返回 403；锁文件里两个内部包没有 resolved 地址、标记为 UNLICENSED。</p>
+<p>维护者随后合并 PR #1204，把两个 SDK 移进 <code>optionalDependencies</code>，当前 package.json 确实能看到 pilot-sdk 0.8.3 与 shelf-sdk 0.1.0 在该字段下。但 issue 至今仍 open，等报告者复验。</p>
+<p>更关键的是，docs/opengame-setup.md 的公开检出命令仍写着<span class="hl">带 --include=optional 的 npm ci</span>：把「可选」重新纳入必装，等于把私有源又请了回来。</p>
+<p>第二道是模板商用授权。issue #1022 里，一位开发者用 ball-match 模板改的微信小游戏被拒审，理由为疑似与《开心球球消消》代码包侵权；微信未公开相似文件与比例。</p>
+<p>回复很克制：维护者明说<span class="hl">不能负责地推断所有下载资产都受 Apache-2.0 覆盖</span>，已转交维护者做书面澄清。该 issue 到 12 月 28 日仍 open，而且它引用的模板 SHA 在当前的 13 条下载清单里已查不到。</p>
+<p>这与商业重制手册的自述完全对得上：内置模板可能带编译过的第三方引擎导出与共享起手代码，会触发商店的换皮拒审；工具只给技术自检，不替你担版权。</p>
+<table>
+<thead><tr><th>质疑点</th><th>仓库里的证据</th><th>对使用者的含义</th></tr></thead>
+<tbody>
+<tr><td>公开安装</td><td>#1170 仍 open；安装文档含 --include=optional</td><td>本地源码安装可能仍需私有 registry</td></tr>
+<tr><td>模板商用</td><td>#1022 仍 open；维护者不担保下载资产许可</td><td>上架前须自证素材与代码来源</td></tr>
+<tr><td>发版节奏</td><td>0 Release、package.json 0.0.1、306/317 是 PR</td><td>日更合入不等于稳定发行版</td></tr>
+</tbody>
+</table>
+<p>第三道是发版口径。本仓 0 个 Release，package.json 写 0.0.1 且 private true，CHANGELOG 说正式发布记录归在 nexu-io/openmotion，贡献者已超过 53 人。</p>
+<p>所以判断很具体：<span class="hl">云端试玩和普通二创可以直接上手</span>，475 个目录和五步 QA 是真资产；但要拿模板去换第一笔收入，就把「一键上架」当入口，别当成授权与合规的终点。</p>
+<div class="info-box">
+<p><strong>数据核对：</strong>以下字段于 2026-12-28 经 GitHub API、完整 git tree 与仓库原文逐项核对。</p>
+<ul>
+<li>仓库身份：nexu-io/opengame，7,894 星 / 1,171 fork / 33 订阅，Apache-2.0，TypeScript，建库 11-25、推送 12-28。</li>
+<li>未结与发版：317 = 11 issue + 306 PR；本仓 0 Release；package.json 0.0.1、private true；贡献者至少 53 人。</li>
+<li>目录：tree 29,132 项 / 24,631 blob；templates/games/ 475 目录、475 game.json、462 index.html；下载清单 13 条。</li>
+<li>边界：#1170 私有 SDK 403 未关闭；#1022 模板商用授权澄清未关闭；商业重制手册声明不提供法律担保。</li>
+</ul>
+<p>核对时间：2026-12-28。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>把模板复刻、确定性验证与多平台发布接进编码 agent 的开源游戏工作室。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/nexu-io/opengame" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/nexu-io/opengame" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 7,894 星，Apache-2.0，TypeScript 游戏 agent 工作台</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91">#游戏开发</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / contents / releases / releases/latest / git/trees / search/issues / issue #1170、#1022 及评论接口，与 README.md、README.zh-CN.md、package.json、CHANGELOG.md、.npmrc、.node-version、.mcp.json、templates/game-downloads.json、CONTRIBUTING.md、docs/opengame-setup.md、mcp-tools.ts、skills/openmotion-game/SKILL.md、skills/openmotion-game/references/game-original-remake.md 原文；核对时间 2026-12-28。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

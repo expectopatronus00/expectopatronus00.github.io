@@ -3,6 +3,33 @@
 // url 字段使用相对 home/ 目录的路径（../post/xxx/xxx.html），首页渲染时需去掉 ../ 前缀
 window.articles = [
           {
+            id: 'gh-callstack-agent-device',
+            title: '5,911星 agent-device：开源设备层，云机位另算',
+            url: '../post/gh-callstack-agent-device/gh-callstack-agent-device.html',
+            summary: 'Callstack 的 agent-device 有 5,911 星、188 个正式版，MIT 许可。CLI、MCP 与 Node.js API 共用设备层，凭据闸门写得硬，但公开安装指引指向内部测试通道，云机位按分钟计费。',
+            category: 'AI 编程',
+            date: '2026-12-28',
+            tags: ["Agent","MCP","移动端","开源"],
+          },
+          {
+            id: 'gh-nexu-io-opengame',
+            title: '7894星OpenGame：复刻易，上架难',
+            url: '../post/gh-nexu-io-opengame/gh-nexu-io-opengame.html',
+            summary: 'OpenGame 把 25 款模板、12 个 MCP 工具与五步 QA 串成游戏流水线，仓库里实有 475 个游戏目录、317 个未结（306 个 PR）、0 个 Release；私有 SDK 安装与模板商用授权仍卡在开放 issue 里。',
+            category: 'AI 编程',
+            date: '2026-12-28',
+            tags: ["Agent","MCP","游戏开发","开源"],
+          },
+          {
+            id: 'gh-openbq-org-openbb',
+            title: '7.7万星 OpenBB：许可放宽了，16个数据源退场了',
+            url: '../post/gh-openbq-org-openbb/gh-openbq-org-openbb.html',
+            summary: 'OpenBB V5 把许可从 AGPL-3.0-only 换成 Apache-2.0，同时移除 16 个 provider 包。仓库只剩 17 个公共数据源，12 个路由器还在可选依赖里。',
+            category: 'AI 编程',
+            date: '2026-12-28',
+            tags: ["开源","量化","MCP","数据平台"],
+          },
+          {
             id: 'gh-hkuds-nanobot',
             title: '5.1万星 nanobot：轻量的是网关，不是默认闸门',
             url: '../post/gh-hkuds-nanobot/gh-hkuds-nanobot.html',

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5,911星 agent-device：开源设备层，云机位另算 · EXPECTOPATRONUS</title>
+    <meta name="description" content="Callstack 的 agent-device 有 5,911 星、188 个正式版，MIT 许可。CLI、MCP 与 Node.js API 共用设备层，凭据闸门写得硬，但公开安装指引指向内部测试通道，云机位按分钟计费。" />
+    <meta name="keywords" content="Agent, MCP, 移动端, 开源" />
+    <meta property="og:title" content="5,911星 agent-device：开源设备层，云机位另算" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="Callstack 的 agent-device 有 5,911 星、188 个正式版，MIT 许可。CLI、MCP 与 Node.js API 共用设备层，凭据闸门写得硬，但公开安装指引指向内部测试通道，云机位按分钟计费。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-callstack-agent-device/gh-callstack-agent-device.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-callstack-agent-device/gh-callstack-agent-device.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-callstack-agent-device/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"5,911星 agent-device：开源设备层，云机位另算","description":"Callstack 的 agent-device 有 5,911 星、188 个正式版，MIT 许可。CLI、MCP 与 Node.js API 共用设备层，凭据闸门写得硬，但公开安装指引指向内部测试通道，云机位按分钟计费。","image":"https://expectopatronus00.github.io/post/gh-callstack-agent-device/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-callstack-agent-device/gh-callstack-agent-device.html"},"datePublished":"2026-12-28","dateModified":"2026-12-28"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · DEVICE LAYER</div>
+      <h1>5,911星 agent-device：开源设备层，云机位另算</h1>
+      <p>12 月 28 日复核，callstack/agent-device 有 5,911 星、493 fork、4,117 提交与 188 个正式版。它让 coding agent 读无障碍快照操作真机，但第一条安装命令指向内部测试通道。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-28</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="5,911星 agent-device：开源设备层，云机位另算 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker">
+<h2>01 这件事：5,911 星的设备层，开源的是编排</h2>
+<p><strong>5,911 星的 agent-device 把「设备层」做成了 coding agent 的公共底座，开源的是编排层，云机位是另一盘生意。</strong></p>
+<p>12 月 28 日复核，Callstack 的 callstack/agent-device 有 5,911 星、493 fork、10 订阅、154 未结（134 issue + 20 PR）。MIT 许可，主语言 TypeScript，当日仍有推送。</p>
+<p>它建于 2026 年 1 月 30 日，11 月 27 日入池时是 5,528 星，一个月涨了 383 星。超过 7 天复核线，但热度没有衰减，按原分写。</p>
+<p>仓库描述把定位说得很直白：给 AI coding agent 用的开源设备层，通过 CLI、内置 MCP server 与类型化 Node.js API，控制手机、Web、TV、穿戴与桌面应用。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>5,911 / 493</td><td>订阅 / 未结</td><td>10 / 154</td></tr>
+<tr><td>未结拆分</td><td>134 issue + 20 PR</td><td>许可 / 语言</td><td>MIT / TypeScript</td></tr>
+<tr><td>建库 / 推送</td><td>2026-01-30 / 2026-12-28</td><td>提交 / 发布</td><td>4,117 / 188</td></tr>
+</tbody>
+</table>
+<p>README 列举的目标从 iOS、Android、HarmonyOS 一直到 tvOS、Android TV、Fire TV、Vega OS、Web、macOS 与 Linux，覆盖面远大于「手机自动化」四个字。</p>
+<p>它列出 Claude Code、Codex、Cursor、Windsurf、Cline、Goose 等宿主，并称 Expensify、Shopify 的团队在用；e2e 与 T3 Code 也把它的移动自动化能力接进自家产品。</p>
+</div>
+
+<div class="section-marker">
+<h2>02 核心机制：三个入口共用一套会话与设备锁</h2>
+<p><strong>三个入口共用同一条会话与设备所有权模型，agent 读的是无障碍树快照，不是一堆截图。</strong></p>
+<p>一次 open 建立会话，直接返回带 @refs 的交互快照；后续 press、fill、scroll 都带 --settle，输出只给变化 diff 与当前 refs，省掉反复读整屏的 token。</p>
+<p>refs 只在最近一次输出有效。README 明说快照来自应用无障碍树，标签、角色与 test ID 写清楚，agent 才跑得稳；无障碍数据稀疏时改用截图与坐标。</p>
+<table>
+<thead><tr><th>入口</th><th>形态</th><th>共享的运行时</th></tr></thead>
+<tbody>
+<tr><td>CLI</td><td>命令行</td><td>会话、设备锁、证据、回放</td></tr>
+<tr><td>MCP</td><td>标准输入输出服务</td><td>与命令行共用路径</td></tr>
+<tr><td>Node.js API</td><td>类型化客户端</td><td>给自建 agent 用</td></tr>
+</tbody>
+</table>
+<p>会话按调用方的 git worktree 隔离，宿主本地的设备声明拦住并行 agent 抢同一台模拟器。device status 查占用，device release --stale 回收进程已退出的旧声明。</p>
+<p>后端按平台分开：iOS 模拟器用本地无障碍桥接，交互交给 XCTest；安卓用 ADB 加快照助手，物理设备与 tvOS 也走 XCTest。</p>
+<p>鸿蒙走 HDC 与 ArkUI 的测试命令，Vega 用 Vega 命令行与虚拟设备，macOS 用本地助手，Linux 走无障碍接口；具体支持度看能力矩阵。</p>
+<table>
+<thead><tr><th>目标</th><th>后端</th><th>README 标注的边界</th></tr></thead>
+<tbody>
+<tr><td>iOS / tvOS</td><td>无障碍桥接 + XCTest</td><td>物理设备与交互均走 XCTest</td></tr>
+<tr><td>安卓 / TV / Fire OS</td><td>ADB + 快照助手</td><td>按平台决定证据类型</td></tr>
+<tr><td>鸿蒙</td><td>HDC + ArkUI 测试</td><td>仅覆盖部分命令</td></tr>
+<tr><td>Vega OS TV</td><td>Vega 命令行 / VDA</td><td>仅覆盖部分命令</td></tr>
+<tr><td>macOS / Linux</td><td>本地助手 / AT-SPI</td><td>含 Electron 等应用</td></tr>
+<tr><td>Web</td><td>调用 agent-browser</td><td>基础支持，共用会话</td></tr>
+</tbody>
+</table>
+<p>支持深度并不齐。README 点名鸿蒙与 Vega OS 只覆盖部分命令，要用能力查询逐个确认；检查、操作、验证的流程借自 agent-browser。</p>
+</div>
+
+<div class="section-marker">
+<h2>03 关键细节与数据：188 版，贡献集中在一人</h2>
+<p><strong>188 个正式版、852 个资产和 43 份 ADR，说明这不是周末项目；但提交高度集中在作者一人手里。</strong></p>
+<p>GitHub releases 两页共 188 条，全部正式版、0 预发布、0 草稿，累计 852 个资产。首个 v0.1.8 发于 2 月 5 日，最新 v0.22.20 发于 12 月 28 日，当天就发了三版。</p>
+<p>npm 累计 318 个版本、3 个标签：latest 为 0.22.20，nightly 为当日 0.22.18-nightly；仓库清单里的 0.22.21-dev 是开发态编号，不对应已发布版本。</p>
+<p>提交总数取 commits 接口末页号为 4,117。贡献者首页 100 人合计 4,051 次提交，thymikee 一人 3,438 次，占这 100 人合计的 84.8%。</p>
+<table>
+<thead><tr><th>仓库目录</th><th>文件</th><th>MiB</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td>packages</td><td>4,610</td><td>34.66</td><td>54.9%</td></tr>
+<tr><td>website</td><td>126</td><td>9.84</td><td>15.6%</td></tr>
+<tr><td>src</td><td>680</td><td>5.32</td><td>8.4%</td></tr>
+<tr><td>scripts</td><td>630</td><td>3.74</td><td>5.9%</td></tr>
+<tr><td>apple</td><td>275</td><td>3.35</td><td>5.3%</td></tr>
+<tr><td>test</td><td>393</td><td>2.67</td><td>4.2%</td></tr>
+<tr><td>docs</td><td>145</td><td>1.32</td><td>2.1%</td></tr>
+</tbody>
+</table>
+<p>git tree 未截断，7,150 个文件合计 66,217,073 字节（63.13 MiB）。网站目录里两个演示视频合计 8,834,709 字节，占全仓 13.3%；仓库接口的 size 字段属另一套算法，未混用。</p>
+<div class="info-box">
+<p><strong>数据核对：</strong>官方接口与仓库原文，2026-12-28 核对。</p>
+<ul>
+<li>身份：api.github.com 仓库接口，5,911 星 / 493 fork / 10 订阅 / 154 未结（134 issue + 20 PR）/ MIT / TypeScript。</li>
+<li>节奏：4,117 提交（commits Link 末页）；188 release / 852 资产；npm 318 版本 / 3 dist-tag。</li>
+<li>体量：git tree truncated=false，7,733 节点 / 7,150 blob / 66,217,073 字节；53 份 package.json、43 份编号 ADR、4 份 SKILL.md。</li>
+<li>原文：README、CONTRIBUTING、SECURITY、AGENTS、server.json、docs/agents/security.md、docs/adr/0041。</li>
+</ul>
+</div>
+<p>Node 门槛也不止一个数字。README 给使用者的底线是 22.12，Web 自动化要 24；CONTRIBUTING 给贡献者列的是 22.18+/24.11+/26+，网站另要 22.23.4+，而 npm 最新包 engines 仍是 >=22.12。</p>
+</div>
+
+<div class="section-marker">
+<h2>04 怎么用：本地免费，第一条命令却指向内部通道</h2>
+<p><strong>本地上手不需要账号，真正的分岔口在「装哪个通道」和「要不要连 DeviceRouter 付费云机位」。</strong></p>
+<table>
+<thead><tr><th>步骤</th><th>命令</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td>安装与自检</td><td>npm install -g agent-device@nightly-0.22 / agent-device doctor</td><td>装 CLI 并检查环境</td></tr>
+<tr><td>打开会话</td><td>agent-device open Contacts --platform ios</td><td>返回首个交互快照与引用</td></tr>
+<tr><td>操作与留证</td><td>press @e2 --settle / fill @e7 "Ada" --settle / screenshot ./contact-form.png</td><td>按 diff 里的新引用继续</td></tr>
+<tr><td>收尾</td><td>agent-device close</td><td>结束会话并按需停模拟器</td></tr>
+</tbody>
+</table>
+<p>README 要求先把 CLI 交给 agent 之前，自己先跑一遍自检；引用只在最近一次输出里有效，后续操作要跟着返回的变化继续。</p>
+<p>但这行安装命令值得停一下。npm 的 nightly-0.22 dist-tag 指向 12 月 10 日的 0.22.0-nightly-0-22.20261210.423，同一份 README 的云设备段却装 @latest（0.22.20，12 月 28 日）。</p>
+<p>CONTRIBUTING 的「Activate the 0.22 nightly channel」写得更明白：这个通道用于内部测试，应把它留在发布自动化与贡献者说明里，不要改 CLI 更新器或公开安装指南。</p>
+<table>
+<thead><tr><th>通道</th><th>当前指向</th><th>文档定位</th></tr></thead>
+<tbody>
+<tr><td>nightly-0.22</td><td>0.22.0-nightly（12-10）</td><td>内部测试；却写进快速上手</td></tr>
+<tr><td>nightly</td><td>0.22.18-nightly（12-28）</td><td>每日 01:23 UTC 发</td></tr>
+<tr><td>latest</td><td>0.22.20</td><td>稳定版，12-28</td></tr>
+<tr><td>main 源码</td><td>0.22.21-dev</td><td>下一版开发态编号</td></tr>
+</tbody>
+</table>
+<p>换句话说，公开快速上手把内部测试通道写进了第一条命令。这不等于功能不可用，而是安装指引与发布流程的版本口径互相打架，照抄命令会落后主通道十几天。</p>
+<p>发布链路本身反倒很严：贡献文档写明正式版由工作流走 npm 可信发布，不碰令牌，本地直接发布会被拒绝；稳定版由管理员打标签触发，最多等二十分钟 CI。</p>
+<table>
+<thead><tr><th>技能路由卡</th><th>字节</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>agent-device</td><td>5,724</td><td><span class="hl">主驱动与云机位路由</span></td></tr>
+<tr><td>ios-simulator</td><td>2,335</td><td> iOS 模拟器</td></tr>
+<tr><td>android-emulator</td><td>2,216</td><td>安卓模拟器</td></tr>
+<tr><td>dogfood</td><td>1,847</td><td>探索式测试</td></tr>
+</tbody>
+</table>
+<p>四张卡合计 12,122 字节。dogfood 要求命令行版本不低于 0.14.0，且禁止 agent 自主执行最新版升级。</p>
+<p>Cursor 插件清单指向这四个技能，README 同时标注「Loading the plugin in Cursor and Grok Build is unverified」；本地运行需要先装 CLI，两者并非一体。</p>
+<p>云机位走 DeviceRouter：一个 API key、一份预付费余额，按供应商每分钟牌价计费无加价，设备全是模拟器与仿真器，商业用途仍是付费 Early Access。</p>
+<p>connect cloud 可设 --max-minutes 与 --max-usd 封顶，技能卡要求时长至少 5 分钟；会话必须 disconnect 才结算，不主动断会一直计到时限。</p>
+</div>
+
+<div class="section-marker">
+<h2>05 冷思考：凭据闸门够硬，开源边界要说清</h2>
+<p><strong>凭据传输这道闸门写得比多数同类项目硬，但「开源」与「默认强隔离」仍是两件事。</strong></p>
+<p>ADR 0041 于 11 月 28 日被接受、从 0.22 起强制执行：第一方凭据发往操作员配置的 URL 前，必须是 https 或 loopback 上的 http，否则在任何网络 I/O 前以 INVALID_ARGS 拒绝。</p>
+<p>它只留一个操作员环境变量开关，拉取的配置、票据或远端请求都不能设置。文档的理由很实在：无人值守的 agent 会在人读到警告前就把凭据发出去，所以「警告后继续」被明确否决。这份决策还特意不加通用重定向策略，受检调用从不跟随重定向。</p>
+<p>但 docs/agents/security.md 的边界同样坦白：同 uid、敌对 root、ACL、挂载与不可信文件系统都在范围之外；CLI 客户端信任调用者选择本地目标，守护进程只认自己的状态目录。</p>
+<p>更具体的一条是安卓应用模拟器：安装包会在守护进程宿主机上执行，文档只建议配本地守护进程与可信安装包；而凭据与状态的私有写入还停在提案阶段，批准前不得实施。</p>
+<table>
+<thead><tr><th>层次</th><th>仓库里的实情</th><th>采用前要认下的前提</th></tr></thead>
+<tbody>
+<tr><td>开源层</td><td>MIT，CLI + MCP + Node.js API 与 43 份 ADR</td><td>本地模拟器和真机链路可自托管</td></tr>
+<tr><td>安全层</td><td>ADR 0041 强制 HTTPS 或 loopback</td><td>同 uid 与宿主机文件不在威胁模型内</td></tr>
+<tr><td>商业层</td><td>DeviceRouter 按分钟牌价、预付费</td><td>只有虚拟设备，商业用途仍属 Early Access</td></tr>
+<tr><td>安装层</td><td>Quick Start 钉 nightly-0.22</td><td>与 @latest 及 CONTRIBUTING 口径不一致</td></tr>
+</tbody>
+</table>
+<p>我的判断是：5,911 星反映的是「让编码 agent 在真机上取证」这个需求确实成立，188 版与 43 份 ADR 说明维护纪律在线，凭据闸门也不是纸面文章。</p>
+<p>但把开源读成「所有环节免费、默认强隔离」会误判。先用本地设备跑 doctor，按 ADR 0041 的 TLS 规则配远程，再把 DeviceRouter 当成可选加购，顺序不能反。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>给 coding agent 用的开源设备层，CLI、MCP server 与 Node.js API 共用会话与设备所有权模型。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/callstack/agent-device" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/callstack/agent-device" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 5,911 星，MIT，TypeScript 设备层</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E7%A7%BB%E5%8A%A8%E7%AB%AF">#移动端</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 / git tree / releases / commits / contributors / search/issues 接口，npm registry，及 README.md、CONTRIBUTING.md、SECURITY.md、AGENTS.md、server.json、.cursor-plugin/plugin.json、docs/agents/security.md、docs/adr/0041-credential-transport.md、skills/*/SKILL.md 原文；核对时间 2026-12-28。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
