@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3.4万星 oh-my-codex：编排，放行自握 · EXPECTOPATRONUS</title>
+    <meta name="description" content="OMX 给 Codex CLI 补上 29 个技能、32 份角色提示与 45 个工具，已到 34,004 星、v0.31.7；强会话入口 --madmax 绕过审批与沙箱，24 次自测停在 10 月 12 日。" />
+    <meta name="keywords" content="Agent, Codex, Skill, 开源" />
+    <meta property="og:title" content="3.4万星 oh-my-codex：编排，放行自握" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="OMX 给 Codex CLI 补上 29 个技能、32 份角色提示与 45 个工具，已到 34,004 星、v0.31.7；强会话入口 --madmax 绕过审批与沙箱，24 次自测停在 10 月 12 日。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-yeachan-heo-oh-my-codex/gh-yeachan-heo-oh-my-codex.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-yeachan-heo-oh-my-codex/gh-yeachan-heo-oh-my-codex.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-yeachan-heo-oh-my-codex/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"3.4万星 oh-my-codex：编排，放行自握","description":"OMX 给 Codex CLI 补上 29 个技能、32 份角色提示与 45 个工具，已到 34,004 星、v0.31.7；强会话入口 --madmax 绕过审批与沙箱，24 次自测停在 10 月 12 日。","image":"https://expectopatronus00.github.io/post/gh-yeachan-heo-oh-my-codex/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-yeachan-heo-oh-my-codex/gh-yeachan-heo-oh-my-codex.html"},"datePublished":"2026-12-29","dateModified":"2026-12-29"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · AGENT HARNESS</div>
+      <h1>3.4万星 oh-my-codex：编排，放行自握</h1>
+      <p>12 月 29 日复核，Yeachan-Heo/oh-my-codex 有 34,004 星、2,547 fork、25 个未结项，主分支当天仍在推送。它把 Codex CLI 包成一套完整工作流，却把审批与沙箱开关留给用户自己。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-29</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 6 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="3.4万星 oh-my-codex：编排，放行自握 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker">
+<h2>01 这件事：3.4 万星，给 Codex 补的是工作流层</h2>
+<p><strong>oh-my-codex 交付的是 Codex CLI 的工作流层，不是另一个编码模型；真正要用户自己签字的是审批与模型账单。</strong>12 月 29 日复核，Yeachan-Heo/oh-my-codex 有 34,004 星、2,547 fork、71 订阅，当天仍有推送。</p>
+<p>它 11 月 28 日进积压池时记的是 33,856 星，一个月后仍在小幅上涨；仓库建于 2026 年 2 月 2 日，最新正式版 v0.31.7 发布于 12 月 28 日，带 65 个资产。</p>
+<p>README 把官方原仓与 npm 包 oh-my-codex 写死，提醒「OMX v2」一类第三方分支不是正式延续。推荐运行路径只有一条：macOS 或 Linux，加已登录的 Codex CLI。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>34,004 / 2,547</td><td>订阅 / 未结</td><td>71 / 25</td></tr>
+<tr><td>未结拆分</td><td>12 issue + 13 PR</td><td>建库 / 推送</td><td>2026-02-02 / 12-29</td></tr>
+<tr><td>许可 / 语言</td><td>MIT / TypeScript</td><td>版本 / 资产</td><td>v0.31.7 / 65</td></tr>
+<tr><td>git 树</td><td>2,165 项 / 1,896 blob</td><td>Node 要求</td><td>≥20，6 个运行依赖</td></tr>
+</tbody>
+</table>
+<p>README 用醒目警示框写明：原生 Windows 与 Codex App 都不是默认体验，可能出错且支持较少。把「跨平台」当卖点之前，先看这一格。</p>
+<p>仓库另带官方插件布局 plugins/oh-my-codex，市场元数据在 .agents/plugins/marketplace.json。插件 hooks 仍调用已安装的 omx CLI，MCP 与应用默认关闭，不能替代全局 CLI 与 scoped setup。</p>
+<p>文档除英文外还有 17 份译本，含简体中文、繁體中文、日文与韩文。README 连 AGENTS.md 的合并策略都写成按项目根目录保存的显式开关，且明确「--no-merge-agents」只抑制合并分支，不额外承诺安全模式。</p>
+</div>
+
+<div class="section-marker">
+<h2>02 核心机制：三段主线、29 个技能与 45 个工具</h2>
+<p><strong>它把能力收进三段主线、29 个技能与 45 个工具，状态落在项目里的 .omx 目录。</strong>Codex 仍负责执行，OMX 只补角色、流程、hooks 与 HUD。</p>
+<ul>
+<li><strong>需求澄清</strong>：$deep-interview 迭代追问，产出可执行的规格文件，不直接写实现。</li>
+<li><strong>方案定稿</strong>：$ralplan 做架构、可行性与共识规划，停在计划产物。</li>
+<li><strong>持久执行</strong>：$ultragoal 用 .omx/ultragoal 账本逐条核销目标与检查点。</li>
+<li><strong>并行与编排</strong>：$autopilot 串起前三步，$team 在 tmux 与独立 worktree 上分派工人。</li>
+</ul>
+<p>完整 git tree 里有 29 份 skills/*/SKILL.md、32 份 prompts/*.md 角色提示，以及两份轻量模型指令模板；omx-capabilities.lock.json 把这些表面连同工具和夹具一起算摘要锁住。</p>
+<table>
+<thead><tr><th>能力锁服务组</th><th>工具数</th><th>代表用途</th></tr></thead>
+<tbody>
+<tr><td>code_intel</td><td>9</td><td>AST 搜索替换、tsc 诊断与符号定位</td></tr>
+<tr><td>hermes</td><td>11</td><td>会话查询、提问队列与有界提示投递</td></tr>
+<tr><td>memory</td><td>12</td><td>记事本、项目常驻指令与笔记读写</td></tr>
+<tr><td>state</td><td>3</td><td>运行状态读取与活跃会话列举</td></tr>
+<tr><td>trace</td><td>2</td><td>执行轨迹摘要与时间线</td></tr>
+<tr><td>wiki</td><td>8</td><td>仓库知识库的增删查、lint 与刷新</td></tr>
+</tbody>
+</table>
+<p>常驻指令放在 .omx/project-memory.json，每条上限 2,000 字符、同时最多 50 条，过期即忽略并在下次写入时清理。高优先级条目由 AGENTS 覆盖层与 SessionStart 注入，并在分派 team 任务时重新读取。</p>
+<p>README 建议默认只挂 2 至 5 个相关技能，并把「先一口气加载 20 个技能」列成反模式：那不是解析器上限，而是<span class="hl">上下文与注意力预算</span>问题。</p>
+</div>
+
+<div class="section-marker">
+<h2>03 关键细节：293 版、65 个资产与 24 次自测</h2>
+<p><strong>版本与自测数字都很密，但三套口径各说各的：changelog 293 版、发版只合 2 个 PR、自测停在两个月前。</strong>先分清分母，再谈成熟。</p>
+<p>根目录的 ASTRA_EVAL_RESULTS.md 记录了一次真实跑分：6 个夹具乘 4 组配置共 24 次运行，耗时约 12.2 分钟，日期是 2026 年 10 月 12 日。</p>
+<table>
+<thead><tr><th>评估配置</th><th>通过率</th><th>通过 / 夹具</th><th>总输入 token</th></tr></thead>
+<tbody>
+<tr><td>astra-defaults</td><td>67%</td><td>4 / 6</td><td>231,850</td></tr>
+<tr><td>gpt-6.1-sol-candidate</td><td>83%</td><td>5 / 6</td><td>267,871</td></tr>
+<tr><td>gpt-6-sol-control</td><td>67%</td><td>4 / 6</td><td>314,637</td></tr>
+<tr><td>luna-uniform</td><td>83%</td><td>5 / 6</td><td>741,490</td></tr>
+</tbody>
+</table>
+<p>四组配置都没通过 explore-locate-stop-nudge 这一夹具。报告注明由 Codex 评估框架生成、关联 issue #3655，比 v0.31.7 早了两个半月。</p>
+<p>更值得对照的是 COVERAGE.md。它把「与 oh-my-claudecode 对齐」写成目标，给出约 95% 的总覆盖率，最后更新时间却停在 2026 年 2 月 22 日。</p>
+<table>
+<thead><tr><th>覆盖类别</th><th>对照目标</th><th>实装</th><th>自评覆盖率</th></tr></thead>
+<tbody>
+<tr><td>项目记忆 / 记事本</td><td>4 工具 / 6 工具</td><td>4 / 6 工具</td><td>100%</td></tr>
+<tr><td>代码智能 LSP</td><td>12 工具</td><td>7 工具</td><td>约 58%</td></tr>
+<tr><td>Hook 管线</td><td>9 事件</td><td>6 全量 + 3 部分</td><td>约 89%</td></tr>
+<tr><td>子 agent 跟踪</td><td>1 项</td><td>经 multi_agent 部分实现</td><td>50%</td></tr>
+<tr><td>Python REPL</td><td>1 工具</td><td>0 工具</td><td>0%</td></tr>
+</tbody>
+</table>
+<p>同一份表写「29 个角色定义、30 个技能」，当前 tree 里是 32 份 prompts 与 29 份 SKILL.md；多出的两份是 explore-harness 与 team-executor。</p>
+<p>v0.31.7 只合入 #5014、#5016 两个 PR；65 个资产等于 4 个 Rust 二进制乘 8 个目标平台各配 sha256 校验，另加一份 manifest。Cargo.toml 的工作区则声明了 6 个成员。</p>
+</div>
+
+<div class="section-marker">
+<h2>04 怎么用：三条命令验真，三个开关自握</h2>
+<p><strong>上手只要三条命令验真，但权限开关、状态隔离与问题上报都得自己配置。</strong>跳过真实请求冒烟，doctor 绿了也不等于模型能调通。</p>
+<ol>
+<li>确认已登录的 Codex CLI，再用 npm 全局安装 oh-my-codex。</li>
+<li>按用途选 setup 范围：项目内 --scope project --merge-agents，或用户级 --scope user。</li>
+<li>跑 omx doctor，再用 codex login status 与 omx exec 的最小提示做真实请求冒烟。</li>
+</ol>
+<p>README 把「安装成功」和「真能执行」分开写：doctor 只查文件、hooks 与本地前置条件；自定义 CODEX_HOME、代理 base_url 或容器 profile，都可能让请求在真实调用时才失败。</p>
+<p>并发会话也有硬约束：同一检出下第二次普通启动会因会话指针占用而失败关闭，需要给每个会话单独设 OMX_ROOT，或在 ~/.omx/config.toml 里开启 stateIsolation 父目录。</p>
+<table>
+<thead><tr><th>高影响开关</th><th>作用</th><th>使用边界</th></tr></thead>
+<tbody>
+<tr><td>--madmax</td><td>等价于 --dangerously-bypass-approvals-and-sandbox</td><td>仅可信仓库，建议配独立 worktree</td></tr>
+<tr><td>--publish-issues</td><td>自动把 P0/P1 诊断发到公开仓库</td><td>不经草稿人工审阅</td></tr>
+<tr><td>OMX_AUTO_UPDATE</td><td>关闭或延迟启动时的 npm 更新检查</td><td>0 关闭，defer 延迟</td></tr>
+</tbody>
+</table>
+<p>会话诊断也标了口径：omx session usage 的累计 token 包含更早的工作，不是按周期账单；omx code-intel lsp_diagnostics_directory 即使编译器报错也以状态码 0 退出，脚本判绿前得读报告内容。</p>
+<p>若要自动化对比工作流改动，omx session compare 可用 --fail-on-regression 在观察到退化时返回 2、证据不足时返回 3，默认平均工具延迟增长阈值是 20%，且要求两侧时序覆盖完整。</p>
+<p>Team 运行时默认要求 macOS/Linux 的 tmux 与独立 worktree；原生 Windows 接受 psmux 替代，但 README 直说 WSL2 通常是更好的选择。</p>
+</div>
+
+<div class="section-marker">
+<h2>05 冷思考：编排给足，闸门和账自己签</h2>
+<p><strong>值得用的是编排与可观测性，不值得照单全收的是「强会话」入口与自证数字。</strong>它省掉胶水活，不省审批责任。</p>
+<p>最刺眼的一处是 README 把 omx --madmax --xhigh 称作「正常的强会话」，而 --madmax 本身就是绕过审批与沙箱的参数。同段又提醒只在可信仓库使用，<span class="hl">边界实际交给了用户</span>。</p>
+<p>模型层也不是自由插拔：frontier、standard、spark 三档默认分别为 gpt-6.3-astra、gpt-6.2-sol、gpt-6-luna，主会话 seed 为 gpt-6.2-sol。账户没有对应模型时，文档只给兼容性跳转。</p>
+<table>
+<thead><tr><th>质疑点</th><th>仓库里的证据</th><th>对使用者的含义</th></tr></thead>
+<tbody>
+<tr><td>放行闸门</td><td>--madmax 映射绕过审批与沙箱，被写成常规强会话</td><td>高危仓库别照抄启动命令</td></tr>
+<tr><td>自测时效</td><td>24 次评估停在 10-12，四组全栽在同一夹具；同文一处写 5 倍输入、一处写 3.2 倍</td><td>不能当 v0.31.7 的验收结论</td></tr>
+<tr><td>平台与节奏</td><td>Windows 次级、Intel Mac Gatekeeper CPU 尖峰；293 版 changelog、25 未结含 13 PR</td><td>日更版不等于稳定版</td></tr>
+<tr><td>外发行为</td><td>supervision 把发现指纹发给 GitHub 去重，--publish-issues 可免审发 issue</td><td>敏感上下文先关自动上报</td></tr>
+</tbody>
+</table>
+<p>发版侧的 RELEASE_PROTOCOL.md 要求先冻结比较区间，再按 git log 与 PR 清单生成四份材料：CHANGELOG、版本说明、上线前 QA 记录和 RELEASE_BODY.md，最后由脚本校验版本同步。</p>
+<p>已知的硬件坑也写在 README：部分 Intel Mac 启动时会因 Gatekeeper 校验并发进程拉高 syspolicyd 与 trustd 的 CPU，给出的缓解包括移除 quarantine 属性、加开发者工具白名单或降低并发。</p>
+<p>判断因此很具体：已用 Codex CLI、愿意自己守审批、账单与模型兼容的人，可以把这套技能和会话诊断当成现成调度资产；指望它替你兜住沙箱或证明效果，连它自己的覆盖率表都停在半年前。</p>
+<div class="info-box">
+<p><strong>数据核对：</strong>以下字段于 2026-12-29 核自 GitHub API 与仓库原文。</p>
+<ul>
+<li>仓库身份：Yeachan-Heo/oh-my-codex，34,004 星 / 2,547 fork / 71 订阅，MIT，TypeScript，建库 02-02、推送 12-29。</li>
+<li>版本与未结：v0.31.7（12-28、65 资产），25 未结 = 12 issue + 13 PR；changelog 293 版。</li>
+<li>目录与表面：tree 2,165 项 / 1,896 blob；29 SKILL.md、32 prompts、45 工具、6 服务组、17 份译本。</li>
+<li>边界：--madmax 绕过审批与沙箱；自测 24 次停在 10-12；Windows 为次级路径。</li>
+</ul>
+<p>核对时间：2026-12-29。</p>
+</div>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>给 Codex CLI 加 hooks、角色、团队与 HUD 的工作流层。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/Yeachan-Heo/oh-my-codex" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/Yeachan-Heo/oh-my-codex" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 34,004 星，MIT，TypeScript + Rust 工作流层</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=Agent">#Agent</a>
+      <a href="../../home/home.html?q=Codex">#Codex</a>
+      <a href="../../home/home.html?q=Skill">#Skill</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 metadata / releases/latest / git/trees / search/issues 接口，与 README.md、package.json、Cargo.toml、CHANGELOG.md、COVERAGE.md、ASTRA_EVAL_RESULTS.md、RELEASE_PROTOCOL.md、RELEASE_BODY.md、omx-capabilities.lock.json 原文；核对时间 2026-12-29。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

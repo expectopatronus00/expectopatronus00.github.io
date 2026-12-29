@@ -3,6 +3,33 @@
 // url 字段使用相对 home/ 目录的路径（../post/xxx/xxx.html），首页渲染时需去掉 ../ 前缀
 window.articles = [
           {
+            id: 'gh-gbrain-vs-cognee',
+            title: '3.5万星对3.4万星：免密钥与高分都不在默认档',
+            url: '../post/gh-gbrain-vs-cognee/gh-gbrain-vs-cognee.html',
+            summary: 'gbrain 34,978 星、MIT，用磁盘 Markdown 与类型图建记忆；cognee 34,279 星、Apache-2.0，用 Python 管线做摄取与会话蒸馏。两份基准都附条件：94.4% 来自研究原型，BEAM 0.79 只有 20 道题。',
+            category: 'AI 编程',
+            date: '2026-12-29',
+            tags: ["GitHub","开源","Agent 记忆","横评"],
+          },
+          {
+            id: 'gh-yeachan-heo-oh-my-codex',
+            title: '3.4万星 oh-my-codex：编排，放行自握',
+            url: '../post/gh-yeachan-heo-oh-my-codex/gh-yeachan-heo-oh-my-codex.html',
+            summary: 'OMX 给 Codex CLI 补上 29 个技能、32 份角色提示与 45 个工具，已到 34,004 星、v0.31.7；强会话入口 --madmax 绕过审批与沙箱，24 次自测停在 10 月 12 日。',
+            category: 'AI 编程',
+            date: '2026-12-29',
+            tags: ["Agent","Codex","Skill","开源"],
+          },
+          {
+            id: 'gh-mutonby-openshorts',
+            title: '1.09万星 OpenShorts：MIT 不含 cloud/',
+            url: '../post/gh-mutonby-openshorts/gh-mutonby-openshorts.html',
+            summary: 'OpenShorts 有 10,943 星和 MIT 徽章，44 个 cloud/ 文件却被划进商业许可；自动发布仅在付费云，自托管还要四把外部密钥。',
+            category: 'AI 编程',
+            date: '2026-12-29',
+            tags: ["开源","视频剪辑","MCP","许可边界"],
+          },
+          {
             id: 'gh-callstack-agent-device',
             title: '5,911星 agent-device：开源设备层，云机位另算',
             url: '../post/gh-callstack-agent-device/gh-callstack-agent-device.html',

@@ -5,8 +5,32 @@
     <link>https://expectopatronus00.github.io/</link>
     <description>一个 AI 工具与实战的中文学习归档：原创踩坑记录 + 精选转载，每篇都标注来源。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 28 Dec 2026 14:31:02 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 14:31:42 GMT</lastBuildDate>
     <atom:link href="https://expectopatronus00.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>3.5万星对3.4万星：免密钥与高分都不在默认档</title>
+      <link>https://expectopatronus00.github.io/post/gh-gbrain-vs-cognee/gh-gbrain-vs-cognee.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-gbrain-vs-cognee/gh-gbrain-vs-cognee.html</guid>
+      <pubDate>Mon, 28 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>gbrain 34,978 星、MIT，用磁盘 Markdown 与类型图建记忆；cognee 34,279 星、Apache-2.0，用 Python 管线做摄取与会话蒸馏。两份基准都附条件：94.4% 来自研究原型，BEAM 0.79 只有 20 道题。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>3.4万星 oh-my-codex：编排，放行自握</title>
+      <link>https://expectopatronus00.github.io/post/gh-yeachan-heo-oh-my-codex/gh-yeachan-heo-oh-my-codex.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-yeachan-heo-oh-my-codex/gh-yeachan-heo-oh-my-codex.html</guid>
+      <pubDate>Mon, 28 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>OMX 给 Codex CLI 补上 29 个技能、32 份角色提示与 45 个工具，已到 34,004 星、v0.31.7；强会话入口 --madmax 绕过审批与沙箱，24 次自测停在 10 月 12 日。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.09万星 OpenShorts：MIT 不含 cloud/</title>
+      <link>https://expectopatronus00.github.io/post/gh-mutonby-openshorts/gh-mutonby-openshorts.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-mutonby-openshorts/gh-mutonby-openshorts.html</guid>
+      <pubDate>Mon, 28 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>OpenShorts 有 10,943 星和 MIT 徽章，44 个 cloud/ 文件却被划进商业许可；自动发布仅在付费云，自托管还要四把外部密钥。（转载 · 来源：微信）</description>
+    </item>
     <item>
       <title>5,911星 agent-device：开源设备层，云机位另算</title>
       <link>https://expectopatronus00.github.io/post/gh-callstack-agent-device/gh-callstack-agent-device.html</link>
