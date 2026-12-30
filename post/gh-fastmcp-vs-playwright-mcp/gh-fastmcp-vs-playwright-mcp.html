@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4.2万星对2.9万星：默认能跑不等于默认受控 · EXPECTOPATRONUS</title>
+    <meta name="description" content="playwright-mcp 41,654 星、默认 25 个工具含 RCE-equivalent 的代码执行项；fastmcp 29,175 星、STDIO 跳过全部鉴权检查。两份安全文档都把闸门留在部署层。" />
+    <meta name="keywords" content="GitHub, 开源, MCP, 横评" />
+    <meta property="og:title" content="4.2万星对2.9万星：默认能跑不等于默认受控" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="playwright-mcp 41,654 星、默认 25 个工具含 RCE-equivalent 的代码执行项；fastmcp 29,175 星、STDIO 跳过全部鉴权检查。两份安全文档都把闸门留在部署层。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-fastmcp-vs-playwright-mcp/gh-fastmcp-vs-playwright-mcp.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-fastmcp-vs-playwright-mcp/gh-fastmcp-vs-playwright-mcp.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-fastmcp-vs-playwright-mcp/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"4.2万星对2.9万星：默认能跑不等于默认受控","description":"playwright-mcp 41,654 星、默认 25 个工具含 RCE-equivalent 的代码执行项；fastmcp 29,175 星、STDIO 跳过全部鉴权检查。两份安全文档都把闸门留在部署层。","image":"https://expectopatronus00.github.io/post/gh-fastmcp-vs-playwright-mcp/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-fastmcp-vs-playwright-mcp/gh-fastmcp-vs-playwright-mcp.html"},"datePublished":"2026-12-30","dateModified":"2026-12-30"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · MCP INFRA</div>
+      <h1>4.2万星对2.9万星：默认能跑不等于默认受控</h1>
+      <p>12 月 30 日复核，playwright-mcp 有 41,654 星、fastmcp 有 29,175 星，两仓均在 12 月 28 日后推送。一个让模型操作浏览器，一个用来造 MCP 服务端；翻到安全文档，默认能跑和默认受控是两回事。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-30</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 5 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="4.2万星对2.9万星：默认能跑不等于默认受控 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker">
+<h2>01 这件事：4.2 万星对 2.9 万星，同族两条一起进池</h2>
+<p><strong>两个仓库同在 11 月 28 日入池，一个把浏览器自动化做成 MCP 服务，一个把 MCP 服务端与客户端做成框架；默认配置都不等于默认受控。</strong></p>
+<p>12 月 30 日复核，microsoft/playwright-mcp 有 41,654 星、3,706 fork、154 订阅；PrefectHQ/fastmcp 有 29,175 星、2,863 fork、122 订阅。两条在 12 月 28 日后仍有推送，热度未衰减。</p>
+<table>
+<thead><tr><th>字段</th><th>playwright-mcp</th><th>fastmcp</th></tr></thead>
+<tbody>
+<tr><td>入池 / 复核星标</td><td>40,223 / 41,654</td><td>28,791 / 29,175</td></tr>
+<tr><td>建库 / 最近推送</td><td>2025-03-21 / 2026-12-28</td><td>2024-11-30 / 2026-12-30</td></tr>
+<tr><td>许可 / 主语言</td><td>Apache-2.0 / TypeScript</td><td>Apache-2.0 / Python</td></tr>
+<tr><td>未结拆分</td><td>0（issue 在上游单仓）</td><td>140 = 102 issue + 38 PR</td></tr>
+<tr><td>最新版本</td><td>v0.0.88（12-17）/ 77 tag</td><td>v4.2.12（12-28）</td></tr>
+<tr><td>完整树体量</td><td>46 blob / 246,335 字节</td><td>2,867 blob / 71,386,757 字节</td></tr>
+</tbody>
+</table>
+<p>定位差异清楚：playwright-mcp 是装好就能连浏览器的现成服务，README 列了 18 家客户端安装方式；fastmcp 用普通 Python 函数声明工具，另提供客户端、交互应用与 TypeScript 对应包。</p>
+<p>放一起看，是因为它们代表 MCP 基建的两层。一层决定模型能碰到哪些页面与文件，一层决定服务端暴露什么、谁来验身份；两层的默认值都值得先翻文档再上线。</p>
+</div>
+
+<div class="section-marker">
+<h2>02 核心机制：一份用快照控浏览器，一份用装饰器造工具</h2>
+<p><strong>playwright-mcp 靠无障碍树而非截图驱动页面，fastmcp 靠 Python 装饰器生成协议 Schema，两者都在「省上下文」上做了明确取舍。</strong></p>
+<p>README 把 MCP 与自家 CLI 分开：CLI 更适合高吞吐编码，MCP 留给需要持续状态与反复内省的探索式循环。工具按能力分组由 update-readme.js 从 playwright-core 生成，共 <span class="hl">72 个</span>。</p>
+<p>fastmcp 的入口是一个 <code>FastMCP</code> 实例加 <code>@mcp.tool</code> 装饰器，函数签名自动生成 Schema、校验与文档。三根支柱是 Servers、Clients、Apps，1.0 已并入官方 MCP Python SDK。</p>
+<table>
+<thead><tr><th>playwright-mcp 工具组</th><th>数量</th><th>开启方式</th></tr></thead>
+<tbody>
+<tr><td>Core automation / Tab management</td><td>24 + 1</td><td>默认暴露 25 个</td></tr>
+<tr><td>Storage / DevTools</td><td>17 / 13</td><td>--caps=storage / devtools</td></tr>
+<tr><td>Coordinate-based / Network</td><td>6 / 4</td><td>--caps=vision / network</td></tr>
+<tr><td>Test assertions / Configuration / PDF</td><td>5 / 1 / 1</td><td>各自 opt-in 能力</td></tr>
+<tr><td>Browser installation</td><td>0</td><td>生成分组为空</td></tr>
+</tbody>
+</table>
+<p>部署配置文档给出 fastmcp 默认走 stdio；改用 HTTP 时默认绑 127.0.0.1、端口 8000，Streamable HTTP 路径为 /mcp。仓库还拆出 fastmcp-slim 包，基础依赖 7 项、可选 extras 10 组。</p>
+</div>
+
+<div class="section-marker">
+<h2>03 关键细节与数据：三套能力口径，与一个默认暴露的危险工具</h2>
+<p><strong>playwright-mcp 的「额外能力」在三份文件里写法不同，而默认 25 个工具里就有一个被原文定性为等价于远程代码执行。</strong></p>
+<p>同一仓库并存三套能力口径：配置表、类型定义与工具生成脚本各说各话，README 下方列出的部分 opt-in 分组甚至不在 --caps 帮助文本里。</p>
+<table>
+<thead><tr><th>口径位置</th><th>playwright-mcp 写法</th></tr></thead>
+<tbody>
+<tr><td>README 配置表 --caps</td><td>3 值：vision、pdf、devtools</td></tr>
+<tr><td>config.d.ts capabilities 注释</td><td>4 值：core、pdf、vision、devtools</td></tr>
+<tr><td>ToolCapability / update-readme.js</td><td>12 键，生成 7 个 opt-in 分组</td></tr>
+<tr><td>默认工具集（快照测试）</td><td>25 个，含 RCE-equivalent 项</td></tr>
+</tbody>
+</table>
+<p>tests/capabilities.spec.ts 的默认名单确实含 <code>browser_run_code_unsafe</code>；README 由脚本生成的描述写着「在 Playwright 服务进程执行任意 JavaScript，RCE-equivalent」，Read-only 标为 false。</p>
+<p>fastmcp 的 README 则写「最佳实践内建」、每天下载百万次、某个版本的 FastMCP 驱动全语言 70% 的 MCP 服务；三句都未在仓库里给出处，只能按自述读。</p>
+<ul>
+<li>HTTP 服务在 auth=None 时不要求 bearer token，安全保证取决于实际配置。</li>
+<li>AppConfig.visibility 只声明目标受众，不是安全边界，工具名也不是密钥。</li>
+<li>授权中间件文档明写 <span class="hl">STDIO 传输跳过全部鉴权检查</span>；关掉 OAuth 同意开关会移除浏览器绑定保护。</li>
+</ul>
+</div>
+
+<div class="section-marker">
+<h2>04 怎么用：先把自家文档里排除的事项补回部署层</h2>
+<p><strong>两份仓库都把边界写得很诚实，用法的关键不是打开哪个开关，而是别把「防模型失误」当成「防攻击者」。</strong></p>
+<p>playwright-mcp 的 SECURITY_MODEL.md 列出 10 类按设计关闭的报告：客户端与模型被视作可信；运行代码、导航、文件访问与 --secrets 只防误操作；--allowed-origins 与 --blocked-origins 不影响重定向。</p>
+<p>同一份文件还写明：监听非回环地址或发布 Docker 端口时服务没有认证，--allowed-hosts 只是 DNS rebinding 防护；页面与快照带来的提示注入要由客户端拦，Docker 镜像里的 Chromium 以 --no-sandbox 运行。</p>
+<ul>
+<li>浏览器侧：确认客户端每次工具调用前征求用户同意，别把服务端口直接暴露。</li>
+<li>能力侧：按需启用 caps，并先确认默认工具里的代码执行项是否被宿主禁用。</li>
+<li>框架侧：HTTP 部署显式配置鉴权与授权中间件，STDIO 另设进程层隔离。</li>
+<li>依赖侧：只支持 4.x 最新次版本，3.x 到 2027-03-31 前仅收高危修复；CA 事件须升级 certifi、uv、pip 并重建镜像。</li>
+</ul>
+<p>12 月 28 日的 v4.2.12 修了两处实际风险：OAuth refresh token 以前未绑定签发端点、现随端点保存；FastAPI 的 Depends 参数过去会被客户端任意填充，现在注册阶段直接报错。</p>
+</div>
+
+<div class="section-marker">
+<h2>05 冷思考：官方背书抬高热度，闸门却仍在部署者手里</h2>
+<p><strong>4.2 万星与 2.9 万星里有组织名、npm 一键安装和生态位置的加成，选型时真正要比的是自己愿意补哪一层闸门。</strong></p>
+<p>playwright-mcp 仓库只有 46 个 blob、246,335 字节，README 就占 74,864 字节，实现与测试主要在 playwright 主仓；依赖钉在同日发布的 1.67.0-alpha-2026-12-28，0 未结不宜读成「没有反馈」。</p>
+<p>fastmcp 完整树有 2,867 个 blob、71.39 MiB，其中 docs 763 文件占 46.16 MiB，89 张 PNG 占 34.20 MiB；140 未结拆成 102 issue 与 38 PR。README 在框架后紧接推销 Prefect 的 Gateway，主打 SSO、工具级 RBAC 与审计日志。</p>
+<table>
+<thead><tr><th>按条件选</th><th>选 playwright-mcp</th><th>选 fastmcp</th></tr></thead>
+<tbody>
+<tr><td>要解决的问题</td><td>让模型操作真实浏览器</td><td>自己写 MCP 服务与客户端</td></tr>
+<tr><td>默认暴露面</td><td>25 工具含 RCE-equivalent 项</td><td>stdio 无鉴权；HTTP auth=None 免 token</td></tr>
+<tr><td>主要成本</td><td>客户端逐调用审批、能力裁剪</td><td>自配 OAuth、授权中间件与信任库</td></tr>
+<tr><td>升级节奏</td><td>@latest 跟随 0.0.x 高频小版</td><td>4.x 最新次版本才拿安全修复</td></tr>
+</tbody>
+</table>
+<p>我的判断是，写服务端选 fastmcp、接浏览器选 playwright-mcp，但两边都别停在默认档：前者先补鉴权与授权，后者先审默认工具与宿主审批。把「能跑起来」当成「已经受控」，才是这两份高星仓库最容易让人踩的空档。</p>
+</div>
+
+<div class="info-box">
+<p>数据核对：api.github.com 仓库、git tree、releases/latest、search/issues 接口与两仓 README、SECURITY、SECURITY_MODEL、config.d.ts、update-readme.js、capabilities.spec.ts、pyproject.toml 等原文。</p>
+<ul>
+<li>playwright-mcp：41,654★ / 3,706 fork / 154 订阅；v0.0.88 / 77 tag；46 blob；默认 25、共 72 工具。</li>
+<li>fastmcp：29,175★ / 2,863 fork / 122 订阅；102 issue + 38 PR；v4.2.12；2,867 blob / 71.39 MiB。</li>
+<li>百万日下载与 70% 份额系 README 自述，仓库无出处；未独立复跑工具调用。</li>
+</ul>
+<p>核对时间 2026-12-30。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>一个用无障碍快照驱动浏览器的 MCP 服务，一个用 Python 构建 MCP 服务端与客户端的框架</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 41,654 星 / Apache-2.0 / v0.0.88</span>
+      </a>
+      <a class="plat-card" href="https://github.com/PrefectHQ/fastmcp" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 29,175 星 / Apache-2.0 / v4.2.12</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=GitHub">#GitHub</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=%E6%A8%AA%E8%AF%84">#横评</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库、git tree、releases/latest、search/issues 接口，及 microsoft/playwright-mcp 与 PrefectHQ/fastmcp 两仓 README.md、SECURITY.md、SECURITY_MODEL.md、config.d.ts、update-readme.js、tests/capabilities.spec.ts、server.json、package.json、fastmcp_slim/pyproject.toml、docs/deployment/server-configuration.mdx、docs/python-sdk/fastmcp-server-middleware-authorization.mdx 原文；核对时间 2026-12-30。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

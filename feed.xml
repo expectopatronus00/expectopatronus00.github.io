@@ -5,8 +5,32 @@
     <link>https://expectopatronus00.github.io/</link>
     <description>一个 AI 工具与实战的中文学习归档：原创踩坑记录 + 精选转载，每篇都标注来源。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 14:31:42 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 14:31:06 GMT</lastBuildDate>
     <atom:link href="https://expectopatronus00.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>1.1万星 mcp-use：生态表还挂着，PR 门禁已关</title>
+      <link>https://expectopatronus00.github.io/post/gh-mcp-use-mcp-use/gh-mcp-use-mcp-use.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-mcp-use-mcp-use/gh-mcp-use-mcp-use.html</guid>
+      <pubDate>Tue, 29 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>mcp-use 有 11,118 星、MIT，把 React Views 与 Inspector 做进 TypeScript MCP 框架。README 基准取自五个月前的 beta，Python 与 agent 的 PR 却被工作流自动关闭。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>1.3万星 Windows-MCP：闸门不是边界</title>
+      <link>https://expectopatronus00.github.io/post/gh-cursortouch-windows-mcp/gh-cursortouch-windows-mcp.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-cursortouch-windows-mcp/gh-cursortouch-windows-mcp.html</guid>
+      <pubDate>Tue, 29 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>13,341 星的 Windows-MCP 把真实桌面交给 MCP：默认 relaxed 只拦直接输入，PowerShell 与注册表在闸门之外；12 月 30 日 #901 指出 --tools/--exclude-tools 在 FastMCP 4 下只藏不拦。（转载 · 来源：微信）</description>
+    </item>
+    <item>
+      <title>4.2万星对2.9万星：默认能跑不等于默认受控</title>
+      <link>https://expectopatronus00.github.io/post/gh-fastmcp-vs-playwright-mcp/gh-fastmcp-vs-playwright-mcp.html</link>
+      <guid isPermaLink="true">https://expectopatronus00.github.io/post/gh-fastmcp-vs-playwright-mcp/gh-fastmcp-vs-playwright-mcp.html</guid>
+      <pubDate>Tue, 29 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 编程</category>
+      <description>playwright-mcp 41,654 星、默认 25 个工具含 RCE-equivalent 的代码执行项；fastmcp 29,175 星、STDIO 跳过全部鉴权检查。两份安全文档都把闸门留在部署层。（转载 · 来源：微信）</description>
+    </item>
     <item>
       <title>3.5万星对3.4万星：免密钥与高分都不在默认档</title>
       <link>https://expectopatronus00.github.io/post/gh-gbrain-vs-cognee/gh-gbrain-vs-cognee.html</link>

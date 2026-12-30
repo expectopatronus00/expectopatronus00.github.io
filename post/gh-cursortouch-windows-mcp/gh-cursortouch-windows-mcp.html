@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- head-hints:begin -->
+    <meta name="theme-color" content="#0b0d16" />
+    <link rel="preconnect" href="https://font.emtech.cc" crossorigin />
+    <link rel="dns-prefetch" href="https://font.emtech.cc" />
+    <link rel="stylesheet" href="https://font.emtech.cc/css/LXGWNeoZhiSong/400" />
+    <script src="/home/theme-color.js" defer></script>
+    <!-- head-hints:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1.3万星 Windows-MCP：闸门不是边界 · EXPECTOPATRONUS</title>
+    <meta name="description" content="13,341 星的 Windows-MCP 把真实桌面交给 MCP：默认 relaxed 只拦直接输入，PowerShell 与注册表在闸门之外；12 月 30 日 #901 指出 --tools/--exclude-tools 在 FastMCP 4 下只藏不拦。" />
+    <meta name="keywords" content="MCP, Computer Use, Windows, 开源" />
+    <meta property="og:title" content="1.3万星 Windows-MCP：闸门不是边界" />
+    <meta property="og:type" content="article" />
+    <meta property="og:description" content="13,341 星的 Windows-MCP 把真实桌面交给 MCP：默认 relaxed 只拦直接输入，PowerShell 与注册表在闸门之外；12 月 30 日 #901 指出 --tools/--exclude-tools 在 FastMCP 4 下只藏不拦。" />
+    <link rel="shortcut icon" href="../../home/logo.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/CormorantGaramond-var-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../../home/fonts/SourceSerif4-var-normal.woff2" />
+    <link rel="stylesheet" href="../../home/fonts.css" />
+    <link rel="stylesheet" href="../../home/design-tokens.css" />
+    <link rel="stylesheet" href="../article-common.css" data-shared-css="0d59321e71" />
+      <link rel="stylesheet" href="../../post/article-read.css" data-read-css="1" />
+    <!-- seo:begin -->
+    <link rel="canonical" href="https://expectopatronus00.github.io/post/gh-cursortouch-windows-mcp/gh-cursortouch-windows-mcp.html" />
+    <meta property="og:url" content="https://expectopatronus00.github.io/post/gh-cursortouch-windows-mcp/gh-cursortouch-windows-mcp.html" />
+    <meta property="og:site_name" content="EXPECTOPATRONUS" />
+    <meta property="og:image" content="https://expectopatronus00.github.io/post/gh-cursortouch-windows-mcp/cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"1.3万星 Windows-MCP：闸门不是边界","description":"13,341 星的 Windows-MCP 把真实桌面交给 MCP：默认 relaxed 只拦直接输入，PowerShell 与注册表在闸门之外；12 月 30 日 #901 指出 --tools/--exclude-tools 在 FastMCP 4 下只藏不拦。","image":"https://expectopatronus00.github.io/post/gh-cursortouch-windows-mcp/cover.jpg","inLanguage":"zh-CN","author":{"@type":"Person","name":"expectopatronus","url":"https://expectopatronus00.github.io"},"publisher":{"@type":"Organization","name":"EXPECTOPATRONUS","url":"https://expectopatronus00.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://expectopatronus00.github.io/post/gh-cursortouch-windows-mcp/gh-cursortouch-windows-mcp.html"},"datePublished":"2026-12-30","dateModified":"2026-12-30"}</script>
+    <!-- seo:end -->
+</head>
+  <body>
+    <!-- skip-link:begin -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <!-- skip-link:end -->
+    <nav class="site-nav">
+      <div class="nav-inner">
+        <a href="../../index.html" class="brand"><span class="logo">E</span><span>expectopatronus</span></a>
+        <div class="nav-links">
+          <a href="../../index.html">首页</a>
+          <a href="../../home/home.html" class="is-active">文章</a>
+          <a href="../../home/series.html">系列</a>
+          <a href="../../home/about.html">关于</a>
+          <a href="../../nav/index.html" target="_blank"
+            >导航站 <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          ></a>
+        </div>
+        <button id="theme-toggle" class="theme-btn" aria-label="主题切换"><svg class="icon theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      </div>
+    </nav>
+
+        <section class="page-head" data-skip-target="1" tabindex="-1" id="main-content">
+      <div class="eyebrow">OPEN SOURCE · AGENT DESKTOP</div>
+      <h1>1.3万星 Windows-MCP：闸门不是边界</h1>
+      <p>12 月 30 日复核，CursorTouch/Windows-MCP 有 13,341 星、1,433 fork、38 个未结项，把真实 Windows 桌面交给 MCP 客户端。它配了倒计时与夺回热键，却自己写明这不是安全边界。</p>
+      <div class="meta">
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 20c1.2-3.5 4-5 6.5-5s5.3 1.5 6.5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> expectopatronus</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 2026-12-30</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 约 7 分钟阅读</span>
+        <span><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg> 原创 · AI 编程</span>
+      </div>
+    </section>
+
+    <div class="hero-image">
+      <picture data-cover-picture="1">
+        <source srcset="cover.webp" type="image/webp" />
+        <img loading="lazy" alt="1.3万星 Windows-MCP：闸门不是边界 封面" src="cover.jpg" width="2400" height="1260" decoding="async" data-cover-ready="1" />
+      </picture>
+    </div>
+
+    <article class="article-body">
+<div class="section-marker">
+<h2>01 这件事：1.3 万星，把真实 Windows 桌面交给 MCP</h2>
+<p><strong>Windows-MCP 交付的是一套直连真实 Windows 系统的 MCP 工具集，而不是带预览或沙箱的自动化层。</strong>12 月 30 日复核，CursorTouch/Windows-MCP 有 13,341 星、1,433 fork、56 订阅与 38 个未结项。</p>
+<p>它 11 月 28 日进积压池时记的是 12,227 星，一个月后仍在小幅上涨；主分支 12 月 29 日还有推送，热度没有衰减。</p>
+<p>仓库建于 2025 年 5 月 13 日，MIT 许可，Python 编写，只支持 Windows 10 与 11，当前要求 Python 3.14 以上。最近正式版 v0.9.1 发布于 12 月 2 日，带 4 个资产。</p>
+<table>
+<thead><tr><th>字段</th><th>核对值</th><th>字段</th><th>核对值</th></tr></thead>
+<tbody>
+<tr><td>星标 / fork</td><td>13,341 / 1,433</td><td>订阅 / 未结</td><td>56 / 38</td></tr>
+<tr><td>未结拆分</td><td>22 issue + 16 PR</td><td>建库 / 推送</td><td>2025-05-13 / 12-29</td></tr>
+<tr><td>版本 / 资产</td><td>v0.9.1 / 4</td><td>Release / tag</td><td>21 / 21</td></tr>
+<tr><td>git 树</td><td>404 项 / 362 blob</td><td>tests 目录</td><td>205 个文件</td></tr>
+</tbody>
+</table>
+<p>README 除英文外还有 11 份译本，含简繁中文、日文、韩文、俄文与泰文；根目录 33 项里仅文档与配置就占了大半，仓库不是一个小脚本。</p>
+<p>SECURITY.md 开篇写得很直白：这不是<span class="hl">沙箱或隔离工具</span>，每次调用都在物理或虚拟 Windows 机上执行真实动作，没有中间层、模拟或预览模式。</p>
+<p>README 还列了浏览器 DOM 模式：Snapshot 设 use_dom=True 时只取网页内容，支持 Chrome、Edge、Firefox、Brave、Comet、Opera 与 Vivaldi 七款，Firefox 走 IAccessible2 回退。动作间隔 0.2 到 0.5 秒为 README 自述值，仓库内无公开基准。</p>
+</div>
+
+<div class="section-marker">
+<h2>02 它规定了什么：三档桌面闸门，默认只拦直接输入</h2>
+<p><strong>它用「桌面所有权」协调 AI 与人抢鼠标，但这个闸门按操作分类放行，默认档把多数系统操作留在闸门外。</strong></p>
+<p>控制协调默认开启，策略是 relaxed，空闲等待 10.0 秒，同意倒计时 10 秒。配置写在用户目录的 config.toml，改完要重启服务，没有热加载。</p>
+<table>
+<thead><tr><th>策略</th><th>需要取得桌面所有权的操作</th></tr></thead>
+<tbody>
+<tr><td>relaxed（A，默认）</td><td>Click、Type、Scroll、Move、Shortcut、MultiSelect、MultiEdit；App 的 switch、resize、minimize、maximize、restore</td></tr>
+<tr><td>balanced（B）</td><td>A 全部，外加 PowerShell、Notification、App launch、Process kill、Clipboard set</td></tr>
+<tr><td>strict（C）</td><td>除 ControlStatus 外的全部工具，回到早先的整机闸门行为</td></tr>
+</tbody>
+</table>
+<p>在默认的 A 档和 B 档，下面这些调用不需要取得所有权，也不需要等工具锁或亮起控制指示：</p>
+<ul>
+<li><strong>文件与注册表</strong>：FileSystem、Registry，可读写删和列举。</li>
+<li><strong>采集与查询</strong>：Screenshot、Snapshot、Scrape、DisplayInventory、Wait、WaitFor。</li>
+<li><strong>进程与剪贴板</strong>：Process list 与 Clipboard get。</li>
+</ul>
+<p>README 自己给这句分类加了限定：它区分的是「会不会干扰桌面」，不是权限或数据安全；PowerShell 照样能操作界面，文件与注册表操作也有副作用。</p>
+<p>开始 AI 控制前，屏幕边缘变琥珀色并弹出倒计时。点「允许」立刻开始，随后 1 秒内手离开鼠标不算夺回；点「拒绝」返回 CONTROL_DENIED；倒计时中动了键鼠则返回 USER_CONTROL。</p>
+<p>真正抢回桌面靠两套机制：累计 500 个设备单位的相对鼠标移动，或按下 Ctrl+Alt+Shift+Backspace。但文档也写明，用户夺回是<span class="hl">尽力而为</span>，不是安全边界或独占保证。</p>
+<p>把 enabled 设为 false 会一并关掉所有权门控、物理输入保护、接管监测与控制指示器，工具仍可用且串行化；这些开关都要重启服务才生效。</p>
+</div>
+
+<div class="section-marker">
+<h2>03 关键细节与数据：21 个工具，两份文档对不上</h2>
+<p><strong>源码注册了 21 个工具，与 README 清单一致，但安全文档的风险表还停在 11 个旧名字上。</strong></p>
+<p>按 tools 目录的 13 个模块逐一数 <code>@mcp.tool</code> 注册，共 21 处；README 的工具列表恰好也是 21 条。</p>
+<table>
+<thead><tr><th>分组</th><th>数量</th><th>工具名</th></tr></thead>
+<tbody>
+<tr><td>直接输入</td><td>7</td><td>Click、Type、Scroll、Move、Shortcut、MultiSelect、MultiEdit</td></tr>
+<tr><td>应用与系统</td><td>7</td><td>App、PowerShell、Process、Clipboard、Notification、Registry、FileSystem</td></tr>
+<tr><td>采集与状态</td><td>7</td><td>ControlStatus、DisplayInventory、Screenshot、Snapshot、Scrape、Wait、WaitFor</td></tr>
+</tbody>
+</table>
+<p>几个默认值决定了实际观感与开销，集中列在 README 的环境变量表里：</p>
+<ul>
+<li><strong>截图上限</strong>：默认 1920x1080，缩放 1.0；4K 全屏会被降采样，避免超出 Claude Desktop 的 1 MB 工具结果限制。</li>
+<li><strong>树与文本上限</strong>：Snapshot 默认最多 500 个元素，可选 OCR 文本上限 20,000 字符。</li>
+<li><strong>后台作业</strong>：PowerShell 后台任务最多保留 50 个，命令与输出明文存盘，可能含密码。</li>
+<li><strong>文件读取</strong>：FileSystem 单次默认最多返回 40,000 字符，超出需分页。</li>
+</ul>
+<p>SECURITY.md 的风险分级表只有 11 行，还写着 Shell、Drag 与 Type-Tool 这类旧称，README 里对应的名字已是 PowerShell、Move 与 Type。表里还把 Snapshot 标成 Safe，而同文的数据保护一节提醒截图可能含敏感信息。</p>
+<p>遥测默认开启，走 PostHog，收集工具名、执行状态、耗时、客户端名与异常类名；审计日志默认关闭，开启后才按行写脱敏记录但不轮转。pyproject.toml 里运行依赖含 fastmcp 与 posthog 两项，OCR 与开发依赖各自单独安装。</p>
+<p>仓库另有 5 份 SKILL.md，分布在插件技能与自用技能目录；工具描述语言默认英文，可设成 auto 跟随 Windows 显示语言，v0.9.1 的说明写明默认英文要等母语者审校。</p>
+<div class="info-box">
+<p><strong>数据核对：</strong>以下字段来自 12 月 30 日实时核对。</p>
+<ul>
+<li>仓库身份：CursorTouch/Windows-MCP，13,341 星、1,433 fork、56 订阅，MIT、Python。</li>
+<li>未结项：38 个，拆分 22 issue + 16 PR；21 个 Release 对 21 个 tag。</li>
+<li>代码口径：源码 21 处工具注册，tests 205 文件，根目录 33 项，12 份 README。</li>
+<li>边界：Python 3.14+、Windows 10/11；SECURITY.md 风险表 11 行且含旧工具名。</li>
+</ul>
+<p>核对时间：2026-12-30。</p>
+</div>
+</div>
+
+<div class="section-marker">
+<h2>04 怎么用：stdio 起步，远程要自己把锁上齐</h2>
+<p><strong>本地默认走 stdio 不需要网络鉴权；一旦换成 HTTP 传输，认证、allowlist 与 TLS 都得自己配齐。</strong></p>
+<p>最短路径是装好 uv 后运行 <code>uvx windows-mcp serve</code>，在 MCP 客户端里以 stdio 接入。要开机常驻可运行 <code>windows-mcp install</code>，它会建一个按用户计划的计划任务。</p>
+<table>
+<thead><tr><th>传输</th><th>启动参数</th><th>适用场景</th></tr></thead>
+<tbody>
+<tr><td>stdio（默认）</td><td>serve --transport stdio</td><td>Claude Desktop、Cursor 等本机客户端</td></tr>
+<tr><td>sse</td><td>serve --transport sse --host HOST --port PORT</td><td>网络访问，旧式事件流</td></tr>
+<tr><td>streamable-http</td><td>serve --transport streamable-http --host HOST --port PORT</td><td>网络访问，README 推荐生产使用</td></tr>
+</tbody>
+</table>
+<p>远程暴露时，README 与 SECURITY.md 共同要求下面几项；非 loopback 绑定若没有鉴权参数，服务会在启动时直接拒绝：</p>
+<ul>
+<li><strong>鉴权</strong>：静态 <code>--auth-key</code> 的 Bearer 令牌，或 OAuth 2.0 + PKCE；二者可共存。</li>
+<li><strong>网络限制</strong>：<code>--ip-allowlist</code> 限定来源网段，CORS 默认不发响应头，并按绑定地址做 Host 校验防 DNS 重绑定。</li>
+<li><strong>加密</strong>：<code>--ssl-certfile</code> 与 <code>--ssl-keyfile</code> 配 TLS；也可用 <code>windows-mcp auth --with-tls</code> 一次生成密钥与自签证书。</li>
+</ul>
+<p>OAuth 端点没有独立的登录或同意界面：拿到 client ID 与 secret 就能以 Windows 账户权限用已启用的工具。访问令牌一小时过期且没有刷新令牌，动态客户端注册被禁用。</p>
+<p>但今天最该注意的是 <span class="hl">issue #901</span>：在 FastMCP 4.2.10 及以上，<code>--tools</code> 与 <code>--exclude-tools</code> 只把工具从 tools/list 里隐藏，tools/call 仍能点名执行。</p>
+<p>报告者用 <code>--tools Wait</code> 启动后照样调用了 PowerShell；维护者 tanishqbaweja 当天确认 main 分支同样受影响，修复在 PR #902，尚未合并，0.9.2 也未发布。</p>
+<p>在修复到来前，维护者给出的临时办法是锁定 FastMCP 4.2.9 以下版本，例如加 <code>--with "fastmcp&lt;4.2.10"</code> 启动；这只对 0.7.5 到 0.9.1 的当前包有效。</p>
+<p>两个容易踩的安装细节：Scrape 工具虽标为只读，已内置阻止私有 IP、环回、链路本地、URL 内凭据与非 HTTP 协议的 SSRF 防护；微软商店版 Claude Desktop 虚拟化了 %APPDATA%，配置文件要手改并写 uvx.exe 绝对路径。</p>
+</div>
+
+<div class="section-marker">
+<h2>05 冷思考：能夺取控制权，不等于能托付控制权</h2>
+<p><strong>这套设计把「人能随时打断」做得很细，却把「AI 能做什么」留成了可配置的信任假设。</strong></p>
+<p>先看同意机制：倒计时到点无人回答会直接开始 AI 控制，理由是让无人值守任务继续跑。便利的另一面是，屏幕前没人确认时，闸门也会自己打开。</p>
+<ul>
+<li><strong>默认档留口子</strong>：relaxed 下 PowerShell、Registry、FileSystem 绕过桌面所有权，README 也承认分类不涉及数据安全。</li>
+<li><strong>护栏刚出漏洞</strong>：#901 让最常被推荐的「排除高风险工具」在新装环境里只藏不拦，且 0.9.2 尚未发出。</li>
+<li><strong>文档滞后</strong>：风险表停在 11 个旧工具名，与源码 21 个工具不齐，按旧表做审计会漏项。</li>
+<li><strong>默认可观测性偏弱</strong>：遥测默认开、审计日志默认关，后台作业明文命令与输出落盘。</li>
+<li><strong>发版节奏</strong>：v0.9.1 停在 12 月 2 日，主分支 12 月 29 日仍在推送，未结的 #887 正在催下一次发版。</li>
+</ul>
+<p>还有一处时间差容易被忽略：AI 控制本身没有时长上限，只有用户夺回或调用 ControlStatus 释放才结束；而已经启动的 PowerShell 或 App 命令在夺回后仍可能继续，闸门既不取消进程，也不撤销已完成的副作用。</p>
+<p>README 的 Updates 首条引用了扩展商店的用户规模，仓库里没有对应统计口径，因此不把那个数字当成可核对证据。可核对的是 21 个 Release、205 个测试文件与 38 个未结项。</p>
+<p>SECURITY.md 的建议其实已经给了答案：优先放进虚拟机、Windows Sandbox 或专用测试机，用低权限账户、定期备份，并实时监控。</p>
+<p>判断落在这里：拿它做本机或虚拟机里有人盯着屏幕的桌面自动化是合理的；把它当生产工作站的<span class="hl">权限边界</span>，则是把一道协作闸门当成了墙。</p>
+</div>
+
+    <div class="cta-box">
+      <div class="content">
+        <h3>去看原始仓库</h3>
+        <p>让 MCP 客户端直接操作 Windows 桌面的开源服务。</p>
+      <a class="cta-btn" id="cta-link" href="https://github.com/CursorTouch/Windows-MCP" target="_blank" rel="noopener">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> 前往 GitHub
+        </a>
+      </div>
+    </div>
+    <div class="platforms">
+      <h2>相关平台</h2>
+      <div class="platform-list">
+      <a class="plat-card" href="https://github.com/CursorTouch/Windows-MCP" target="_blank" rel="noopener">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+        <span class="pn">GitHub</span>
+        <span class="pd">repo · 13,341 星，MIT，Python 桌面 MCP 服务</span>
+      </a>
+      </div>
+    </div>
+    <div class="tags-row">
+      <a href="../../home/home.html?q=MCP">#MCP</a>
+      <a href="../../home/home.html?q=Computer%20Use">#Computer Use</a>
+      <a href="../../home/home.html?q=Windows">#Windows</a>
+      <a href="../../home/home.html?q=%E5%BC%80%E6%BA%90">#开源</a>
+    </div>
+</article>
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div>
+          <div class="footer-brand">expectopatronus</div>
+          <div class="footer-meta">数据来源：api.github.com 仓库 metadata / releases/latest / releases / tags / contributors / git/trees / contents / search/issues 与 issue #901、PR #902，以及 README.md、SECURITY.md、pyproject.toml、src/windows_mcp/tools/ 源码原文；核对时间 2026-12-30。</div>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/expectopatronus00" target="_blank" aria-label="GitHub"
+            ><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.48l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.29.1-2.69 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 7.07c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.43.1 2.69.64.72 1.03 1.64 1.03 2.76 0 3.94-2.35 4.8-4.58 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.58.69.48A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+          ></a>
+          <a href="mailto:18821772508@163.com" aria-label="Email"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="floating-top" id="back-to-top" aria-label="返回顶部"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <script src="../../post/article.js" defer data-article-enhance="1"></script>
+
+    <script>
+      (function () {
+        var MOON_SVG = '<path d="M21 13.5A9 9 0 0 1 10.5 3a7.5 7.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
+        var SUN_SVG = '<circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+        var saved = localStorage.getItem('theme') || 'dark';
+        if (saved === 'light') document.documentElement.dataset.theme = 'light';
+        var btnSvg = document.querySelector('#theme-toggle svg');
+        if (btnSvg) btnSvg.innerHTML = saved === 'light' ? SUN_SVG : MOON_SVG;
+        var btn = document.getElementById('theme-toggle');
+        if (btn)
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem('theme', next);
+            var btnSvg2 = document.querySelector('#theme-toggle svg');
+            if (btnSvg2) btnSvg2.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
+          });
+        var back = document.getElementById('back-to-top');
+        window.addEventListener('scroll', function () {
+          if (back) back.classList.toggle('visible', window.scrollY > 300);
+        });
+        if (back)
+          back.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        var cta = document.getElementById('cta-link');
+        if (cta) {
+          cta.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = this.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(window.location.href).then(function () {
+                window.open(url, '_blank', 'noopener');
+              });
+            } else {
+              window.open(url, '_blank', 'noopener');
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

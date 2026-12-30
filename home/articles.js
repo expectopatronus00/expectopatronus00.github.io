@@ -3,6 +3,33 @@
 // url 字段使用相对 home/ 目录的路径（../post/xxx/xxx.html），首页渲染时需去掉 ../ 前缀
 window.articles = [
           {
+            id: 'gh-mcp-use-mcp-use',
+            title: '1.1万星 mcp-use：生态表还挂着，PR 门禁已关',
+            url: '../post/gh-mcp-use-mcp-use/gh-mcp-use-mcp-use.html',
+            summary: 'mcp-use 有 11,118 星、MIT，把 React Views 与 Inspector 做进 TypeScript MCP 框架。README 基准取自五个月前的 beta，Python 与 agent 的 PR 却被工作流自动关闭。',
+            category: 'AI 编程',
+            date: '2026-12-30',
+            tags: ["GitHub","开源","MCP","TypeScript"],
+          },
+          {
+            id: 'gh-cursortouch-windows-mcp',
+            title: '1.3万星 Windows-MCP：闸门不是边界',
+            url: '../post/gh-cursortouch-windows-mcp/gh-cursortouch-windows-mcp.html',
+            summary: '13,341 星的 Windows-MCP 把真实桌面交给 MCP：默认 relaxed 只拦直接输入，PowerShell 与注册表在闸门之外；12 月 30 日 #901 指出 --tools/--exclude-tools 在 FastMCP 4 下只藏不拦。',
+            category: 'AI 编程',
+            date: '2026-12-30',
+            tags: ["MCP","Computer Use","Windows","开源"],
+          },
+          {
+            id: 'gh-fastmcp-vs-playwright-mcp',
+            title: '4.2万星对2.9万星：默认能跑不等于默认受控',
+            url: '../post/gh-fastmcp-vs-playwright-mcp/gh-fastmcp-vs-playwright-mcp.html',
+            summary: 'playwright-mcp 41,654 星、默认 25 个工具含 RCE-equivalent 的代码执行项；fastmcp 29,175 星、STDIO 跳过全部鉴权检查。两份安全文档都把闸门留在部署层。',
+            category: 'AI 编程',
+            date: '2026-12-30',
+            tags: ["GitHub","开源","MCP","横评"],
+          },
+          {
             id: 'gh-gbrain-vs-cognee',
             title: '3.5万星对3.4万星：免密钥与高分都不在默认档',
             url: '../post/gh-gbrain-vs-cognee/gh-gbrain-vs-cognee.html',
